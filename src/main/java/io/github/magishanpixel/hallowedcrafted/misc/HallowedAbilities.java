@@ -1,5 +1,6 @@
 package io.github.magishanpixel.hallowedcrafted.misc;
 
+import io.github.magishanpixel.hallowedcrafted.init.ModDataComponents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
@@ -18,14 +19,27 @@ public class HallowedAbilities {
     }
 
     public interface OnCooldownAbility {
-        void v(LivingEntity self, ItemStack targStack, ItemStack selfStack);
+        boolean v(LivingEntity self,ItemStack selfStack);
     }
 
     // Just so I could put all of these 3 easily in HallowedItem ig instead of "HealingHallowedItem"
     public interface Ability {}
 
     public enum OnCooldown implements Ability {
-        DREAM_CRUCIBLE((self, targStack, selfStack) -> MGNConstants.LOGGER.info("WEEE COOLDOWN"))
+        DREAM_CRUCIBLE(( self,selfStack) -> {
+            if (selfStack.has(ModDataComponents.LAST_TICKED.get())) {
+                long v = selfStack.get(ModDataComponents.LAST_TICKED.get());
+
+                if (v == -1L) {
+                    selfStack.set(ModDataComponents.LAST_TICKED, self.level().getGameTime());
+                    return true;
+                }
+
+
+            }
+
+            return false;
+        })
         ;
 
         private final OnCooldownAbility ability;
@@ -34,8 +48,8 @@ public class HallowedAbilities {
             this.ability = a;
         }
 
-        public void trigAbility(LivingEntity self, ItemStack targStack, ItemStack selfStack ) {
-            ability.v(self, targStack, selfStack);
+        public boolean trigAbility(LivingEntity selfEntity, ItemStack selfStack ) {
+            return ability.v(selfEntity, selfStack);
         }
 
     }

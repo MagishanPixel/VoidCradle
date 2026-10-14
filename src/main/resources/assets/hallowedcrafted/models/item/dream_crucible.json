@@ -162,5 +162,13 @@
 		"head": {
 			"translation": [0, 5.75, 0]
 		}
-	}
+	},
+	"overrides": [
+		{
+			"predicate": {
+				"hallowedcrafted:drained": 1
+			},
+			"model": "hallowedcrafted:item/dream_crucible_drained"
+		}
+	]
 }

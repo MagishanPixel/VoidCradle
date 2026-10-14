@@ -15,7 +15,7 @@ public class HallowedValues {
 
     public void insertStack(ItemStack stack) {
         if (stack.getItem() instanceof HallowedItem item) {
-            mapValues.computeIfAbsent(item.getHallowedCondition(), v -> new ArrayList<>()).add(stack.copy());
+            mapValues.computeIfAbsent(item.getHallowedCondition(), v -> new ArrayList<>()).add(stack);
         }
     }
 
@@ -51,6 +51,14 @@ public class HallowedValues {
                 }
             });
         }
+    }
+
+    public List<ItemStack> fetchStacks(HallowedAbilities.Conditions condition) {
+        return mapValues.get(condition);
+    }
+
+    public boolean hasCondition(HallowedAbilities.Conditions conditions) {
+        return mapValues.containsKey(conditions);
     }
 
 }

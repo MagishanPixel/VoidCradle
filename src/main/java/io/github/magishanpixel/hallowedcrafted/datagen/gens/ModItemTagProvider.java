@@ -24,6 +24,8 @@ public class ModItemTagProvider extends IntrinsicHolderTagsProvider<Item> {
 
         tag(CuriosTags.CURIO)
                 .add(ModItems.INFERNAL_MARK.asItem())
+                .add(ModItems.DREAM_CRUCIBLE.asItem())
+                .add(ModItems.SANGUINE_CHALICE.asItem())
         ;
     }
 }
