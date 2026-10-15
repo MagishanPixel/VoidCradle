@@ -4,7 +4,11 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ItemCooldownMixin",
-    "ItemCooldownAccessor"
+    "ItemCooldownAccessor",
+    "MobMixin",
+    "EntityMixin",
+    "LivingEntityMixin",
+    "EntityAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

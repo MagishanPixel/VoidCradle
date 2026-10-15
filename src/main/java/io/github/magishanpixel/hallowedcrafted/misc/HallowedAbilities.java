@@ -1,6 +1,7 @@
 package io.github.magishanpixel.hallowedcrafted.misc;
 
 import io.github.magishanpixel.hallowedcrafted.init.ModDataComponents;
+import io.github.magishanpixel.hallowedcrafted.init.ModMobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
@@ -72,7 +73,8 @@ public class HallowedAbilities {
 
     public enum OnHit implements Ability {
         SANGUINE_CHALICE((self, targEntity) -> MGNConstants.LOGGER.info("OW, IT HURTS BRO")),
-        INFERNAL_MARK((self, targEntity) -> MGNConstants.LOGGER.info("OW, IT HURTS BRO"))
+        INFERNAL_MARK((self, targEntity) -> targEntity.addEffect(MGNUtils.emptyEffect(ModMobEffects.SOUL_BRANDED, 200, 0))),
+        NIGHTMARE_DEMON((self, targEntity) -> {})
         ;
         private final OnHitAbility ability;
         OnHit(OnHitAbility a) {
