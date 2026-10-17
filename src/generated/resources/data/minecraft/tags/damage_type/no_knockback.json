@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "hallowedcrafted:sanguine_chalice_bleed",
+      "required": false
+    },
+    {
+      "id": "hallowedcrafted:nightmare_demon_explode",
+      "required": false
+    }
+  ]
+}

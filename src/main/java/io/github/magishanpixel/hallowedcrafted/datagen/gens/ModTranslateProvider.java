@@ -15,6 +15,7 @@ public class ModTranslateProvider extends LanguageProvider {
         addItem(ModItems.INFERNAL_MARK, "Infernal Mark");
         addItem(ModItems.DREAM_CRUCIBLE, "Dream Crucible");
         addItem(ModItems.SANGUINE_CHALICE, "Sanguine Chalice");
+        addItem(ModItems.NIGHTMARE_DEMON, "Nightmare Demon");
 
         add("itemGroup.hallowedcrafted", "Hallowed Crafted");
     }

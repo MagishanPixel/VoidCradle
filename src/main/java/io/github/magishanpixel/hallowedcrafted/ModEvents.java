@@ -1,45 +1,104 @@
 package io.github.magishanpixel.hallowedcrafted;
 
 import io.github.magishanpixel.hallowedcrafted.attachmenttype.HallowedValues;
+import io.github.magishanpixel.hallowedcrafted.attachmenttype.NightmareDemonValue;
+import io.github.magishanpixel.hallowedcrafted.attachmenttype.SanguineChaliceValue;
 import io.github.magishanpixel.hallowedcrafted.init.ModAttachmentTypes;
 import io.github.magishanpixel.hallowedcrafted.init.ModMobEffects;
 import io.github.magishanpixel.hallowedcrafted.misc.HallowedAbilities;
+import io.github.magishanpixel.hallowedcrafted.misc.HallowedTags;
 import io.github.magishanpixel.hallowedcrafted.misc.MGNConstants;
 import io.github.magishanpixel.hallowedcrafted.misc.MGNUtils;
-import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.entity.living.*;
-import org.spongepowered.asm.mixin.injection.Inject;
-import top.theillusivec4.curios.api.event.CurioChangeEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+
+import java.util.List;
 
 @EventBusSubscriber(modid = MGNConstants.MOD_ID)
 public class ModEvents {
     @SubscribeEvent
-    public static void onHit(LivingDamageEvent.Post event) {
+    public static void onLivingHurt(LivingDamageEvent.Post event) {
         LivingEntity targEntity = event.getEntity();
         DamageSource source = event.getSource();
 
-        if (source.getEntity() != null) {
-            if (source.getEntity() instanceof LivingEntity attacker) {
-                if (attacker.hasData(ModAttachmentTypes.HALLOWED_VALUES)) {
-                    HallowedValues values = attacker.getData(ModAttachmentTypes.HALLOWED_VALUES);
+        if (targEntity.level() instanceof ServerLevel level) {
+            if (source.isDirect() && source.is(HallowedTags.IS_MELEE_ATTACK)) {
+                if (source.getEntity() instanceof LivingEntity attacker) {
+                    if (attacker.hasData(ModAttachmentTypes.HALLOWED_VALUES)) {
+                        HallowedValues values = attacker.getData(ModAttachmentTypes.HALLOWED_VALUES);
 
-                    values.iterate(HallowedAbilities.Conditions.ON_HIT, (selfStack, ability) -> {
-                        if (ability instanceof HallowedAbilities.OnHit v) {
-                            v.trigAbility(attacker, targEntity);
+                        values.iterate(HallowedAbilities.Conditions.ON_HIT, (selfStack, ability) -> {
+                            if (ability instanceof HallowedAbilities.OnHit v) {
+                                v.trigAbility(attacker, targEntity, event.getOriginalDamage());
+                            }
+                        });
+                    }
+                }
+
+                if (targEntity.hasData(ModAttachmentTypes.NIGHTMARE_DEMON_HEALTH)) {
+                    NightmareDemonValue val = targEntity.getData(ModAttachmentTypes.NIGHTMARE_DEMON_HEALTH);
+
+                    val.drain();
+
+                    if (val.getHealth() <= 0) {
+                        Entity attacker = val.getAttacker() != null ? level.getEntity(val.getAttacker()) : null;
+
+                        Vec3 pos = targEntity.position();
+
+                        double dist = 3;
+
+                        AABB box = new AABB(
+                                pos.subtract(dist,dist,dist),
+                                pos.add(dist,dist,dist)
+                        );
+
+                        List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class, box, v ->
+                                v.position().distanceTo(pos) <= dist && (attacker == null || v != attacker)
+                        );
+
+                        DamageSource dmgSource;
+
+                        if (attacker == null) {
+                            dmgSource = new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(MGNConstants.DamageTypes.NIGHTMARE_DEMON_EXPLODE));
+                        } else {
+                            dmgSource = attacker.damageSources().source(MGNConstants.DamageTypes.NIGHTMARE_DEMON_EXPLODE);
                         }
-                    });
-                 }
+
+                        list.forEach(v -> {
+                            v.hurt(dmgSource, val.getDamage());
+                        });
+
+                        targEntity.removeData(ModAttachmentTypes.NIGHTMARE_DEMON_HEALTH);
+                    }
+                }
+
+            }
+
+            if (source.is(MGNConstants.DamageTypes.SANGUINE_CHALICE_BLEED)) {
+                Entity entity = source.getEntity();
+
+                if (entity != null) {
+                    if (entity instanceof LivingEntity livingEntity) {
+                        livingEntity.heal(0.5f);
+                    }
+                }
             }
         }
+
     }
 
     @SubscribeEvent

@@ -21,6 +21,7 @@ public class ModItems {
     public static final DeferredItem<Item> INFERNAL_MARK = regHallowed("infernal_mark", HallowedAbilities.Conditions.ON_HIT, HallowedAbilities.OnHit.INFERNAL_MARK);
     public static final DeferredItem<Item> SANGUINE_CHALICE = regHallowed("sanguine_chalice", HallowedAbilities.Conditions.ON_HIT, HallowedAbilities.OnHit.SANGUINE_CHALICE);
     public static final DeferredItem<Item> DREAM_CRUCIBLE = ITEMS.registerItem("dream_crucible", p -> new DreamCrucibleItem(p.component(ModDataComponents.LAST_TICKED.get(), -1L)), prop());
+    public static final DeferredItem<Item> NIGHTMARE_DEMON = regHallowed("nightmare_demon", HallowedAbilities.Conditions.ON_HIT, HallowedAbilities.OnHit.NIGHTMARE_DEMON);
 
     private static DeferredItem<Item> regHallowed(String name, HallowedAbilities.Conditions condition, HallowedAbilities.Ability ability) {
         return ITEMS.registerItem(name, p -> new HallowedItem(p, condition, ability), prop());
@@ -33,6 +34,7 @@ public class ModItems {
                 output.accept(INFERNAL_MARK);
                 output.accept(SANGUINE_CHALICE);
                 output.accept(DREAM_CRUCIBLE);
+                output.accept(NIGHTMARE_DEMON);
             })
             .build());
 

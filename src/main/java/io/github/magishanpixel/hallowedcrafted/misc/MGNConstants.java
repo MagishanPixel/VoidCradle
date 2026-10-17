@@ -1,6 +1,9 @@
 package io.github.magishanpixel.hallowedcrafted.misc;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.DamageType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -10,5 +13,14 @@ public class MGNConstants {
 
     public static ResourceLocation newId(String name) {
         return ResourceLocation.fromNamespaceAndPath(MOD_ID, name);
+    }
+
+    public static class DamageTypes {
+        public static final ResourceKey<DamageType> SANGUINE_CHALICE_BLEED = ResourceKey.create(Registries.DAMAGE_TYPE, MGNConstants.newId("sanguine_chalice_bleed"));
+        public static final ResourceKey<DamageType> NIGHTMARE_DEMON_EXPLODE = ResourceKey.create(Registries.DAMAGE_TYPE, MGNConstants.newId("nightmare_demon_explode"));
+
+        private static ResourceKey<DamageType> dmgOf(String name) {
+            return ResourceKey.create(Registries.DAMAGE_TYPE, newId(name));
+        }
     }
 }
