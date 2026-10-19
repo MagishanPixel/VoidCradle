@@ -3,6 +3,10 @@
     {
       "id": "hallowedcrafted:nightmare_demon_explode",
       "required": false
+    },
+    {
+      "id": "hallowedcrafted:sanguine_chalice_bleed",
+      "required": false
     }
   ]
 }

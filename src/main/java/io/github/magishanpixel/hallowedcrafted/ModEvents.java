@@ -2,9 +2,13 @@ package io.github.magishanpixel.hallowedcrafted;
 
 import io.github.magishanpixel.hallowedcrafted.attachmenttype.HallowedValues;
 import io.github.magishanpixel.hallowedcrafted.attachmenttype.NightmareDemonValue;
+import io.github.magishanpixel.hallowedcrafted.attachmenttype.ReserveHealValue;
 import io.github.magishanpixel.hallowedcrafted.attachmenttype.SanguineChaliceValue;
+import io.github.magishanpixel.hallowedcrafted.entity.StainedScimitarEntity;
 import io.github.magishanpixel.hallowedcrafted.init.ModAttachmentTypes;
+import io.github.magishanpixel.hallowedcrafted.init.ModItems;
 import io.github.magishanpixel.hallowedcrafted.init.ModMobEffects;
+import io.github.magishanpixel.hallowedcrafted.item.HallowedItem;
 import io.github.magishanpixel.hallowedcrafted.misc.HallowedAbilities;
 import io.github.magishanpixel.hallowedcrafted.misc.HallowedTags;
 import io.github.magishanpixel.hallowedcrafted.misc.MGNConstants;
@@ -18,6 +22,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -25,6 +30,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 import java.util.List;
 
@@ -130,6 +136,42 @@ public class ModEvents {
 
 
 
+        }
+    }
+
+    @SubscribeEvent
+    public static void onHeal(LivingHealEvent event) {
+        LivingEntity entity = event.getEntity();
+
+        if (!entity.level().isClientSide()) {
+            if (entity.hasData(ModAttachmentTypes.HALLOWED_VALUES)) {
+                HallowedValues values = entity.getData(ModAttachmentTypes.HALLOWED_VALUES);
+
+                if (!values.isEmpty(HallowedAbilities.Conditions.ON_HEAL)) {
+                    ReserveHealValue healVal = entity.getData(ModAttachmentTypes.RESERVE_HEAL);
+                    healVal.add(event.getAmount());
+
+                    if (!entity.hasData(ModAttachmentTypes.RESERVE_HEAL)) {
+                        entity.setData(ModAttachmentTypes.RESERVE_HEAL, healVal);
+                    }
+
+                    values.iterate(HallowedAbilities.Conditions.ON_HEAL, (stack, ability) -> {
+                        if (stack.getItem() instanceof HallowedItem hallowedItem) {
+                            if (hallowedItem.getAbility() instanceof HallowedAbilities.OnHeal v) {
+                                if (v.trigAbility(entity, healVal.getHeals())) {
+                                    healVal.markDelete();
+                                }
+                            }
+                        }
+                    });
+
+                    if (healVal.markedDelete()) {
+                        entity.removeData(ModAttachmentTypes.RESERVE_HEAL);
+                    }
+                }
+
+
+            }
         }
     }
 

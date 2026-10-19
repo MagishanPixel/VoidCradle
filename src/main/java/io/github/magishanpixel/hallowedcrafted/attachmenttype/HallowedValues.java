@@ -5,9 +5,7 @@ import io.github.magishanpixel.hallowedcrafted.misc.HallowedAbilities;
 import io.github.magishanpixel.hallowedcrafted.misc.HallowedTags;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 import java.util.function.Consumer;
 
 public class HallowedValues {
@@ -35,6 +33,10 @@ public class HallowedValues {
         }
     }
 
+    public boolean isEmpty(HallowedAbilities.Conditions conditions) {
+        return !mapValues.containsKey(conditions);
+    }
+
     public boolean isEmpty() {
         return mapValues.isEmpty();
     }
@@ -45,11 +47,37 @@ public class HallowedValues {
 
     public void iterate(HallowedAbilities.Conditions condition, AbilityIteration abilityConsumer) {
         if (mapValues.containsKey(condition)) {
-            mapValues.get(condition).forEach(stack -> {
+
+            Iterator<ItemStack> iterator = mapValues.get(condition).iterator();
+
+            // Worried about memory usage though
+            HashSet<HallowedAbilities.Ability> set = null;
+
+            while (iterator.hasNext()) {
+                ItemStack stack = iterator.next();
+
                 if (stack.getItem() instanceof HallowedItem item) {
-                    abilityConsumer.v(stack, item.getAbility());
+                    HallowedAbilities.Ability ability = item.getAbility();
+
+                    boolean allowTrig = set == null;
+
+                    if (!allowTrig) {
+                        allowTrig = set.contains(ability);
+                    }
+
+                    if (allowTrig) {
+                        abilityConsumer.v(stack, ability);
+                        if (set == null) {
+                            set = new HashSet<>();
+                        }
+                        set.add(ability);
+                    }
+
                 }
-            });
+
+            }
+
+
         }
     }
 

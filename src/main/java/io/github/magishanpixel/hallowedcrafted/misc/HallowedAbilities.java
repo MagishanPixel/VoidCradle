@@ -27,6 +27,10 @@ public class HallowedAbilities {
         boolean v(LivingEntity self,ItemStack selfStack);
     }
 
+    public interface OnHealAbility {
+        boolean v(LivingEntity self, float healAmount);
+    }
+
     // Just so I could put all of these 3 easily in HallowedItem ig instead of "HealingHallowedItem"
     public interface Ability {}
 
@@ -60,17 +64,27 @@ public class HallowedAbilities {
     }
 
     public enum OnHeal implements Ability {
-        STAINED_SCIMITAR(v -> MGNConstants.LOGGER.info("BRO IS HEALING AHJAHH"))
+        STAINED_SCIMITAR((v, heal) -> {
+            if (heal >= 4f) {
+                int a = Math.min(v.hasEffect(ModMobEffects.STAINED_SCIMITAR_STACK) ? v.getEffect(ModMobEffects.STAINED_SCIMITAR_STACK).getAmplifier() + 1 : 0, 8);
+
+                v.addEffect(MGNUtils.emptyEffect(ModMobEffects.STAINED_SCIMITAR_STACK, 200, a));
+
+                return true;
+            }
+
+            return false;
+        })
         ;
 
-        private final Consumer<LivingEntity> ability;
+        private final OnHealAbility ability;
 
-        OnHeal(Consumer<LivingEntity> a) {
+        OnHeal(OnHealAbility a) {
             this.ability = a;
         }
 
-        public void trigAbility(LivingEntity self) {
-            ability.accept(self);
+        public boolean trigAbility(LivingEntity self, float healamount) {
+            return ability.v(self, healamount);
         }
 
     }

@@ -2,6 +2,7 @@ package io.github.magishanpixel.hallowedcrafted.init;
 
 import io.github.magishanpixel.hallowedcrafted.item.DreamCrucibleItem;
 import io.github.magishanpixel.hallowedcrafted.item.HallowedItem;
+import io.github.magishanpixel.hallowedcrafted.item.TestItem;
 import io.github.magishanpixel.hallowedcrafted.misc.HallowedAbilities;
 import io.github.magishanpixel.hallowedcrafted.misc.MGNConstants;
 import net.minecraft.core.registries.Registries;
@@ -22,6 +23,9 @@ public class ModItems {
     public static final DeferredItem<Item> SANGUINE_CHALICE = regHallowed("sanguine_chalice", HallowedAbilities.Conditions.ON_HIT, HallowedAbilities.OnHit.SANGUINE_CHALICE);
     public static final DeferredItem<Item> DREAM_CRUCIBLE = ITEMS.registerItem("dream_crucible", p -> new DreamCrucibleItem(p.component(ModDataComponents.LAST_TICKED.get(), -1L)), prop());
     public static final DeferredItem<Item> NIGHTMARE_DEMON = regHallowed("nightmare_demon", HallowedAbilities.Conditions.ON_HIT, HallowedAbilities.OnHit.NIGHTMARE_DEMON);
+    public static final DeferredItem<Item> STAINED_SCIMITAR = regHallowed("stained_scimitar", HallowedAbilities.Conditions.ON_HEAL, HallowedAbilities.OnHeal.STAINED_SCIMITAR);
+    public static final DeferredItem<Item> TEST_ITEM = ITEMS.registerItem("test_item", TestItem::new, prop());
+    public static final DeferredItem<Item> STAINED_SCIMITAR_PROJECTILE = ITEMS.registerSimpleItem("stained_scimitar_projectile", prop());
 
     private static DeferredItem<Item> regHallowed(String name, HallowedAbilities.Conditions condition, HallowedAbilities.Ability ability) {
         return ITEMS.registerItem(name, p -> new HallowedItem(p, condition, ability), prop());
@@ -35,6 +39,7 @@ public class ModItems {
                 output.accept(SANGUINE_CHALICE);
                 output.accept(DREAM_CRUCIBLE);
                 output.accept(NIGHTMARE_DEMON);
+                output.accept(STAINED_SCIMITAR);
             })
             .build());
 

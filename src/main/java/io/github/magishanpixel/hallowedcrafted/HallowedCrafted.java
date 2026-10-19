@@ -1,9 +1,6 @@
 package io.github.magishanpixel.hallowedcrafted;
 
-import io.github.magishanpixel.hallowedcrafted.init.ModAttachmentTypes;
-import io.github.magishanpixel.hallowedcrafted.init.ModDataComponents;
-import io.github.magishanpixel.hallowedcrafted.init.ModItems;
-import io.github.magishanpixel.hallowedcrafted.init.ModMobEffects;
+import io.github.magishanpixel.hallowedcrafted.init.*;
 import io.github.magishanpixel.hallowedcrafted.misc.MGNConstants;
 import org.slf4j.Logger;
 
@@ -20,5 +17,6 @@ public class HallowedCrafted {
         ModAttachmentTypes.init(bus);
         ModDataComponents.init(bus);
         ModMobEffects.init(bus);
+        ModEntities.init(bus);
     }
 }
