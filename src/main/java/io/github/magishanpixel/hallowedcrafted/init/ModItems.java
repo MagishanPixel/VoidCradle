@@ -1,5 +1,6 @@
 package io.github.magishanpixel.hallowedcrafted.init;
 
+import io.github.magishanpixel.hallowedcrafted.item.CorpseLilyItem;
 import io.github.magishanpixel.hallowedcrafted.item.DreamCrucibleItem;
 import io.github.magishanpixel.hallowedcrafted.item.HallowedItem;
 import io.github.magishanpixel.hallowedcrafted.item.TestItem;
@@ -27,6 +28,8 @@ public class ModItems {
     public static final DeferredItem<Item> TEST_ITEM = ITEMS.registerItem("test_item", TestItem::new, prop());
     public static final DeferredItem<Item> STAINED_SCIMITAR_PROJECTILE = ITEMS.registerSimpleItem("stained_scimitar_projectile", prop());
 
+    public static final DeferredItem<Item> CORPSE_LILY = ITEMS.registerItem("corpse_lily", CorpseLilyItem::new, prop());
+
     private static DeferredItem<Item> regHallowed(String name, HallowedAbilities.Conditions condition, HallowedAbilities.Ability ability) {
         return ITEMS.registerItem(name, p -> new HallowedItem(p, condition, ability), prop());
     }
@@ -40,6 +43,7 @@ public class ModItems {
                 output.accept(DREAM_CRUCIBLE);
                 output.accept(NIGHTMARE_DEMON);
                 output.accept(STAINED_SCIMITAR);
+                output.accept(CORPSE_LILY);
             })
             .build());
 

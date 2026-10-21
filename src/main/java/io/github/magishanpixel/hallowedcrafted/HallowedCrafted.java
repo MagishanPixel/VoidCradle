@@ -18,5 +18,6 @@ public class HallowedCrafted {
         ModDataComponents.init(bus);
         ModMobEffects.init(bus);
         ModEntities.init(bus);
+        ModParticles.init(bus);
     }
 }

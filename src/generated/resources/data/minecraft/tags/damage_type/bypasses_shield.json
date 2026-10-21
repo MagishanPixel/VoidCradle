@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "hallowedcrafted:blight",
+      "required": false
+    },
+    {
       "id": "hallowedcrafted:sanguine_chalice_bleed",
       "required": false
     }

@@ -16,9 +16,10 @@ public class MGNConstants {
     }
 
     public static class DamageTypes {
-        public static final ResourceKey<DamageType> SANGUINE_CHALICE_BLEED = ResourceKey.create(Registries.DAMAGE_TYPE, newId("sanguine_chalice_bleed"));
-        public static final ResourceKey<DamageType> NIGHTMARE_DEMON_EXPLODE = ResourceKey.create(Registries.DAMAGE_TYPE, newId("nightmare_demon_explode"));
-        public static final ResourceKey<DamageType> STAINED_SCIMITAR = ResourceKey.create(Registries.DAMAGE_TYPE, newId("stained_scimitar"));
+        public static final ResourceKey<DamageType> SANGUINE_CHALICE_BLEED = dmgOf("sanguine_chalice_bleed");
+        public static final ResourceKey<DamageType> NIGHTMARE_DEMON_EXPLODE = dmgOf("nightmare_demon_explode");
+        public static final ResourceKey<DamageType> STAINED_SCIMITAR = dmgOf("stained_scimitar");
+        public static final ResourceKey<DamageType> BLIGHT = dmgOf("blight");
 
         private static ResourceKey<DamageType> dmgOf(String name) {
             return ResourceKey.create(Registries.DAMAGE_TYPE, newId(name));

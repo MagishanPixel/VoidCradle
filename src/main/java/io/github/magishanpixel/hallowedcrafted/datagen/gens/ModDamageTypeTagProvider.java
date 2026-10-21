@@ -23,17 +23,22 @@ public class ModDamageTypeTagProvider extends DamageTypeTagsProvider {
         tag(DamageTypeTags.NO_KNOCKBACK)
                 .addOptional(MGNConstants.DamageTypes.SANGUINE_CHALICE_BLEED.location())
                 .addOptional(MGNConstants.DamageTypes.NIGHTMARE_DEMON_EXPLODE.location())
-                .addOptional(MGNConstants.DamageTypes.SANGUINE_CHALICE_BLEED.location())
+                .addOptional(MGNConstants.DamageTypes.BLIGHT.location())
+                .addOptional(MGNConstants.DamageTypes.STAINED_SCIMITAR.location())
         ;
 
-        tag(DamageTypeTags.BYPASSES_SHIELD).addOptional(MGNConstants.DamageTypes.SANGUINE_CHALICE_BLEED.location());
-        tag(DamageTypeTags.BYPASSES_ARMOR).addOptional(MGNConstants.DamageTypes.SANGUINE_CHALICE_BLEED.location());
+        tag(DamageTypeTags.BYPASSES_SHIELD)
+                .addOptional(MGNConstants.DamageTypes.BLIGHT.location())
+                .addOptional(MGNConstants.DamageTypes.SANGUINE_CHALICE_BLEED.location());
+        tag(DamageTypeTags.BYPASSES_ARMOR)
+                .addOptional(MGNConstants.DamageTypes.BLIGHT.location())
+                .addOptional(MGNConstants.DamageTypes.SANGUINE_CHALICE_BLEED.location());
 
         tag(DamageTypeTags.BYPASSES_COOLDOWN)
                 .addOptional(MGNConstants.DamageTypes.NIGHTMARE_DEMON_EXPLODE.location())
                 .addOptional(MGNConstants.DamageTypes.SANGUINE_CHALICE_BLEED.location())
+                .addOptional(MGNConstants.DamageTypes.STAINED_SCIMITAR.location())
         ;
-
 
         tag(HallowedTags.IS_MELEE_ATTACK)
                 .add(DamageTypes.MOB_ATTACK)

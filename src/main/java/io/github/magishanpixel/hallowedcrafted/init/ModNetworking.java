@@ -2,6 +2,7 @@ package io.github.magishanpixel.hallowedcrafted.init;
 
 import io.github.magishanpixel.hallowedcrafted.misc.MGNConstants;
 import io.github.magishanpixel.hallowedcrafted.networking.C2S.StainedScimitarPacket;
+import io.github.magishanpixel.hallowedcrafted.networking.S2C.BlightSporeParticlePacket;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -15,5 +16,6 @@ public class ModNetworking {
         final PayloadRegistrar registrar = event.registrar("1");
 
         registrar.playToServer(StainedScimitarPacket.TYPE, StainedScimitarPacket.STREAM_CODEC, StainedScimitarPacket::handle);
+        registrar.playToClient(BlightSporeParticlePacket.TYPE, BlightSporeParticlePacket.STREAM_CODEC, BlightSporeParticlePacket::handle);
     }
 }

@@ -9,7 +9,11 @@
       "required": false
     },
     {
-      "id": "hallowedcrafted:sanguine_chalice_bleed",
+      "id": "hallowedcrafted:blight",
+      "required": false
+    },
+    {
+      "id": "hallowedcrafted:stained_scimitar",
       "required": false
     }
   ]

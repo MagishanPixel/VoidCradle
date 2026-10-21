@@ -54,6 +54,11 @@ public class HallowedCraftedDataGen {
                             0.5f,
                             DamageEffects.HURT
                     ));
+                    context.register(MGNConstants.DamageTypes.BLIGHT, new DamageType(
+                            MGNConstants.DamageTypes.BLIGHT.location().getNamespace(),
+                            0.1f,
+                            DamageEffects.HURT
+                    ));
                     context.register(MGNConstants.DamageTypes.NIGHTMARE_DEMON_EXPLODE, new DamageType(
                             MGNConstants.DamageTypes.NIGHTMARE_DEMON_EXPLODE.location().getNamespace(),
                             1f,
