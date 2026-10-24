@@ -6,7 +6,7 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.item.Item;
 
 public class ModTags {
-    public static final TagKey<Item> HALLOWED_ITEMS = itemOf("hallowed_items");
+    public static final TagKey<Item> RISK_ITEMS = itemOf("risk_of_things");
 
     // CREDIT: One of Artifacts mod's tags
     public static final TagKey<DamageType> IS_MELEE_ATTACK = dmgOf("is_melee_attack");

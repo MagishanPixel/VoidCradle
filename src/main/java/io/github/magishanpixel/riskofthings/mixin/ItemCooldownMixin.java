@@ -24,8 +24,8 @@ public class ItemCooldownMixin {
     @Inject(method = "onCooldownStarted", at = @At("TAIL"))
     private void onCooldownsAdded(Item item, int ticks, CallbackInfo ci) {
         ServerPlayer plr = ((ItemCooldownAccessor) this).fetchPlr();
-        if (plr.hasData(ModAttachmentTypes.HALLOWED_VALUES)) {
-            RiskValues values = plr.getData(ModAttachmentTypes.HALLOWED_VALUES);
+        if (plr.hasData(ModAttachmentTypes.ABILITY_VALUES)) {
+            RiskValues values = plr.getData(ModAttachmentTypes.ABILITY_VALUES);
 
             if (values.hasCondition(RiskAbilities.Conditions.ON_COOLDOWN)) {
                 List<ItemStack> list = values.fetchStacks(RiskAbilities.Conditions.ON_COOLDOWN);

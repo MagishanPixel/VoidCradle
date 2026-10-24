@@ -33,12 +33,12 @@ public class HallowedItem extends Item implements ICurioItem {
 
         LivingEntity entity = slotContext.entity();
 
-        RiskValues values = entity.getData(ModAttachmentTypes.HALLOWED_VALUES);
+        RiskValues values = entity.getData(ModAttachmentTypes.ABILITY_VALUES);
 
         values.insertStack(stack);
 
-        if (!entity.hasData(ModAttachmentTypes.HALLOWED_VALUES)) {
-            entity.setData(ModAttachmentTypes.HALLOWED_VALUES, values);
+        if (!entity.hasData(ModAttachmentTypes.ABILITY_VALUES)) {
+            entity.setData(ModAttachmentTypes.ABILITY_VALUES, values);
         }
     }
 
@@ -49,13 +49,13 @@ public class HallowedItem extends Item implements ICurioItem {
 
         LivingEntity entity = slotContext.entity();
 
-        if (entity.hasData(ModAttachmentTypes.HALLOWED_VALUES)) {
-            RiskValues values = entity.getData(ModAttachmentTypes.HALLOWED_VALUES);
+        if (entity.hasData(ModAttachmentTypes.ABILITY_VALUES)) {
+            RiskValues values = entity.getData(ModAttachmentTypes.ABILITY_VALUES);
 
             values.removeStack(stack);
 
             if (values.isEmpty()) {
-                entity.removeData(ModAttachmentTypes.HALLOWED_VALUES);
+                entity.removeData(ModAttachmentTypes.ABILITY_VALUES);
             }
         }
     }

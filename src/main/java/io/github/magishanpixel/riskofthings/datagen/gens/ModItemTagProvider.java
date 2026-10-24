@@ -20,10 +20,11 @@ public class ModItemTagProvider extends IntrinsicHolderTagsProvider<Item> {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        tag(ModTags.HALLOWED_ITEMS).add(ModItems.INFERNAL_MARK.asItem());
+        tag(ModTags.RISK_ITEMS)
+                .add(ModItems.DREAM_CRUCIBLE.asItem())
+        ;
 
         tag(CuriosTags.CURIO)
-                .add(ModItems.INFERNAL_MARK.asItem())
                 .add(ModItems.DREAM_CRUCIBLE.asItem())
                 .add(ModItems.SANGUINE_CHALICE.asItem())
         ;

@@ -20,7 +20,6 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MGNConstants.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MGNConstants.MOD_ID);
 
-    public static final DeferredItem<Item> INFERNAL_MARK = regHallowed("infernal_mark", RiskAbilities.Conditions.ON_HIT, RiskAbilities.OnHit.INFERNAL_MARK);
     public static final DeferredItem<Item> SANGUINE_CHALICE = regHallowed("sanguine_chalice", RiskAbilities.Conditions.ON_HIT, RiskAbilities.OnHit.SANGUINE_CHALICE);
     public static final DeferredItem<Item> DREAM_CRUCIBLE = ITEMS.registerItem("dream_crucible", p -> new DreamCrucibleItem(p.component(ModDataComponents.LAST_TICKED.get(), -1L)), prop());
     public static final DeferredItem<Item> NIGHTMARE_DEMON = regHallowed("nightmare_demon", RiskAbilities.Conditions.ON_HIT, RiskAbilities.OnHit.NIGHTMARE_DEMON);
@@ -35,10 +34,9 @@ public class ModItems {
     }
 
     public static final Supplier<CreativeModeTab> MAIN_TAB = CREATIVE_MODE_TABS.register("risk_of_things", () -> CreativeModeTab.builder()
-            .icon(INFERNAL_MARK::toStack)
+            .icon(STAINED_SCIMITAR::toStack)
             .title(Component.translatable("itemGroup.risk_of_things"))
             .displayItems((itemDisplayParameters, output) -> {
-                output.accept(INFERNAL_MARK);
                 output.accept(SANGUINE_CHALICE);
                 output.accept(DREAM_CRUCIBLE);
                 output.accept(NIGHTMARE_DEMON);

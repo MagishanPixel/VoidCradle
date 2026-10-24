@@ -11,26 +11,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Entity.class)
 public class EntityMixin {
-    @Inject(method = "setRemoved", at = @At("HEAD"))
-    private void onRemoved(Entity.RemovalReason removalReason, CallbackInfo ci) {
-        Entity self = (Entity) (Object) this;
 
-        if (self.hasData(ModAttachmentTypes.FORCE_TARGET_LIST)) {
-            if (self.level() instanceof ServerLevel level) {
-                self.getData(ModAttachmentTypes.FORCE_TARGET_LIST).forEach(id -> {
-                    Entity targEntity = level.getEntity(id);
-
-                    if (targEntity != null) {
-                        targEntity.removeData(ModAttachmentTypes.FORCED_TARGET);
-
-                        if (targEntity instanceof Mob mobEntity) {
-                            mobEntity.removeData(ModAttachmentTypes.FORCED_TARGET);
-                            mobEntity.setTarget(null);
-                        }
-                    }
-                });
-            }
-        }
-    }
 
 }

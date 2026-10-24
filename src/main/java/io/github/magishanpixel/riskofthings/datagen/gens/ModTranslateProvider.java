@@ -12,7 +12,6 @@ public class ModTranslateProvider extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
-        addItem(ModItems.INFERNAL_MARK, "Infernal Mark");
         addItem(ModItems.DREAM_CRUCIBLE, "Dream Crucible");
         addItem(ModItems.SANGUINE_CHALICE, "Sanguine Chalice");
         addItem(ModItems.NIGHTMARE_DEMON, "Nightmare Demon");

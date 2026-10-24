@@ -110,19 +110,6 @@ public class RiskAbilities {
             }
 
         }),
-        INFERNAL_MARK((self, targEntity, damage) -> {
-            if (!targEntity.hasEffect(ModMobEffects.SOUL_BRANDED) && !targEntity.hasEffect(ModMobEffects.SOUL_BRAND_COOLDOWN)) {
-                Level level = self.level();
-
-                if (level.getRandom().nextFloat() <= 0.2f) {
-                    targEntity.addEffect(MGNUtils.emptyEffect(ModMobEffects.SOUL_BRANDED, 200, 0));
-                    level.playSound(null, targEntity, ModSoundEvents.SOUL_BRANDED.get(), SoundSource.HOSTILE, 2.0f, 1f);
-                }
-
-
-            }
-
-        }),
         NIGHTMARE_DEMON((self, targEntity, damage) -> {
             if (!targEntity.hasData(ModAttachmentTypes.NIGHTMARE_DEMON_HEALTH)) {
                 Level level = targEntity.level();
