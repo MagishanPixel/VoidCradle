@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "io.github.magishanpixel.riskofthings.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ItemCooldownMixin",
+    "ItemCooldownAccessor",
+    "MobMixin",
+    "EntityMixin",
+    "LivingEntityMixin",
+    "EntityAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

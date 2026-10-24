@@ -1,0 +1,15 @@
+{
+  "nightmare_demon_explode": {
+    "sounds": [
+      "risk_of_things:nightmare_demon_explode_0",
+      "risk_of_things:nightmare_demon_explode_1"
+    ],
+    "subtitle": "sound.risk_of_things.nightmare_demon_explode"
+  },
+  "soul_branded": {
+    "sounds": [
+      "risk_of_things:soul_branded"
+    ],
+    "subtitle": "sound.risk_of_things.soul_branded"
+  }
+}
