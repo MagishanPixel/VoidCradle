@@ -3,6 +3,7 @@ package io.github.magishanpixel.hallowedcrafted.attachmenttype;
 import io.github.magishanpixel.hallowedcrafted.item.HallowedItem;
 import io.github.magishanpixel.hallowedcrafted.misc.HallowedAbilities;
 import io.github.magishanpixel.hallowedcrafted.misc.HallowedTags;
+import io.github.magishanpixel.hallowedcrafted.misc.MGNConstants;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.*;
@@ -55,6 +56,7 @@ public class HallowedValues {
 
             while (iterator.hasNext()) {
                 ItemStack stack = iterator.next();
+                MGNConstants.LOGGER.info(stack.toString());
 
                 if (stack.getItem() instanceof HallowedItem item) {
                     HallowedAbilities.Ability ability = item.getAbility();
@@ -62,10 +64,12 @@ public class HallowedValues {
                     boolean allowTrig = set == null;
 
                     if (!allowTrig) {
-                        allowTrig = set.contains(ability);
+                        MGNConstants.LOGGER.info("we");
+                        allowTrig = !set.contains(ability);
                     }
 
                     if (allowTrig) {
+                        MGNConstants.LOGGER.info("trig");
                         abilityConsumer.v(stack, ability);
                         if (set == null) {
                             set = new HashSet<>();

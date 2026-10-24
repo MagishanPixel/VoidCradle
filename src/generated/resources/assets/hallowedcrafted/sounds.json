@@ -1,0 +1,15 @@
+{
+  "nightmare_demon_explode": {
+    "sounds": [
+      "hallowedcrafted:nightmare_demon_explode_0",
+      "hallowedcrafted:nightmare_demon_explode_1"
+    ],
+    "subtitle": "sound.hallowedcrafted.nightmare_demon_explode"
+  },
+  "soul_branded": {
+    "sounds": [
+      "hallowedcrafted:soul_branded"
+    ],
+    "subtitle": "sound.hallowedcrafted.soul_branded"
+  }
+}

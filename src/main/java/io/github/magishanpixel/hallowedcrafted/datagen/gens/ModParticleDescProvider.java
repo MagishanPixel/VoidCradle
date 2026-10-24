@@ -14,5 +14,7 @@ public class ModParticleDescProvider extends ParticleDescriptionProvider {
     @Override
     protected void addDescriptions() {
         spriteSet(ModParticles.BLIGHT_SPORE.get(), MGNConstants.newId("blight_spore"), 4, false);
+        sprite(ModParticles.SOUL_BRAND.get(), MGNConstants.newId("soul_brand"));
+        spriteSet(ModParticles.NIGHTMARE_DEMON_EXPLODE.get(), MGNConstants.newId("nightmare_demon_explode"), 5, false);
     }
 }

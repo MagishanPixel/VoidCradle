@@ -5,9 +5,7 @@ import io.github.magishanpixel.hallowedcrafted.attachmenttype.NightmareDemonValu
 import io.github.magishanpixel.hallowedcrafted.attachmenttype.ReserveHealValue;
 import io.github.magishanpixel.hallowedcrafted.attachmenttype.SanguineChaliceValue;
 import io.github.magishanpixel.hallowedcrafted.entity.StainedScimitarEntity;
-import io.github.magishanpixel.hallowedcrafted.init.ModAttachmentTypes;
-import io.github.magishanpixel.hallowedcrafted.init.ModItems;
-import io.github.magishanpixel.hallowedcrafted.init.ModMobEffects;
+import io.github.magishanpixel.hallowedcrafted.init.*;
 import io.github.magishanpixel.hallowedcrafted.item.HallowedItem;
 import io.github.magishanpixel.hallowedcrafted.misc.HallowedAbilities;
 import io.github.magishanpixel.hallowedcrafted.misc.HallowedTags;
@@ -15,6 +13,7 @@ import io.github.magishanpixel.hallowedcrafted.misc.MGNConstants;
 import io.github.magishanpixel.hallowedcrafted.misc.MGNUtils;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -62,6 +61,18 @@ public class ModEvents {
 
                     if (val.getHealth() <= 0) {
                         Entity attacker = val.getAttacker() != null ? level.getEntity(val.getAttacker()) : null;
+
+                        level.playSound(null, targEntity, ModSoundEvents.NIGHTMARE_DEMON_EXPLODE.get(), SoundSource.HOSTILE, 1.0f, 1.0f);
+
+                        Vec3 centerBound = targEntity.getBoundingBox().getCenter();
+
+                        level.sendParticles(ModParticles.NIGHTMARE_DEMON_EXPLODE.get(),
+                                centerBound.x(),
+                                centerBound.y(),
+                                centerBound.z(),
+                                1,
+                                0,0,0,0
+                        );
 
                         Vec3 pos = targEntity.position();
 

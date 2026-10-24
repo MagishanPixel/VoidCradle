@@ -32,6 +32,7 @@ public class HallowedCraftedDataGen {
         generator.addProvider(event.includeServer(), new ModItemTagProvider(output, lookupProvider, existingFileHelper));
         generator.addProvider(event.includeClient(), new ModParticleDescProvider(output, existingFileHelper));
         generator.addProvider(event.includeServer(), new ModCurioProvider(output, existingFileHelper, lookupProvider));
+        generator.addProvider(event.includeClient(), new ModSoundsProvider(output, existingFileHelper));
 
         if (event.includeServer()) {
             damageType(event);

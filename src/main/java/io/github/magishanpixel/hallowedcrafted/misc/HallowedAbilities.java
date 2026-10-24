@@ -5,11 +5,11 @@ import io.github.magishanpixel.hallowedcrafted.attachmenttype.SanguineChaliceVal
 import io.github.magishanpixel.hallowedcrafted.init.ModAttachmentTypes;
 import io.github.magishanpixel.hallowedcrafted.init.ModDataComponents;
 import io.github.magishanpixel.hallowedcrafted.init.ModMobEffects;
+import io.github.magishanpixel.hallowedcrafted.init.ModSoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-
-import java.util.function.Consumer;
 
 public class HallowedAbilities {
 
@@ -93,27 +93,42 @@ public class HallowedAbilities {
         SANGUINE_CHALICE((self, targEntity, damage) -> {
             Level level = targEntity.level();
 
-            SanguineChaliceValue val;
+            if (level.getRandom().nextFloat() <= 0.1f) {
+                SanguineChaliceValue val;
 
-            if (!targEntity.hasData(ModAttachmentTypes.SANGUINE_CHALICE_BLEED)) {
-                val = new SanguineChaliceValue(self.getUUID(), 100, 0);
-            } else {
-                val = targEntity.getData(ModAttachmentTypes.SANGUINE_CHALICE_BLEED);
-            }
+                if (!targEntity.hasData(ModAttachmentTypes.SANGUINE_CHALICE_BLEED)) {
+                    val = new SanguineChaliceValue(self.getUUID(), 100, 0);
+                } else {
+                    val = targEntity.getData(ModAttachmentTypes.SANGUINE_CHALICE_BLEED);
+                }
 
-            val.increaseAmplifier(100);
+                val.increaseAmplifier(100);
 
-            if (!targEntity.hasData(ModAttachmentTypes.SANGUINE_CHALICE_BLEED)) {
-                targEntity.setData(ModAttachmentTypes.SANGUINE_CHALICE_BLEED, val);
+                if (!targEntity.hasData(ModAttachmentTypes.SANGUINE_CHALICE_BLEED)) {
+                    targEntity.setData(ModAttachmentTypes.SANGUINE_CHALICE_BLEED, val);
+                }
             }
 
         }),
-        INFERNAL_MARK((self, targEntity, damage) -> targEntity.addEffect(MGNUtils.emptyEffect(ModMobEffects.SOUL_BRANDED, 200, 0))),
+        INFERNAL_MARK((self, targEntity, damage) -> {
+            if (!targEntity.hasEffect(ModMobEffects.SOUL_BRANDED) && !targEntity.hasEffect(ModMobEffects.SOUL_BRAND_COOLDOWN)) {
+                Level level = self.level();
+
+                if (level.getRandom().nextFloat() <= 0.2f) {
+                    targEntity.addEffect(MGNUtils.emptyEffect(ModMobEffects.SOUL_BRANDED, 200, 0));
+                    level.playSound(null, targEntity, ModSoundEvents.SOUL_BRANDED.get(), SoundSource.HOSTILE, 2.0f, 1f);
+                }
+
+
+            }
+
+        }),
         NIGHTMARE_DEMON((self, targEntity, damage) -> {
             if (!targEntity.hasData(ModAttachmentTypes.NIGHTMARE_DEMON_HEALTH)) {
                 Level level = targEntity.level();
 
-                if (level.getRandom().nextFloat() <= 0.35f) {
+                if (level.getRandom().nextFloat() <= 0.25f) {
+
                     NightmareDemonValue val = new NightmareDemonValue(3, self.getUUID(), damage/2f);
 
                     targEntity.setData(ModAttachmentTypes.NIGHTMARE_DEMON_HEALTH, val);

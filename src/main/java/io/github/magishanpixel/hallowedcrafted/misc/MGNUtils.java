@@ -4,6 +4,8 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Holder;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -16,6 +18,10 @@ public class MGNUtils {
             ByteBufCodecs.DOUBLE, Vec3::z,
             Vec3::new
     );
+
+    public static float quickRad(double deg) {
+        return (float) Math.toRadians(deg);
+    }
 
     public static MobEffectInstance emptyEffect(Holder<MobEffect> targEff, int dur, int amp) {
         return new MobEffectInstance(targEff, dur, amp, false, false, true);

@@ -1,7 +1,10 @@
 package io.github.magishanpixel.hallowedcrafted.client;
 
 import io.github.magishanpixel.hallowedcrafted.client.particle.BlightSporeParticle;
+import io.github.magishanpixel.hallowedcrafted.client.particle.SoulBrandParticle;
+import io.github.magishanpixel.hallowedcrafted.client.particle.SquarePlaneParticle;
 import io.github.magishanpixel.hallowedcrafted.client.renderer.entity.CorpseLilyEntityRenderer;
+import io.github.magishanpixel.hallowedcrafted.client.renderer.entity.NightmareDemonEntityRenderer;
 import io.github.magishanpixel.hallowedcrafted.client.renderer.entity.StainedScimitarEntityRenderer;
 import io.github.magishanpixel.hallowedcrafted.client.renderer.item.CorpseLilyItemRenderer;
 import io.github.magishanpixel.hallowedcrafted.entity.CorpseLilyEntity;
@@ -27,6 +30,7 @@ import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import org.joml.Quaternionf;
 
 @EventBusSubscriber(modid = MGNConstants.MOD_ID)
 @Mod(value = MGNConstants.MOD_ID, dist = Dist.CLIENT)
@@ -57,6 +61,7 @@ public class HallowedCraftedClient {
     private static void regEntityRenderers() {
         EntityRenderers.register(ModEntities.STAINED_SCIMITAR.get(), StainedScimitarEntityRenderer::new);
         EntityRenderers.register(ModEntities.CORPSE_LILY.get(), CorpseLilyEntityRenderer::new);
+        EntityRenderers.register(ModEntities.NIGHTMARE_DEMON.get(), NightmareDemonEntityRenderer::new);
     }
 
     @SubscribeEvent
@@ -74,5 +79,7 @@ public class HallowedCraftedClient {
     @SubscribeEvent
     public static void registerParticles(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(ModParticles.BLIGHT_SPORE.get(), BlightSporeParticle.Provider::new);
+        event.registerSpriteSet(ModParticles.SOUL_BRAND.get(), SoulBrandParticle.Provider::new);
+        event.registerSpriteSet(ModParticles.NIGHTMARE_DEMON_EXPLODE.get(), v -> new SquarePlaneParticle.Provider(v, 2f, 5, 10, new Quaternionf().rotateXYZ((float) Math.toRadians(90d),0,0)));
     }
 }

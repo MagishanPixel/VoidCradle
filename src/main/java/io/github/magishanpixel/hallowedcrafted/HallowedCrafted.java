@@ -2,9 +2,6 @@ package io.github.magishanpixel.hallowedcrafted;
 
 import io.github.magishanpixel.hallowedcrafted.init.*;
 import io.github.magishanpixel.hallowedcrafted.misc.MGNConstants;
-import org.slf4j.Logger;
-
-import com.mojang.logging.LogUtils;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -19,5 +16,6 @@ public class HallowedCrafted {
         ModMobEffects.init(bus);
         ModEntities.init(bus);
         ModParticles.init(bus);
+        ModSoundEvents.init(bus);
     }
 }

@@ -1,6 +1,8 @@
 package io.github.magishanpixel.hallowedcrafted.mobeffect;
 
+import io.github.magishanpixel.hallowedcrafted.client.particle.particletype.TargetedParticleType;
 import io.github.magishanpixel.hallowedcrafted.init.ModAttachmentTypes;
+import io.github.magishanpixel.hallowedcrafted.init.ModParticles;
 import io.github.magishanpixel.hallowedcrafted.misc.MGNConstants;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -24,64 +26,66 @@ public class SoulBrandMobEffect extends MobEffect {
 
     @Override
     public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
-        if (livingEntity.level() instanceof ServerLevel level) {
-            Vec3 pos = livingEntity.position();
+        if (livingEntity.isAlive() && !livingEntity.isRemoved()) {
+            if (livingEntity.level() instanceof ServerLevel level) {
+                Vec3 pos = livingEntity.position();
 
-            level.sendParticles(ParticleTypes.LARGE_SMOKE, pos.x(), pos.y(), pos.z(),  3, 0, 0, 0, 0);
+                level.sendParticles(new TargetedParticleType(ModParticles.SOUL_BRAND.get(), livingEntity.getId()), pos.x(), pos.y(), pos.z(), 1, 0, 0, 0, 0);
 
-            double dist = 10;
-            AABB box = new AABB(
-                    pos.subtract(dist, dist ,dist),
-                    pos.add(dist, dist ,dist)
-            );
+                double dist = 10;
+                AABB box = new AABB(
+                        pos.subtract(dist, dist ,dist),
+                        pos.add(dist, dist ,dist)
+                );
 
-            HashSet<Integer> forcedList = livingEntity.getData(ModAttachmentTypes.FORCE_TARGET_LIST);
+                HashSet<Integer> forcedList = livingEntity.getData(ModAttachmentTypes.FORCE_TARGET_LIST);
 
-            int selfId = livingEntity.getId();
+                int selfId = livingEntity.getId();
 
-            List<Mob> mobList = level.getEntitiesOfClass(Mob.class, box, v -> v.getId() != selfId && v.getAttribute(Attributes.ATTACK_DAMAGE) != null && (forcedList.isEmpty() || !forcedList.contains(v.getId())));
+                List<Mob> mobList = level.getEntitiesOfClass(Mob.class, box, v -> v.getId() != selfId && v.getAttribute(Attributes.ATTACK_DAMAGE) != null && (forcedList.isEmpty() || !forcedList.contains(v.getId())));
 
-            if (!mobList.isEmpty()) {
-                if (!forcedList.isEmpty()) {
-                    Iterator<Integer> iterator = forcedList.iterator();
+                if (!mobList.isEmpty()) {
+                    if (!forcedList.isEmpty()) {
+                        Iterator<Integer> iterator = forcedList.iterator();
 
-                    while (iterator.hasNext()) {
-                        Integer id = iterator.next();
+                        while (iterator.hasNext()) {
+                            Integer id = iterator.next();
 
-                        boolean survive = false;
-                        Entity targEntity = level.getEntity(id);
+                            boolean survive = false;
+                            Entity targEntity = level.getEntity(id);
 
-                        if (targEntity != null) {
-                            if (targEntity.isAlive() && !targEntity.isRemoved()) {
-                                if (targEntity instanceof Mob mob) {
-                                    survive = pos.distanceTo(mob.position()) <= dist;
-                                    if (!survive) {
-                                        mob.removeData(ModAttachmentTypes.FORCED_TARGET);
-                                        mob.setTarget(null);
+                            if (targEntity != null) {
+                                if (targEntity.isAlive() && !targEntity.isRemoved()) {
+                                    if (targEntity instanceof Mob mob) {
+                                        survive = pos.distanceTo(mob.position()) <= dist;
+                                        if (!survive) {
+                                            mob.removeData(ModAttachmentTypes.FORCED_TARGET);
+                                            mob.setTarget(null);
+                                        }
                                     }
                                 }
                             }
-                        }
 
-                        if (!survive) {
-                            iterator.remove();
-                        }
-                    }
-                }
-
-                mobList.forEach(targentity -> {
-                    if (!targentity.hasData(ModAttachmentTypes.FORCED_TARGET)) {
-                        if (pos.distanceTo(targentity.position()) <= dist) {
-                            targentity.setData(ModAttachmentTypes.FORCED_TARGET, selfId);
-                            forcedList.add(targentity.getId());
-                            targentity.setTarget(null);
+                            if (!survive) {
+                                iterator.remove();
+                            }
                         }
                     }
-                });
 
-                if (!forcedList.isEmpty()) {
-                    if (!livingEntity.hasData(ModAttachmentTypes.FORCE_TARGET_LIST)) {
-                        livingEntity.setData(ModAttachmentTypes.FORCE_TARGET_LIST, forcedList);
+                    mobList.forEach(targentity -> {
+                        if (!targentity.hasData(ModAttachmentTypes.FORCED_TARGET)) {
+                            if (pos.distanceTo(targentity.position()) <= dist) {
+                                targentity.setData(ModAttachmentTypes.FORCED_TARGET, selfId);
+                                forcedList.add(targentity.getId());
+                                targentity.setTarget(null);
+                            }
+                        }
+                    });
+
+                    if (!forcedList.isEmpty()) {
+                        if (!livingEntity.hasData(ModAttachmentTypes.FORCE_TARGET_LIST)) {
+                            livingEntity.setData(ModAttachmentTypes.FORCE_TARGET_LIST, forcedList);
+                        }
                     }
                 }
             }

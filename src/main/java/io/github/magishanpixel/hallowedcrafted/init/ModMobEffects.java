@@ -14,7 +14,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class ModMobEffects {
     public static final DeferredRegister<MobEffect> MOB_EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, MGNConstants.MOD_ID);
 
-    public static final Holder<MobEffect> SOUL_BRAND_BUILDUP = emptyEffect("soul_brand_buildup", MobEffectCategory.HARMFUL, 0xe57878);
     public static final Holder<MobEffect> SOUL_BRAND_COOLDOWN = emptyEffect("soul_brand_cooldown", MobEffectCategory.BENEFICIAL, 0x140808);
     public static final Holder<MobEffect> SOUL_BRANDED = MOB_EFFECTS.register("soul_branded", () -> new SoulBrandMobEffect(MobEffectCategory.HARMFUL, 0x970505));
     public static final Holder<MobEffect> STAINED_SCIMITAR_STACK = emptyEffect("stained_scimitar_stack", MobEffectCategory.BENEFICIAL, 0xfffff);
