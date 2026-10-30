@@ -17,5 +17,7 @@ public class RIskOfThings {
         ModEntities.init(bus);
         ModParticles.init(bus);
         ModSoundEvents.init(bus);
+        ModBlocks.init(bus);
+        ModBlockEntities.init(bus);
     }
 }

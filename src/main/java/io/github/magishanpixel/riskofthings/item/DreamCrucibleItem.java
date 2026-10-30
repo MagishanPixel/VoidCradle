@@ -6,7 +6,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-public class DreamCrucibleItem extends HallowedItem {
+public class DreamCrucibleItem extends RiskThingItem {
     public DreamCrucibleItem(Properties properties) {
         super(properties, RiskAbilities.Conditions.ON_COOLDOWN, RiskAbilities.OnCooldown.DREAM_CRUCIBLE);
     }

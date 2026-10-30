@@ -7,14 +7,17 @@ import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.damagesource.DamageEffects;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
@@ -32,6 +35,13 @@ public class HallowedCraftedDataGen {
         generator.addProvider(event.includeClient(), new ModParticleDescProvider(output, existingFileHelper));
         generator.addProvider(event.includeServer(), new ModCurioProvider(output, existingFileHelper, lookupProvider));
         generator.addProvider(event.includeClient(), new ModSoundsProvider(output, existingFileHelper));
+        generator.addProvider(event.includeServer(), new LootTableProvider(
+                output,
+                Set.of(),
+                List.of(new LootTableProvider.SubProviderEntry(v -> new ModLootableProvider(), LootContextParamSets.EMPTY)),
+                lookupProvider
+                )
+        );
 
         if (event.includeServer()) {
             damageType(event);

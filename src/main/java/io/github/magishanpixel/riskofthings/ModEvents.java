@@ -4,7 +4,7 @@ import io.github.magishanpixel.riskofthings.attachmenttype.RiskValues;
 import io.github.magishanpixel.riskofthings.attachmenttype.NightmareDemonValue;
 import io.github.magishanpixel.riskofthings.attachmenttype.ReserveHealValue;
 import io.github.magishanpixel.riskofthings.init.*;
-import io.github.magishanpixel.riskofthings.item.HallowedItem;
+import io.github.magishanpixel.riskofthings.item.RiskThingItem;
 import io.github.magishanpixel.riskofthings.misc.RiskAbilities;
 import io.github.magishanpixel.riskofthings.misc.ModTags;
 import io.github.magishanpixel.riskofthings.misc.MGNConstants;
@@ -130,7 +130,7 @@ public class ModEvents {
                     }
 
                     values.iterate(RiskAbilities.Conditions.ON_HEAL, (stack, ability) -> {
-                        if (stack.getItem() instanceof HallowedItem hallowedItem) {
+                        if (stack.getItem() instanceof RiskThingItem hallowedItem) {
                             if (hallowedItem.getAbility() instanceof RiskAbilities.OnHeal v) {
                                 if (v.trigAbility(entity, healVal.getHeals())) {
                                     healVal.markDelete();

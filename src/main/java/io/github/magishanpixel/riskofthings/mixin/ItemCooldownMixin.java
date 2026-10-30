@@ -2,7 +2,7 @@ package io.github.magishanpixel.riskofthings.mixin;
 
 import io.github.magishanpixel.riskofthings.attachmenttype.RiskValues;
 import io.github.magishanpixel.riskofthings.init.ModAttachmentTypes;
-import io.github.magishanpixel.riskofthings.item.HallowedItem;
+import io.github.magishanpixel.riskofthings.item.RiskThingItem;
 import io.github.magishanpixel.riskofthings.misc.RiskAbilities;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
@@ -35,8 +35,8 @@ public class ItemCooldownMixin {
                     while (iterator.hasNext()) {
                         ItemStack selfStack = iterator.next();
 
-                        if (selfStack.getItem() instanceof HallowedItem hallowedItem) {
-                            if (hallowedItem.getAbility() instanceof RiskAbilities.OnCooldown ability) {
+                        if (selfStack.getItem() instanceof RiskThingItem riskItem) {
+                            if (riskItem.getAbility() instanceof RiskAbilities.OnCooldown ability) {
                                 if (ability.trigAbility(plr, selfStack)) {
                                     ItemCooldowns self = (ItemCooldowns) (Object) this;
 

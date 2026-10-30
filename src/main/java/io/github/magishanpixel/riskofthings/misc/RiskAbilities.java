@@ -11,12 +11,14 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+// Yo I dunno what I should name for this class so I just combine it Risk + Abilities. Still feels weird to me though...
 public class RiskAbilities {
 
     public enum Conditions {
         ON_HIT,
         ON_COOLDOWN,
-        ON_HEAL
+        ON_HEAL,
+        ON_STAND_STILL,
     }
 
     public interface OnHitAbility {
@@ -29,6 +31,10 @@ public class RiskAbilities {
 
     public interface OnHealAbility {
         boolean v(LivingEntity self, float healAmount);
+    }
+
+    public interface OnStandStillAbility {
+        void v(LivingEntity self);
     }
 
     // Just so I could put all of these 3 easily in HallowedItem ig instead of "HealingHallowedItem"
@@ -130,6 +136,20 @@ public class RiskAbilities {
 
         public void trigAbility(LivingEntity self, LivingEntity targEntity, float damage) {
             ability.v(self, targEntity, damage);
+        }
+    }
+
+    public enum OnStandStill implements Ability {
+        BUSTLING_FUNGUS(self -> {})
+        ;
+        private final OnStandStillAbility ability;
+
+        OnStandStill(OnStandStillAbility b) {
+            this.ability = b;
+        }
+
+        public void trigAbility(LivingEntity self) {
+            ability.v(self);
         }
     }
 }

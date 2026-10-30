@@ -9,11 +9,13 @@ import net.minecraft.world.item.ItemStack;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
-public class HallowedItem extends Item implements ICurioItem {
+// The name previously was HallowedItem which the name makes sense
+// Then I renamed the mod and I had no idea what should I rename it for this class for not feeling weird... "RiskThing"??!
+public class RiskThingItem extends Item implements ICurioItem {
     private final RiskAbilities.Conditions condition;
     private final RiskAbilities.Ability ability;
 
-    public HallowedItem(Properties properties, RiskAbilities.Conditions condition, RiskAbilities.Ability ability) {
+    public RiskThingItem(Properties properties, RiskAbilities.Conditions condition, RiskAbilities.Ability ability) {
         super(properties);
         this.condition = condition;
         this.ability = ability;

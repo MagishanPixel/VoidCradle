@@ -1,0 +1,4 @@
+{
+  "parent": "builtin/entity",
+  "render_type": "minecraft:cutout"
+}

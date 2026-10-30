@@ -2,7 +2,7 @@ package io.github.magishanpixel.riskofthings.init;
 
 import io.github.magishanpixel.riskofthings.item.CorpseLilyItem;
 import io.github.magishanpixel.riskofthings.item.DreamCrucibleItem;
-import io.github.magishanpixel.riskofthings.item.HallowedItem;
+import io.github.magishanpixel.riskofthings.item.RiskThingItem;
 import io.github.magishanpixel.riskofthings.item.TestItem;
 import io.github.magishanpixel.riskofthings.misc.RiskAbilities;
 import io.github.magishanpixel.riskofthings.misc.MGNConstants;
@@ -30,7 +30,7 @@ public class ModItems {
     public static final DeferredItem<Item> CORPSE_LILY = ITEMS.registerItem("corpse_lily", CorpseLilyItem::new, prop());
 
     private static DeferredItem<Item> regHallowed(String name, RiskAbilities.Conditions condition, RiskAbilities.Ability ability) {
-        return ITEMS.registerItem(name, p -> new HallowedItem(p, condition, ability), prop());
+        return ITEMS.registerItem(name, p -> new RiskThingItem(p, condition, ability), prop());
     }
 
     public static final Supplier<CreativeModeTab> MAIN_TAB = CREATIVE_MODE_TABS.register("risk_of_things", () -> CreativeModeTab.builder()

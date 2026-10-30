@@ -3,16 +3,16 @@ package io.github.magishanpixel.riskofthings.client;
 import io.github.magishanpixel.riskofthings.client.particle.BlightSporeParticle;
 import io.github.magishanpixel.riskofthings.client.particle.SoulBrandParticle;
 import io.github.magishanpixel.riskofthings.client.particle.SquarePlaneParticle;
+import io.github.magishanpixel.riskofthings.client.renderer.block.VoidCradleBlockEntityRenderer;
 import io.github.magishanpixel.riskofthings.client.renderer.entity.CorpseLilyEntityRenderer;
 import io.github.magishanpixel.riskofthings.client.renderer.entity.StainedScimitarEntityRenderer;
 import io.github.magishanpixel.riskofthings.client.renderer.item.CorpseLilyItemRenderer;
-import io.github.magishanpixel.riskofthings.init.ModDataComponents;
-import io.github.magishanpixel.riskofthings.init.ModEntities;
-import io.github.magishanpixel.riskofthings.init.ModItems;
-import io.github.magishanpixel.riskofthings.init.ModParticles;
+import io.github.magishanpixel.riskofthings.init.*;
 import io.github.magishanpixel.riskofthings.misc.MGNConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.neoforged.api.distmarker.Dist;
@@ -22,6 +22,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterNamedRenderTypesEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
@@ -35,7 +36,6 @@ public class RIskOfThingsClient {
     @SubscribeEvent
     public static void clientInit(FMLClientSetupEvent event) {
         event.enqueueWork(RIskOfThingsClient::regItemRender);
-        event.enqueueWork(RIskOfThingsClient::regEntityRenderers);
     }
 
     @SubscribeEvent
@@ -51,11 +51,15 @@ public class RIskOfThingsClient {
             }
             return 0;
         });
+
+
     }
 
-    private static void regEntityRenderers() {
-        EntityRenderers.register(ModEntities.STAINED_SCIMITAR.get(), StainedScimitarEntityRenderer::new);
-        EntityRenderers.register(ModEntities.CORPSE_LILY.get(), CorpseLilyEntityRenderer::new);
+    @SubscribeEvent
+    public static void registerRenderers(final EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.STAINED_SCIMITAR.get(), StainedScimitarEntityRenderer::new);
+        event.registerEntityRenderer(ModEntities.CORPSE_LILY.get(), CorpseLilyEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.VOID_CRADLE.get(), VoidCradleBlockEntityRenderer::new);
     }
 
     @SubscribeEvent
@@ -76,4 +80,6 @@ public class RIskOfThingsClient {
         event.registerSpriteSet(ModParticles.SOUL_BRAND.get(), SoulBrandParticle.Provider::new);
         event.registerSpriteSet(ModParticles.NIGHTMARE_DEMON_EXPLODE.get(), v -> new SquarePlaneParticle.Provider(v, 2f, 5, 10, new Quaternionf().rotateXYZ((float) Math.toRadians(90d),0,0)));
     }
+
+
 }

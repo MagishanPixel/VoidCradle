@@ -1,23 +1,24 @@
 package io.github.magishanpixel.riskofthings.attachmenttype;
 
-import io.github.magishanpixel.riskofthings.item.HallowedItem;
+import io.github.magishanpixel.riskofthings.item.RiskThingItem;
 import io.github.magishanpixel.riskofthings.misc.RiskAbilities;
 import io.github.magishanpixel.riskofthings.misc.MGNConstants;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.*;
 
+// The name was "HallowedValues" but now it's RiskValues... I dunno man, Ever since I changed mod name Hallowed Crated -> Risk Of Things feels weird now.
 public class RiskValues {
     private final HashMap<RiskAbilities.Conditions, List<ItemStack>> mapValues = new HashMap<>();
 
     public void insertStack(ItemStack stack) {
-        if (stack.getItem() instanceof HallowedItem item) {
+        if (stack.getItem() instanceof RiskThingItem item) {
             mapValues.computeIfAbsent(item.getHallowedCondition(), v -> new ArrayList<>()).add(stack);
         }
     }
 
     public void removeStack(ItemStack stack) {
-        if (stack.getItem() instanceof HallowedItem item) {
+        if (stack.getItem() instanceof RiskThingItem item) {
             RiskAbilities.Conditions condition = item.getHallowedCondition();
 
             if (mapValues.containsKey(condition)) {
@@ -56,7 +57,7 @@ public class RiskValues {
                 ItemStack stack = iterator.next();
                 MGNConstants.LOGGER.info(stack.toString());
 
-                if (stack.getItem() instanceof HallowedItem item) {
+                if (stack.getItem() instanceof RiskThingItem item) {
                     RiskAbilities.Ability ability = item.getAbility();
 
                     boolean allowTrig = set == null;
