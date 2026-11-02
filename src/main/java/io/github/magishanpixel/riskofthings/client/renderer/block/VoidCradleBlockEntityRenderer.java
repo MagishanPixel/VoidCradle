@@ -15,7 +15,13 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.cache.texture.AutoGlowingTexture;
+import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
 import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
@@ -29,23 +35,81 @@ public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBl
         this.model = new VoidOrbModel(context.bakeLayer(ModModelLayers.VOID_ORB));
     }
 
+    // "thing"
+    private static final Integer[] offsThing = {
+            0,
+            20,
+            5,
+            10
+    };
+
+    @Override
+    public void preRender(PoseStack poseStack, VoidCradleBlockEntity animatable, BakedGeoModel model, @Nullable MultiBufferSource bufferSource, @Nullable VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, int colour) {
+        super.preRender(poseStack, animatable, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour);
+
+
+        GeoBone bottomBody = model.getBone("body").orElse(null);
+        GeoBone middleBody = model.getBone("middlebody").orElse(null);
+        GeoBone topbody = model.getBone("lastbody").orElse(null);
+
+        if (bottomBody != null && middleBody != null && topbody != null) {
+            if (!animatable.isClaimed()) {
+                // USING Math.sin() AGAIN YIPPEE-
+                double currTick = animatable.getTick(null);
+
+                MGNUtils.scaleBone(bottomBody, 1f + (float) MGNUtils.qSin(currTick + 40, 0.2,  0.03));
+                MGNUtils.scaleBone(middleBody, 1f + (float) MGNUtils.qSin(currTick + 20, 0.2,  0.03));
+                MGNUtils.scaleBone(topbody, 1f + (float) MGNUtils.qSin(currTick, 0.2,  0.03));
+
+                for (int i = 0; i <= 3; i++) {
+                    GeoBone thing = model.getBone("thing" + (i + 1)).orElse(null);
+
+                    if (thing != null) {
+                        thing.setPosY((float) MGNUtils.qSin(currTick + offsThing[i], 0.2, 0.3));
+                    }
+                }
+            } else {
+                if (!animatable.isPopping()) {
+                    float currAge = ((float) animatable.getAge()) + partialTick;
+
+                    MGNUtils.scaleBone(bottomBody,
+                       MGNUtils.qCalcAlpha(0.9f, 1f, (float) MGNUtils.EASING.OutBack(MGNUtils.alpha(currAge, 10f)))
+                    );
+                    MGNUtils.scaleBone(middleBody,
+                            MGNUtils.qCalcAlpha(0.9f, 1f, (float) MGNUtils.EASING.OutBack(MGNUtils.alpha(currAge, 15f)))
+                    );
+                    MGNUtils.scaleBone(topbody,
+                            MGNUtils.qCalcAlpha(0.9f, 1f, (float) MGNUtils.EASING.OutBack(MGNUtils.alpha(currAge, 20f)))
+                    );
+                }
+            }
+
+
+
+        }
+    }
+
     @Override
     public void render(VoidCradleBlockEntity animatable, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
         super.render(animatable, partialTick, poseStack, bufferSource, packedLight, packedOverlay);
 
+        // ORB
         poseStack.pushPose();
         double t = animatable.getTick(null);
 
-        double orbY = 0.35 + ((Math.sin(t * 0.1) * 0.05));
+        // Math.sin() WOOOOOOO-
+        double orbY = 0.5 + ((Math.sin(t * 0.1) * 0.05));
 
         poseStack.translate(0.5, orbY, 0.5);
 
         VertexConsumer consumer_base = bufferSource.getBuffer(RenderType.entityCutout(TEX_BASE));
 
+        float frstScale = (float) (1.1 + Math.sin(t * 0.15) * 0.1);
+
         ModelPart part = model.fetchPart();
-        part.xScale = 1.2f;
-        part.yScale = 1.2f;
-        part.zScale = 1.2f;
+        part.xScale = frstScale;
+        part.yScale = frstScale;
+        part.zScale = frstScale;
         part.xRot = MGNUtils.quickRad((t * 0.7) % 360);
         part.yRot = MGNUtils.quickRad((t * 0.5) % 360);
         part.zRot = MGNUtils.quickRad((t * 1.1) % 360);
@@ -53,11 +117,15 @@ public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBl
 
         VertexConsumer consumer_white = bufferSource.getBuffer(RenderType.entityCutout(TEX_WHITE));
 
-        part.xScale = 1.5f;
-        part.yScale = 1.5f;
-        part.zScale = 1.5f;
+        float scndScale = (float) (1.5 + Math.sin(t * 0.2) * 0.15);
+
+        part.xScale = scndScale;
+        part.yScale = scndScale;
+        part.zScale = scndScale;
         model.renderToBuffer(poseStack, consumer_white, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
 
         poseStack.popPose();
+
+
     }
 }

@@ -8,6 +8,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.phys.Vec3;
+import software.bernie.geckolib.cache.object.GeoBone;
 
 public class MGNUtils {
     public static final StreamCodec<ByteBuf, Vec3> VEC_3_STREAM_CODEC = StreamCodec.composite(
@@ -16,6 +17,26 @@ public class MGNUtils {
             ByteBufCodecs.DOUBLE, Vec3::z,
             Vec3::new
     );
+
+    public static void scaleBone(GeoBone bone, float v) {
+        bone.setScaleX(v);
+        bone.setScaleY(v);
+        bone.setScaleZ(v);
+    }
+
+    // I had too much fun with this calc so I decided to make this quick function
+    // "calc" BTW
+    public static double qSin(double t, double spd, double rang) {
+        return Math.sin(t * spd) * rang;
+    }
+
+    public static float qCalcAlpha(float numStart, float numEnd, float alpha) {
+        return numStart + (numEnd - numStart) * alpha;
+    }
+
+    public static float alpha(float v, float numEnd) {
+        return Math.min(v/numEnd, 1);
+    }
 
     public static float quickRad(double deg) {
         return (float) Math.toRadians(deg);
