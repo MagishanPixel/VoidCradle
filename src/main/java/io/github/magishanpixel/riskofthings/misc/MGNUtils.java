@@ -30,12 +30,20 @@ public class MGNUtils {
         return Math.sin(t * spd) * rang;
     }
 
-    public static float qCalcAlpha(float numStart, float numEnd, float alpha) {
+    public static float qfCalcAlpha(float numStart, float numEnd, float alpha) {
         return numStart + (numEnd - numStart) * alpha;
     }
 
-    public static float alpha(float v, float numEnd) {
-        return Math.min(v/numEnd, 1);
+    public static double qdCalcAlpha(double numStart, double numEnd, double alpha) {
+        return numStart + (numEnd - numStart) * alpha;
+    }
+
+    public static float fAlpha(float v, float numEnd) {
+        return Math.min(v/numEnd, 1f);
+    }
+
+    public static double dAlpha(double v, double numEnd) {
+        return Math.min(v/numEnd, 1d);
     }
 
     public static float quickRad(double deg) {

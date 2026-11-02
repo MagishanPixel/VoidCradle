@@ -39,6 +39,9 @@ public class VoidCradleBlockEntity extends BlockEntity implements GeoBlockEntity
     private boolean isPopping = false;
     private boolean isClaimed = false;
 
+    public static final Integer CLAIMING_AGE = 15;
+    public static final Integer POPPED_AGE = 8;
+
     private static final RawAnimation POP_ANIM = RawAnimation.begin().thenPlay("animation.pop");
 
     public VoidCradleBlockEntity(BlockPos pos, BlockState blockState) {
@@ -93,10 +96,10 @@ public class VoidCradleBlockEntity extends BlockEntity implements GeoBlockEntity
         }
         blockEntity.ageTick();
 
-        if (blockEntity.getAge() >= 40 && !blockEntity.isPopping) {
+        if (blockEntity.getAge() >= CLAIMING_AGE && !blockEntity.isPopping) {
             blockEntity.shrinkTick();
             blockEntity.markPop();
-        } else if (blockEntity.getAge() >= 20 && blockEntity.isPopping) {
+        } else if (blockEntity.getAge() >= POPPED_AGE && blockEntity.isPopping) {
             LootParams.Builder builder = new LootParams.Builder((ServerLevel) level);
             LootParams param = builder.create(LootContextParamSets.EMPTY);
 
@@ -113,7 +116,6 @@ public class VoidCradleBlockEntity extends BlockEntity implements GeoBlockEntity
 
                 level.addFreshEntity(itemEntity);
             }
-
 
             level.destroyBlock(pos, false);
 

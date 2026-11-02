@@ -15,20 +15,18 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
-import software.bernie.geckolib.cache.texture.AutoGlowingTexture;
-import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
-import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
 public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBlockEntity> {
     private final VoidOrbModel model;
     private static final ResourceLocation TEX_BASE = MGNConstants.newId("textures/entity/void_orb_black.png");
     private static final ResourceLocation TEX_WHITE = MGNConstants.newId("textures/entity/void_orb_white.png");
+
+
 
     public VoidCradleBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         super(new VoidCradleModel());
@@ -57,6 +55,8 @@ public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBl
                 // USING Math.sin() AGAIN YIPPEE-
                 double currTick = animatable.getTick(null);
 
+
+
                 MGNUtils.scaleBone(bottomBody, 1f + (float) MGNUtils.qSin(currTick + 40, 0.2,  0.03));
                 MGNUtils.scaleBone(middleBody, 1f + (float) MGNUtils.qSin(currTick + 20, 0.2,  0.03));
                 MGNUtils.scaleBone(topbody, 1f + (float) MGNUtils.qSin(currTick, 0.2,  0.03));
@@ -73,13 +73,13 @@ public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBl
                     float currAge = ((float) animatable.getAge()) + partialTick;
 
                     MGNUtils.scaleBone(bottomBody,
-                       MGNUtils.qCalcAlpha(0.9f, 1f, (float) MGNUtils.EASING.OutBack(MGNUtils.alpha(currAge, 10f)))
+                       MGNUtils.qfCalcAlpha(0.9f, 1f, (float) MGNUtils.EASING.OutBack(MGNUtils.fAlpha(currAge, 10f)))
                     );
                     MGNUtils.scaleBone(middleBody,
-                            MGNUtils.qCalcAlpha(0.9f, 1f, (float) MGNUtils.EASING.OutBack(MGNUtils.alpha(currAge, 15f)))
+                            MGNUtils.qfCalcAlpha(0.9f, 1f, (float) MGNUtils.EASING.OutBack(MGNUtils.fAlpha(currAge, 15f)))
                     );
                     MGNUtils.scaleBone(topbody,
-                            MGNUtils.qCalcAlpha(0.9f, 1f, (float) MGNUtils.EASING.OutBack(MGNUtils.alpha(currAge, 20f)))
+                            MGNUtils.qfCalcAlpha(0.9f, 1f, (float) MGNUtils.EASING.OutBack(MGNUtils.fAlpha(currAge, 20f)))
                     );
                 }
             }
@@ -93,12 +93,45 @@ public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBl
     public void render(VoidCradleBlockEntity animatable, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
         super.render(animatable, partialTick, poseStack, bufferSource, packedLight, packedOverlay);
 
+        AnimatableManager<VoidCradleBlockEntity> manager = animatable.getAnimatableInstanceCache().getManagerForId(0);
+
         // ORB
         poseStack.pushPose();
         double t = animatable.getTick(null);
 
         // Math.sin() WOOOOOOO-
-        double orbY = 0.5 + ((Math.sin(t * 0.1) * 0.05));
+        double orbY;
+
+        if (animatable.isClaimed()) {
+            boolean resetBro = manager.getData(MGNConstants.DatTickets.LAST_TICKED) == null && manager.getData(MGNConstants.DatTickets.STAGE_ANIM) == null;
+
+            int stg;
+
+            if (!resetBro) {
+                stg = manager.getData(MGNConstants.DatTickets.STAGE_ANIM);
+
+                if ((stg == 1 && animatable.isPopping()) || (stg == 2 && !animatable.isPopping())) {
+                    resetBro = true;
+                }
+            }
+
+            if (resetBro) {
+                manager.setData(MGNConstants.DatTickets.LAST_TICKED, manager.getLastUpdateTime());
+                stg = animatable.isPopping() ? 2 : 1;
+                manager.setData(MGNConstants.DatTickets.STAGE_ANIM, stg);
+            }
+
+            double currTick = manager.getLastUpdateTime();
+            double totalTick = currTick - manager.getData(MGNConstants.DatTickets.LAST_TICKED);
+
+            if (animatable.isPopping()) {
+                orbY = MGNUtils.qdCalcAlpha(0.6, -0.2, MGNUtils.EASING.InBack(MGNUtils.dAlpha(totalTick, VoidCradleBlockEntity.POPPED_AGE)));
+            } else {
+                orbY = MGNUtils.qdCalcAlpha(0.2, 0.6, MGNUtils.EASING.OutBack(MGNUtils.dAlpha(totalTick, VoidCradleBlockEntity.CLAIMING_AGE)));
+            }
+        } else {
+            orbY = 0.5 + ((Math.sin(t * 0.1) * 0.05));
+        }
 
         poseStack.translate(0.5, orbY, 0.5);
 

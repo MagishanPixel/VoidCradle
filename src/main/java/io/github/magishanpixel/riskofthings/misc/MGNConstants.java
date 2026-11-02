@@ -7,6 +7,7 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.level.storage.loot.LootTable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import software.bernie.geckolib.constant.dataticket.DataTicket;
 
 public class MGNConstants {
     public static final String MOD_ID = "risk_of_things";
@@ -33,5 +34,10 @@ public class MGNConstants {
         private static ResourceKey<LootTable> lootOf(String name) {
             return ResourceKey.create(Registries.LOOT_TABLE, newId(name));
         }
+    }
+
+    public static class DatTickets {
+        public static final DataTicket<Double> LAST_TICKED = new DataTicket<>("last_ticked", Double.class);
+        public static final DataTicket<Integer> STAGE_ANIM = new DataTicket<>("stage_anim", Integer.class);
     }
 }
