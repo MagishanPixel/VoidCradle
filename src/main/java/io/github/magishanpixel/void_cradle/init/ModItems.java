@@ -20,7 +20,7 @@ public class ModItems {
     public static final DeferredItem<Item> POLYLUTE = regHallowed("polylute", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.POLYLUTE);
 
     private static DeferredItem<Item> regHallowed(String name, VoidAbilities.Conditions condition, VoidAbilities.Ability ability) {
-        return ITEMS.registerItem(name, p -> new VoidItem(p, condition, ability), prop());
+        return ITEMS.registerItem(name, p -> new VoidItem(p, condition, ability, name), prop());
     }
 
     public static final Supplier<CreativeModeTab> MAIN_TAB = CREATIVE_MODE_TABS.register("risk_of_things", () -> CreativeModeTab.builder()

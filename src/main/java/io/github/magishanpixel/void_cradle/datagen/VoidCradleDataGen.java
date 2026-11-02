@@ -54,11 +54,11 @@ public class VoidCradleDataGen {
         event.getGenerator().addProvider(
                 true,
                 new DatapackBuiltinEntriesProvider(event.getGenerator().getPackOutput(), event.getLookupProvider(),  new RegistrySetBuilder().add(Registries.DAMAGE_TYPE, context -> {
-                    /*context.register(MGNConstants.DamageTypes.SANGUINE_CHALICE_BLEED, new DamageType(
-                            MGNConstants.DamageTypes.SANGUINE_CHALICE_BLEED.location().getNamespace(),
-                            0.1f,
+                    context.register(MGNConstants.DamageTypes.VOID_STRIKE, new DamageType(
+                            MGNConstants.DamageTypes.VOID_STRIKE.location().getNamespace(),
+                            0.2f,
                             DamageEffects.HURT
-                    ));*/
+                    ));
                 }), Set.of(MGNConstants.MOD_ID))
         );
     }

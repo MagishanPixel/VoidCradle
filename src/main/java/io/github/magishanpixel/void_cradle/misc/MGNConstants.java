@@ -18,7 +18,7 @@ public class MGNConstants {
     }
 
     public static class DamageTypes {
-        private static ResourceKey<DamageType> VOID_STRIKE = dmgOf("void_strike");
+        public static ResourceKey<DamageType> VOID_STRIKE = dmgOf("void_strike");
 
         private static ResourceKey<DamageType> dmgOf(String name) {
             return ResourceKey.create(Registries.DAMAGE_TYPE, newId(name));

@@ -1,5 +1,7 @@
 package io.github.magishanpixel.void_cradle.misc;
 
+import io.github.magishanpixel.void_cradle.attachmenttype.PolyluteStrikesValue;
+import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
 import net.minecraft.world.entity.LivingEntity;
 
 
@@ -14,12 +16,19 @@ public class VoidAbilities {
     }
 
 
-    // Just so I could put all of these easily in VoidItem ig instead of "HealingVoidItem"
+    // Just so I could put all of these easily in VoidItem.class ig instead of "OnHitVoidItem"
     public interface Ability {}
 
     public enum OnHit implements Ability {
         POLYLUTE((self, targEntity, damage) -> {
-
+            if (!targEntity.hasData(ModAttachmentTypes.POLYLUTE_STRIKES)) {
+                targEntity.setData(ModAttachmentTypes.POLYLUTE_STRIKES, new PolyluteStrikesValue(
+                        3,
+                        1,
+                        damage * 0.2f,
+                        self.getUUID()
+                ));
+            }
         })
         ;
         private final OnHitAbility ability;

@@ -7,7 +7,6 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.*;
 
-// The name was "HallowedValues" but now it's RiskValues... I dunno man, Ever since I changed mod name Hallowed Crated -> Risk Of Things feels weird now.
 public class VoidValues {
     private final HashMap<VoidAbilities.Conditions, List<ItemStack>> mapValues = new HashMap<>();
 

@@ -1,5 +1,6 @@
 package io.github.magishanpixel.void_cradle.init;
 
+import io.github.magishanpixel.void_cradle.attachmenttype.PolyluteStrikesValue;
 import io.github.magishanpixel.void_cradle.attachmenttype.VoidValues;
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
 import net.neoforged.bus.api.IEventBus;
@@ -12,7 +13,10 @@ import java.util.function.Supplier;
 public class ModAttachmentTypes {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MGNConstants.MOD_ID);
 
-    public static final Supplier<AttachmentType<VoidValues>> ABILITY_VALUES = ATTACHMENT_TYPES.register("ability_values", () -> AttachmentType.builder(VoidValues::new).build());
+    public static final Supplier<AttachmentType<VoidValues>> VOID_VALUES = ATTACHMENT_TYPES.register("void_values", () -> AttachmentType.builder(VoidValues::new).build());
+    public static final Supplier<AttachmentType<PolyluteStrikesValue>> POLYLUTE_STRIKES = ATTACHMENT_TYPES.register("polylute_strikes",
+            () -> AttachmentType.builder(() -> new PolyluteStrikesValue(3, 1, 1f, null)).serialize(PolyluteStrikesValue.CODEC).build()
+            );
 
     public static void init(IEventBus bus) {
         ATTACHMENT_TYPES.register(bus);

@@ -23,8 +23,8 @@ public class ModEvents {
         if (targEntity.level() instanceof ServerLevel level) {
             if (source.isDirect() && source.is(ModTags.IS_MELEE_ATTACK)) {
                 if (source.getEntity() instanceof LivingEntity attacker) {
-                    if (attacker.hasData(ModAttachmentTypes.ABILITY_VALUES)) {
-                        VoidValues values = attacker.getData(ModAttachmentTypes.ABILITY_VALUES);
+                    if (attacker.hasData(ModAttachmentTypes.VOID_VALUES)) {
+                        VoidValues values = attacker.getData(ModAttachmentTypes.VOID_VALUES);
 
                         values.iterate(VoidAbilities.Conditions.ON_HIT, (selfStack, ability) -> {
                             if (ability instanceof VoidAbilities.OnHit v) {
