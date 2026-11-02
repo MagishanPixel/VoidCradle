@@ -1,6 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "risk_of_things:item/stained_scimitar_projectile"
-  }
-}

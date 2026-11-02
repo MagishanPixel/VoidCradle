@@ -1,0 +1,57 @@
+package io.github.magishanpixel.void_cradle.client;
+
+import io.github.magishanpixel.void_cradle.client.particle.SquarePlaneParticle;
+import io.github.magishanpixel.void_cradle.client.renderer.block.VoidCradleBlockEntityRenderer;
+import io.github.magishanpixel.void_cradle.init.*;
+import io.github.magishanpixel.void_cradle.misc.MGNConstants;
+import net.minecraft.client.renderer.entity.*;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import org.joml.Quaternionf;
+
+@EventBusSubscriber(modid = MGNConstants.MOD_ID)
+@Mod(value = MGNConstants.MOD_ID, dist = Dist.CLIENT)
+public class VoidCradleClient {
+    public VoidCradleClient(IEventBus modEventBus) {}
+
+    @SubscribeEvent
+    public static void clientInit(FMLClientSetupEvent event) {
+        event.enqueueWork(VoidCradleClient::regItemRender);
+    }
+
+    @SubscribeEvent
+    public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
+        EntityRendererProvider.Context context = event.getContext();
+
+    }
+
+    private static void regItemRender() {
+
+
+
+    }
+
+    @SubscribeEvent
+    public static void registerRenderers(final EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModBlockEntities.VOID_CRADLE.get(), VoidCradleBlockEntityRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void registerItemRenderer(RegisterClientExtensionsEvent event) {
+
+    }
+
+    @SubscribeEvent
+    public static void registerParticles(RegisterParticleProvidersEvent event) {
+
+    }
+
+
+}

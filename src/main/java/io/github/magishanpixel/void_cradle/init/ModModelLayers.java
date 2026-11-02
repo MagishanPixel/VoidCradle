@@ -1,0 +1,22 @@
+package io.github.magishanpixel.void_cradle.init;
+
+import io.github.magishanpixel.void_cradle.client.model.VoidOrbModel;
+import io.github.magishanpixel.void_cradle.misc.MGNConstants;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+
+@EventBusSubscriber(modid = MGNConstants.MOD_ID)
+public class ModModelLayers {
+    public static final ModelLayerLocation VOID_ORB = of("void_orb");
+
+    private static ModelLayerLocation of(String name) {
+        return new ModelLayerLocation(MGNConstants.newId(name), "main");
+    }
+
+    @SubscribeEvent
+    public static void registerModelLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(VOID_ORB, VoidOrbModel::createBodyLayer);
+    }
+}

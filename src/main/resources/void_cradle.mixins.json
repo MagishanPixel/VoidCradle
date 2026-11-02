@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "io.github.magishanpixel.void_cradle.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MobMixin",
+    "EntityMixin",
+    "LivingEntityMixin",
+    "EntityAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
