@@ -1,0 +1,80 @@
+{
+	"format_version": "1.21.110",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.unknown",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "basebody",
+					"pivot": [-0.5, 2.5, -0.5]
+				},
+				{
+					"name": "body",
+					"parent": "basebody",
+					"pivot": [-0.5, 2.5, -0.5],
+					"rotation": [12.5, 0, 0],
+					"cubes": [
+						{"origin": [-2, 1, 5.75], "size": [3, 3, 1], "uv": [18, 19]},
+						{"origin": [-0.5, -6.93315, 4.93887], "size": [0, 10, 10], "pivot": [-0.5, 2.5, 6], "rotation": [80, 0, 0], "uv": [-1, 33]},
+						{"origin": [-3.5, 0, -1], "size": [6, 5, 7], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "leg",
+					"parent": "body",
+					"pivot": [2.25, 0.45, 1],
+					"rotation": [0, 10, 15],
+					"cubes": [
+						{"origin": [2.25, -0.05, 0.5], "size": [2, 1, 1], "uv": [26, 6]},
+						{"origin": [4, -2.05, 1], "size": [4, 3, 0], "pivot": [4, 0.45, 1], "rotation": [0, 0, 25], "uv": [6, 24]}
+					]
+				},
+				{
+					"name": "leg4",
+					"parent": "body",
+					"pivot": [-3.25, 0.45, 1],
+					"rotation": [0, -10, -15],
+					"cubes": [
+						{"origin": [-5.25, -0.05, 0.5], "size": [2, 1, 1], "uv": [26, 8]},
+						{"origin": [-9, -2.05, 1], "size": [4, 3, 0], "pivot": [-5, 0.45, 1], "rotation": [0, 0, -25], "uv": [26, 3]}
+					]
+				},
+				{
+					"name": "leg2",
+					"parent": "body",
+					"pivot": [2.35, 0.5, 4],
+					"rotation": [0, -7.5, 10],
+					"cubes": [
+						{"origin": [2.35, -2, 4], "size": [4, 3, 0], "uv": [24, 23]}
+					]
+				},
+				{
+					"name": "leg3",
+					"parent": "body",
+					"pivot": [-2.35, 0.5, 4],
+					"rotation": [0, 7.5, -10],
+					"cubes": [
+						{"origin": [-7.32638, -1.82635, 3.87146], "size": [4, 3, 0], "uv": [26, 0]}
+					]
+				},
+				{
+					"name": "head",
+					"parent": "basebody",
+					"pivot": [-0.5, 2.5, -1],
+					"cubes": [
+						{"origin": [-3, 0.5, -4], "size": [5, 4, 3], "uv": [18, 12]},
+						{"origin": [-1.5, -0.5, -6.5], "size": [0, 2, 3], "pivot": [-1.5, 0.5, -4], "rotation": [17.5, 27.5, 0], "uv": [18, 23]},
+						{"origin": [0.5, -0.5, -6.5], "size": [0, 2, 3], "pivot": [0.5, 0.5, -4], "rotation": [17.5, -27.5, 0], "uv": [0, 24]}
+					]
+				}
+			]
+		}
+	]
+}

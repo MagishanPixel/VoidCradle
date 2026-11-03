@@ -59,6 +59,12 @@ public class VoidCradleDataGen {
                             0.2f,
                             DamageEffects.HURT
                     ));
+
+                    context.register(MGNConstants.DamageTypes.COLLAPSE, new DamageType(
+                            MGNConstants.DamageTypes.COLLAPSE.location().getNamespace(),
+                            1f,
+                            DamageEffects.HURT
+                    ));
                 }), Set.of(MGNConstants.MOD_ID))
         );
     }

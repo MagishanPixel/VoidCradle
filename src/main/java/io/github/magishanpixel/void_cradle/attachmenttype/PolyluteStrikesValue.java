@@ -7,12 +7,11 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 
-public class PolyluteStrikesValue {
+public class PolyluteStrikesValue extends TickableValue {
     private int currStrike;
-    private int ticking;
-    private float dmg;
+    private final float dmg;
     @Nullable
-    private UUID owner;
+    private final UUID owner;
 
     public static final Codec<PolyluteStrikesValue> CODEC = RecordCodecBuilder.create(inst -> inst.group(
             Codec.INT.fieldOf("strike").forGetter(PolyluteStrikesValue::getCurrStrike),
@@ -22,18 +21,14 @@ public class PolyluteStrikesValue {
     ).apply(inst, PolyluteStrikesValue::new));
 
     public PolyluteStrikesValue(int strike, int ticking, float damage, @Nullable UUID owner) {
+        super(ticking);
         this.currStrike = strike;
-        this.ticking = ticking;
         this.dmg = damage;
         this.owner = owner;
     }
 
     public int getCurrStrike() {
         return currStrike;
-    }
-
-    public int getTick() {
-        return ticking;
     }
 
     public float getDmg() {
@@ -44,17 +39,9 @@ public class PolyluteStrikesValue {
         return owner;
     }
 
-    public void tick() {
-        this.ticking--;
-
-        if (this.ticking < 0) {
-            this.ticking = 0;
-        }
-    }
-
     public void striked() {
         this.currStrike--;
-        this.ticking = 2;
+        setTick(2);
 
         if (this.currStrike < 0) {
             this.currStrike = 0;

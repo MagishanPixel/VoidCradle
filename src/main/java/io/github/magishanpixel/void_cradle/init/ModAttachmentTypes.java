@@ -1,5 +1,6 @@
 package io.github.magishanpixel.void_cradle.init;
 
+import io.github.magishanpixel.void_cradle.attachmenttype.CollapseValue;
 import io.github.magishanpixel.void_cradle.attachmenttype.PolyluteStrikesValue;
 import io.github.magishanpixel.void_cradle.attachmenttype.VoidValues;
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
@@ -17,6 +18,9 @@ public class ModAttachmentTypes {
     public static final Supplier<AttachmentType<PolyluteStrikesValue>> POLYLUTE_STRIKES = ATTACHMENT_TYPES.register("polylute_strikes",
             () -> AttachmentType.builder(() -> new PolyluteStrikesValue(3, 1, 1f, null)).serialize(PolyluteStrikesValue.CODEC).build()
             );
+    public static final Supplier<AttachmentType<CollapseValue>> COLLAPSE = ATTACHMENT_TYPES.register("collapse",
+            () -> AttachmentType.builder(() -> new CollapseValue(60, 1, 1, null)).serialize(CollapseValue.CODEC).build()
+    );
 
     public static void init(IEventBus bus) {
         ATTACHMENT_TYPES.register(bus);

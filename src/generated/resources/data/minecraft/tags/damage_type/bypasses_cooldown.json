@@ -3,6 +3,10 @@
     {
       "id": "void_cradle:void_strike",
       "required": false
+    },
+    {
+      "id": "void_cradle:collapse",
+      "required": false
     }
   ]
 }

@@ -17,9 +17,10 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MGNConstants.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MGNConstants.MOD_ID);
 
-    public static final DeferredItem<Item> POLYLUTE = regHallowed("polylute", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.POLYLUTE);
+    public static final DeferredItem<Item> POLYLUTE = regVoid("polylute", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.POLYLUTE);
+    public static final DeferredItem<Item> NEEDLETICK = regVoid("needletick", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.NEEDLETICK);
 
-    private static DeferredItem<Item> regHallowed(String name, VoidAbilities.Conditions condition, VoidAbilities.Ability ability) {
+    private static DeferredItem<Item> regVoid(String name, VoidAbilities.Conditions condition, VoidAbilities.Ability ability) {
         return ITEMS.registerItem(name, p -> new VoidItem(p, condition, ability, name), prop());
     }
 
@@ -28,6 +29,7 @@ public class ModItems {
             .title(Component.translatable("itemGroup.risk_of_things"))
             .displayItems((itemDisplayParameters, output) -> {
                 output.accept(POLYLUTE);
+                output.accept(NEEDLETICK);
             })
             .build());
 
