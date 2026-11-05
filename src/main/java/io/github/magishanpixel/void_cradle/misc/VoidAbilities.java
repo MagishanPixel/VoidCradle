@@ -19,6 +19,14 @@ public class VoidAbilities {
     // Just so I could put all of these easily in VoidItem.class ig instead of "OnHitVoidItem"
     public interface Ability {}
 
+    public enum OnRunning implements Ability {
+
+    }
+
+    public enum OnHurt implements Ability {
+
+    }
+
     public enum OnHit implements Ability {
         POLYLUTE((self, targEntity, damage) -> {
             if (!targEntity.hasData(ModAttachmentTypes.POLYLUTE_STRIKES)) {
