@@ -33,8 +33,8 @@ import java.util.List;
 public class VoidCradleBlockEntity extends BlockEntity implements GeoBlockEntity {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private int age_disapp = 0;
-    private boolean isPopping = false;
     private boolean isClaimed = false;
+    private boolean isPopping = false;
 
     public static final Integer CLAIMING_AGE = 15;
     public static final Integer POPPED_AGE = 8;
@@ -49,7 +49,6 @@ public class VoidCradleBlockEntity extends BlockEntity implements GeoBlockEntity
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, v -> {
             VoidCradleBlockEntity blockEntity = v.getAnimatable();
-
             if (blockEntity.isClaimed) {
 
                 return v.setAndContinue(POP_ANIM);
@@ -67,12 +66,12 @@ public class VoidCradleBlockEntity extends BlockEntity implements GeoBlockEntity
         this.isPopping = true;
     }
 
-    public boolean isClaimed() {
-        return isClaimed;
-    }
-
     public boolean isPopping() {
         return isPopping;
+    }
+
+    public boolean isClaimed() {
+        return isClaimed;
     }
 
     public void ageTick() {

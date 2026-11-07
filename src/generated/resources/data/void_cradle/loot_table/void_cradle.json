@@ -14,6 +14,26 @@
         {
           "type": "minecraft:item",
           "name": "void_cradle:polylute"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "void_cradle:encrusted_key"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "void_cradle:needletick"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "void_cradle:safer_spaces"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "void_cradle:weeping_fungus"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "void_cradle:voidsent_flame"
         }
       ],
       "rolls": 1.0

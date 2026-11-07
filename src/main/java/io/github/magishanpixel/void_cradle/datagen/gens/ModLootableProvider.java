@@ -20,6 +20,11 @@ public class ModLootableProvider implements LootTableSubProvider {
                         .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1)))
                         .withPool(LootPool.lootPool()
                                 .add(LootItem.lootTableItem(ModItems.POLYLUTE))
+                                .add(LootItem.lootTableItem(ModItems.ENCRUSTED_KEY))
+                                .add(LootItem.lootTableItem(ModItems.NEEDLETICK))
+                                .add(LootItem.lootTableItem(ModItems.SAFER_SPACES))
+                                .add(LootItem.lootTableItem(ModItems.WEEPING_FUNGUS))
+                                .add(LootItem.lootTableItem(ModItems.VOIDSENT_FLAME))
                         )
         );
     }

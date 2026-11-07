@@ -55,8 +55,6 @@ public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBl
                 // USING Math.sin() AGAIN YIPPEE-
                 double currTick = animatable.getTick(null);
 
-
-
                 MGNUtils.scaleBone(bottomBody, 1f + (float) MGNUtils.qSin(currTick + 40, 0.2,  0.03));
                 MGNUtils.scaleBone(middleBody, 1f + (float) MGNUtils.qSin(currTick + 20, 0.2,  0.03));
                 MGNUtils.scaleBone(topbody, 1f + (float) MGNUtils.qSin(currTick, 0.2,  0.03));

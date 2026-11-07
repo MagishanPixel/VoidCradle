@@ -3,13 +3,21 @@ package io.github.magishanpixel.void_cradle.misc;
 import io.github.magishanpixel.void_cradle.attachmenttype.CollapseValue;
 import io.github.magishanpixel.void_cradle.attachmenttype.PolyluteStrikesValue;
 import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
+import io.github.magishanpixel.void_cradle.init.ModMobEffects;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+
+import java.util.function.Consumer;
 
 
 public class VoidAbilities {
 
     public enum Conditions {
         ON_HIT,
+        ON_RUNNING,
+        ON_HURT
     }
 
     public interface OnHitAbility {
@@ -20,11 +28,34 @@ public class VoidAbilities {
     public interface Ability {}
 
     public enum OnRunning implements Ability {
+        WEEPING_FUNGUS(self -> {
+            if (!self.hasEffect(ModMobEffects.WEEPING_FUNGUS)) {
+                self.addEffect(MGNUtils.emptyEffect(ModMobEffects.WEEPING_FUNGUS, 100, 1));
+            }
+        })
+        ;
+        private final Consumer<LivingEntity> ability;
+        OnRunning(Consumer<LivingEntity> a) {
+            this.ability = a;
+        }
 
+        public void trigAbility(LivingEntity self) {
+            ability.accept(self);
+        }
     }
 
     public enum OnHurt implements Ability {
+        SAFER_SPACES(self -> {})
+        ;
 
+        private final Consumer<LivingEntity> ability;
+        OnHurt(Consumer<LivingEntity> a) {
+            this.ability = a;
+        }
+
+        public void trigAbility(LivingEntity self) {
+            ability.accept(self);
+        }
     }
 
     public enum OnHit implements Ability {
@@ -50,6 +81,12 @@ public class VoidAbilities {
                     vals.increase();
                 }
             }
+        }),
+        PLASMA_SHRIMP((self, targEntity, damage) -> {
+
+        }),
+        VOIDSENT_FLAME((self, targEntity, damage) -> {
+
         })
         ;
         private final OnHitAbility ability;

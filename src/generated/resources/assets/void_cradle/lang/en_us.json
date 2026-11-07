@@ -1,4 +1,10 @@
 {
+  "item.void_cradle.encrusted_key": "Encrusted Key",
+  "item.void_cradle.needletick": "Needletick",
+  "item.void_cradle.plasma_shrimp": "Plasma Shrimp",
   "item.void_cradle.polylute": "Polylute",
+  "item.void_cradle.safer_spaces": "Safer Spaces",
+  "item.void_cradle.voidsent_flame": "Voidsent Flame",
+  "item.void_cradle.weeping_fungus": "Weeping Fungus",
   "itemGroup.void_cradle": "Void Cradle"
 }

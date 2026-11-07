@@ -13,6 +13,13 @@ public class ModTranslateProvider extends LanguageProvider {
     @Override
     protected void addTranslations() {
         addItem(ModItems.POLYLUTE, "Polylute");
+        addItem(ModItems.PLASMA_SHRIMP, "Plasma Shrimp");
+        addItem(ModItems.NEEDLETICK, "Needletick");
+        addItem(ModItems.SAFER_SPACES, "Safer Spaces");
+        addItem(ModItems.WEEPING_FUNGUS, "Weeping Fungus");
+        addItem(ModItems.VOIDSENT_FLAME, "Voidsent Flame");
+        addItem(ModItems.ENCRUSTED_KEY, "Encrusted Key");
+
 
         add("itemGroup.void_cradle", "Void Cradle");
     }

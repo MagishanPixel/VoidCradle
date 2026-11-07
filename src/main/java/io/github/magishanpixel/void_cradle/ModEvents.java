@@ -7,11 +7,12 @@ import io.github.magishanpixel.void_cradle.misc.ModTags;
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.*;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @EventBusSubscriber(modid = MGNConstants.MOD_ID)
 public class ModEvents {
@@ -39,10 +40,26 @@ public class ModEvents {
 
     }
 
+    // PLAYER BASED
     @SubscribeEvent
-    public static void onEffectEnds(MobEffectEvent.Remove event) {
-        MobEffectInstance effInst = event.getEffectInstance();
+    public static void OnPlayerTick(PlayerTickEvent.Post event) {
+        Player plr = event.getEntity();
+
+        if (plr.level() instanceof ServerLevel level) {
+            if (plr.isSprinting()) {
+                if (plr.hasData(ModAttachmentTypes.VOID_VALUES)) {
+                    VoidValues vals = plr.getData(ModAttachmentTypes.VOID_VALUES);
+
+                    if (vals.hasCondition(VoidAbilities.Conditions.ON_RUNNING)) {
+                        vals.iterate(VoidAbilities.Conditions.ON_RUNNING, (selfStack, ability) -> ((VoidAbilities.OnRunning) ability).trigAbility(plr));
+                    }
+                }
+            }
+        }
+
+
     }
+
 
 
 
