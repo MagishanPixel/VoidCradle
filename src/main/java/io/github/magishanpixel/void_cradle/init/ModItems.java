@@ -18,10 +18,10 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MGNConstants.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MGNConstants.MOD_ID);
 
-    public static final DeferredItem<Item> POLYLUTE = regVoid("polylute", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.POLYLUTE);
-    public static final DeferredItem<Item> NEEDLETICK = regVoid("needletick", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.NEEDLETICK);
-    public static final DeferredItem<Item> PLASMA_SHRIMP = regVoid("plasma_shrimp", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.PLASMA_SHRIMP);
-    public static final DeferredItem<Item> VOIDSENT_FLAME = regVoid("voidsent_flame", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.VOIDSENT_FLAME);
+    public static final DeferredItem<Item> POLYLUTE = regVoid("polylute", VoidAbilities.Conditions.ON_POST_HIT, VoidAbilities.OnHit.POLYLUTE);
+    public static final DeferredItem<Item> NEEDLETICK = regVoid("needletick", VoidAbilities.Conditions.ON_POST_HIT, VoidAbilities.OnHit.NEEDLETICK);
+    public static final DeferredItem<Item> PLASMA_SHRIMP = regVoid("plasma_shrimp", VoidAbilities.Conditions.ON_POST_HIT, VoidAbilities.OnHit.PLASMA_SHRIMP);
+    public static final DeferredItem<Item> VOIDSENT_FLAME = regVoid("voidsent_flame", VoidAbilities.Conditions.ON_PRE_HIT, VoidAbilities.OnHit.VOIDSENT_FLAME);
 
     public static final DeferredItem<Item> SAFER_SPACES = regVoid("safer_spaces", VoidAbilities.Conditions.ON_HURT, VoidAbilities.OnHurt.SAFER_SPACES);
     public static final DeferredItem<Item> WEEPING_FUNGUS = regVoid("weeping_fungus", VoidAbilities.Conditions.ON_RUNNING, VoidAbilities.OnRunning.WEEPING_FUNGUS);

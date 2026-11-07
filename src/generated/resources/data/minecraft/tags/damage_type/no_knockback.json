@@ -7,6 +7,10 @@
     {
       "id": "void_cradle:collapse",
       "required": false
+    },
+    {
+      "id": "void_cradle:voidsent_flame",
+      "required": false
     }
   ]
 }

@@ -4,18 +4,21 @@ import io.github.magishanpixel.void_cradle.attachmenttype.CollapseValue;
 import io.github.magishanpixel.void_cradle.attachmenttype.PolyluteStrikesValue;
 import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
 import io.github.magishanpixel.void_cradle.init.ModMobEffects;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
 import java.util.function.Consumer;
 
 
 public class VoidAbilities {
 
     public enum Conditions {
-        ON_HIT,
+        ON_POST_HIT,
+        ON_PRE_HIT,
         ON_RUNNING,
         ON_HURT
     }
@@ -86,7 +89,27 @@ public class VoidAbilities {
 
         }),
         VOIDSENT_FLAME((self, targEntity, damage) -> {
+            if (targEntity.getHealth() >= targEntity.getMaxHealth()) {
+                ServerLevel level = (ServerLevel) self.level();
 
+                double range = 3;
+
+                Vec3 pos = targEntity.position();
+
+                AABB box = new AABB(
+                        pos.add(range, range, range),
+                        pos.subtract(range, range, range)
+                );
+
+                List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class, box,
+                        v -> v.isAlive() && !v.isRemoved() && !v.is(self) && v.position().distanceTo(pos) <= range
+                );
+
+                DamageSource source = self.damageSources().source(MGNConstants.DamageTypes.VOIDSENT_FLAME, self, targEntity);
+                float totaldmg = damage/2f;
+
+                list.forEach(v -> v.hurt(source, totaldmg));
+            }
         })
         ;
         private final OnHitAbility ability;

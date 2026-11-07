@@ -16,31 +16,49 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @EventBusSubscriber(modid = MGNConstants.MOD_ID)
 public class ModEvents {
+    private static void livingHurtFunc(LivingEntity targEntity, DamageSource source, float baseDmg, VoidAbilities.Conditions cond) {
+        if (targEntity.level() instanceof ServerLevel level) {
+            if (targEntity.isAlive() && !targEntity.isRemoved()) {
+                if (source.isDirect() && source.is(ModTags.IS_MELEE_ATTACK)) {
+                    if (source.getEntity() instanceof LivingEntity attacker) {
+                        if (attacker.hasData(ModAttachmentTypes.VOID_VALUES)) {
+                            VoidValues values = attacker.getData(ModAttachmentTypes.VOID_VALUES);
+
+                            if (values.hasCondition(cond)) {
+                                values.iterate(cond, (selfStack, ability) -> {
+                                    if (ability instanceof VoidAbilities.OnHit v) {
+                                        v.trigAbility(attacker, targEntity, baseDmg);
+                                    }
+                                });
+                            }
+                        }
+                    }
+
+                }
+            }
+
+        }
+    }
+
     @SubscribeEvent
-    public static void onLivingHurt(LivingDamageEvent.Post event) {
+    public static void onLivingHurtPost(LivingDamageEvent.Post event) {
         LivingEntity targEntity = event.getEntity();
         DamageSource source = event.getSource();
+        float baseDmg = event.getOriginalDamage();
 
-        if (targEntity.level() instanceof ServerLevel level) {
-            if (source.isDirect() && source.is(ModTags.IS_MELEE_ATTACK)) {
-                if (source.getEntity() instanceof LivingEntity attacker) {
-                    if (attacker.hasData(ModAttachmentTypes.VOID_VALUES)) {
-                        VoidValues values = attacker.getData(ModAttachmentTypes.VOID_VALUES);
-
-                        values.iterate(VoidAbilities.Conditions.ON_HIT, (selfStack, ability) -> {
-                            if (ability instanceof VoidAbilities.OnHit v) {
-                                v.trigAbility(attacker, targEntity, event.getOriginalDamage());
-                            }
-                        });
-                    }
-                }
-
-            }
-        }
+        livingHurtFunc(targEntity, source, baseDmg, VoidAbilities.Conditions.ON_POST_HIT);
 
     }
 
-    // PLAYER BASED
+    @SubscribeEvent
+    public static void onLivingHurtPre(LivingDamageEvent.Pre event) {
+        LivingEntity targEntity = event.getEntity();
+        DamageSource source = event.getSource();
+        float baseDmg = event.getOriginalDamage();
+
+        livingHurtFunc(targEntity, source, baseDmg, VoidAbilities.Conditions.ON_PRE_HIT);
+    }
+
     @SubscribeEvent
     public static void OnPlayerTick(PlayerTickEvent.Post event) {
         Player plr = event.getEntity();

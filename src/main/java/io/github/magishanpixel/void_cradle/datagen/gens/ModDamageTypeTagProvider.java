@@ -23,11 +23,13 @@ public class ModDamageTypeTagProvider extends DamageTypeTagsProvider {
         tag(DamageTypeTags.NO_KNOCKBACK)
                 .addOptional(MGNConstants.DamageTypes.VOID_STRIKE.location())
                 .addOptional(MGNConstants.DamageTypes.COLLAPSE.location())
+                .addOptional(MGNConstants.DamageTypes.VOIDSENT_FLAME.location())
         ;
 
         tag(DamageTypeTags.BYPASSES_COOLDOWN)
                 .addOptional(MGNConstants.DamageTypes.VOID_STRIKE.location())
                 .addOptional(MGNConstants.DamageTypes.COLLAPSE.location())
+                .addOptional(MGNConstants.DamageTypes.VOIDSENT_FLAME.location())
         ;
 
         tag(ModTags.IS_MELEE_ATTACK)
