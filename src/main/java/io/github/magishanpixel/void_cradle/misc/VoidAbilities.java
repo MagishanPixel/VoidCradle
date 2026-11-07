@@ -2,6 +2,7 @@ package io.github.magishanpixel.void_cradle.misc;
 
 import io.github.magishanpixel.void_cradle.attachmenttype.CollapseValue;
 import io.github.magishanpixel.void_cradle.attachmenttype.PolyluteStrikesValue;
+import io.github.magishanpixel.void_cradle.attachmenttype.TickableValue;
 import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
 import io.github.magishanpixel.void_cradle.init.ModMobEffects;
 import net.minecraft.server.level.ServerLevel;
@@ -12,6 +13,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 
 public class VoidAbilities {
@@ -48,16 +50,24 @@ public class VoidAbilities {
     }
 
     public enum OnHurt implements Ability {
-        SAFER_SPACES(self -> {})
+        SAFER_SPACES(self -> {
+            if (!self.hasData(ModAttachmentTypes.BUBBLE_SHIELD)) {
+                self.setData(ModAttachmentTypes.BUBBLE_SHIELD, new TickableValue(300));
+
+                return true;
+            }
+
+            return false;
+        })
         ;
 
-        private final Consumer<LivingEntity> ability;
-        OnHurt(Consumer<LivingEntity> a) {
+        private final Predicate<LivingEntity> ability;
+        OnHurt(Predicate<LivingEntity> a) {
             this.ability = a;
         }
 
-        public void trigAbility(LivingEntity self) {
-            ability.accept(self);
+        public boolean trigAbility(LivingEntity self) {
+           return ability.test(self);
         }
     }
 
@@ -102,7 +112,7 @@ public class VoidAbilities {
                 );
 
                 List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class, box,
-                        v -> v.isAlive() && !v.isRemoved() && !v.is(self) && v.position().distanceTo(pos) <= range
+                        v -> v.isAlive() && !v.isRemoved() && !v.is(self) && !v.is(targEntity) && v.position().distanceTo(pos) <= range
                 );
 
                 DamageSource source = self.damageSources().source(MGNConstants.DamageTypes.VOIDSENT_FLAME, self, targEntity);

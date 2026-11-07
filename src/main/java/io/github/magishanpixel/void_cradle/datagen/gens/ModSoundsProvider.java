@@ -14,7 +14,15 @@ public class ModSoundsProvider extends SoundDefinitionsProvider {
 
     @Override
     public void registerSounds() {
+        add(MGNConstants.newId("bubble_shield"), SoundDefinition.definition()
+                .with(
+                        sound(MGNConstants.newId("bubble_shield1")),
+                        sound(MGNConstants.newId("bubble_shield2")),
+                        sound(MGNConstants.newId("bubble_shield3"))
+                )
+                .subtitle(createSub("bubble_shield"))
 
+        );
     }
 
     private static String createSub(String str) {

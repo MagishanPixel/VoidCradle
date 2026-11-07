@@ -2,6 +2,7 @@ package io.github.magishanpixel.void_cradle.mixin;
 
 import io.github.magishanpixel.void_cradle.attachmenttype.CollapseValue;
 import io.github.magishanpixel.void_cradle.attachmenttype.PolyluteStrikesValue;
+import io.github.magishanpixel.void_cradle.attachmenttype.TickableValue;
 import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
 import net.minecraft.server.level.ServerLevel;
@@ -67,6 +68,15 @@ public class LivingEntityMixin {
                     self.hurt(source, val.getDmg() * amount);
 
                     self.removeData(ModAttachmentTypes.COLLAPSE);
+                }
+            }
+
+            if (self.hasData(ModAttachmentTypes.BUBBLE_SHIELD)) {
+                TickableValue val = self.getData(ModAttachmentTypes.BUBBLE_SHIELD);
+                val.tick();
+
+                if (val.getTick() <= 0) {
+                    self.removeData(ModAttachmentTypes.BUBBLE_SHIELD);
                 }
             }
         }

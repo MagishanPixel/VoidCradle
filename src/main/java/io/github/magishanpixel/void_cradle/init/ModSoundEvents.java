@@ -11,6 +11,8 @@ import java.util.function.Supplier;
 public class ModSoundEvents {
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, MGNConstants.MOD_ID);
 
+    public static final Supplier<SoundEvent> BUBBLE_SHIELD = of("bubble_shield");
+
     private static Supplier<SoundEvent> of(String name) {
         return SOUNDS.register(name, SoundEvent::createVariableRangeEvent);
     }

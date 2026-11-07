@@ -62,12 +62,10 @@ public class VoidValues {
                     boolean allowTrig = set == null;
 
                     if (!allowTrig) {
-                        MGNConstants.LOGGER.info("we");
                         allowTrig = !set.contains(ability);
                     }
 
                     if (allowTrig) {
-                        MGNConstants.LOGGER.info("trig");
                         abilityConsumer.v(stack, ability);
                         if (set == null) {
                             set = new HashSet<>();

@@ -1,0 +1,10 @@
+{
+  "bubble_shield": {
+    "sounds": [
+      "void_cradle:bubble_shield1",
+      "void_cradle:bubble_shield2",
+      "void_cradle:bubble_shield3"
+    ],
+    "subtitle": "sound.void_cradle.bubble_shield"
+  }
+}
