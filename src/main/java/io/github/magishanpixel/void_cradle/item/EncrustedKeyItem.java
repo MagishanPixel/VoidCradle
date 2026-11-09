@@ -49,20 +49,4 @@ public class EncrustedKeyItem extends Item implements GeoItem {
             }
         });
     }
-
-    @Override
-    public InteractionResult useOn(UseOnContext context) {
-        Level level = context.getLevel();
-        BlockState state = level.getBlockState(context.getClickedPos());
-
-        if (state.is(ModBlocks.VOID_CRADLE.get())) {
-            if (level.isClientSide()) {
-                Minecraft.getInstance().setScreen(new EncrustedKeyScreen());
-            }
-
-            return InteractionResult.sidedSuccess(level.isClientSide());
-        }
-
-        return super.useOn(context);
-    }
 }

@@ -29,7 +29,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class VoidCradleBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = Block.box(1,0, 1, 15, 15, 15);
-    private static final BooleanProperty IS_CLAIMED = BooleanProperty.create("is_claimed");
+    public static final BooleanProperty IS_CLAIMED = BooleanProperty.create("is_claimed");
     public static final BooleanProperty IS_POPPING = BooleanProperty.create("is_popping");
     private static final MapCodec<VoidCradleBlock> CODEC = simpleCodec(VoidCradleBlock::new);
 
@@ -49,15 +49,17 @@ public class VoidCradleBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (stack.is(ModItems.ENCRUSTED_KEY)) {
-            if (level.isClientSide()) {
-                Minecraft.getInstance().setScreen(new EncrustedKeyScreen());
+            if (!level.isClientSide()) {
+                if (level.getBlockEntity(pos) instanceof VoidCradleBlockEntity blockEntity) {
+                    blockEntity.onEncrustedKey(player);
+                }
             }
 
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         } else {
             if (!state.getValue(IS_CLAIMED)) {
                 if (!level.isClientSide()) {
-                    level.setBlock(pos, state.setValue(IS_CLAIMED, true), 3);
+                    level.setBlock(pos, state.setValue(IS_CLAIMED, true), Block.UPDATE_ALL);
                 }
                 return ItemInteractionResult.sidedSuccess(level.isClientSide());
             }
