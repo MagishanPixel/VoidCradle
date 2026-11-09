@@ -2,18 +2,24 @@ package io.github.magishanpixel.void_cradle.client.renderer.block;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import io.github.magishanpixel.void_cradle.block.entity.VoidCradleBlockEntity;
 import io.github.magishanpixel.void_cradle.client.model.VoidCradleModel;
 import io.github.magishanpixel.void_cradle.client.model.VoidOrbModel;
 import io.github.magishanpixel.void_cradle.init.ModModelLayers;
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
 import io.github.magishanpixel.void_cradle.misc.MGNUtils;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animation.AnimatableManager;
@@ -26,11 +32,13 @@ public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBl
     private static final ResourceLocation TEX_BASE = MGNConstants.newId("textures/entity/void_orb_black.png");
     private static final ResourceLocation TEX_WHITE = MGNConstants.newId("textures/entity/void_orb_white.png");
 
+    private final EntityRenderDispatcher entityRenderDispatcher;
 
 
     public VoidCradleBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         super(new VoidCradleModel());
         this.model = new VoidOrbModel(context.bakeLayer(ModModelLayers.VOID_ORB));
+        this.entityRenderDispatcher = context.getEntityRenderer();
     }
 
     // "thing"
@@ -95,7 +103,7 @@ public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBl
 
         // ORB
         poseStack.pushPose();
-        double t = animatable.getTick(null);
+        double t = manager.getLastUpdateTime();
 
         // Math.sin() WOOOOOOO-
         double orbY;
@@ -158,5 +166,23 @@ public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBl
         poseStack.popPose();
 
 
+    }
+
+    @Override
+    public void renderFinal(PoseStack poseStack, VoidCradleBlockEntity animatable, BakedGeoModel model, MultiBufferSource bufferSource, @Nullable VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay, int colour) {
+        if (animatable.isClaimed()) return;
+
+        AnimatableManager<VoidCradleBlockEntity> manager = animatable.getAnimatableInstanceCache().getManagerForId(0);
+        double t = manager.getLastUpdateTime();
+
+
+        poseStack.pushPose();
+        poseStack.translate(0.5, 1.9 + (MGNUtils.qSin(t, 0.1f, 0.025f)), 0.5);
+        poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
+        poseStack.scale(0.025F, -0.025F, 0.025F);
+        Font font = Minecraft.getInstance().font;
+
+        font.drawInBatch(Component.literal("50% HP").withStyle(v -> v.withColor(0xe61616)), -(font.width("50% HP")/2f), 0f, 0xfffff, false, poseStack.last().pose(), bufferSource, Font.DisplayMode.NORMAL, 0, packedLight);
+        poseStack.popPose();
     }
 }

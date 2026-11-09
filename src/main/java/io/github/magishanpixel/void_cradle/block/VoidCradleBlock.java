@@ -58,9 +58,13 @@ public class VoidCradleBlock extends BaseEntityBlock {
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         } else {
             if (!state.getValue(IS_CLAIMED)) {
-                if (!level.isClientSide()) {
-                    level.setBlock(pos, state.setValue(IS_CLAIMED, true), Block.UPDATE_ALL);
+                if (player.getHealth() >= (player.getMaxHealth()/2f)) {
+                    if (!level.isClientSide()) {
+                        level.setBlock(pos, state.setValue(IS_CLAIMED, true), Block.UPDATE_ALL);
+                        player.setHealth(player.getHealth() - (player.getMaxHealth()/2f));
+                    }
                 }
+
                 return ItemInteractionResult.sidedSuccess(level.isClientSide());
             }
         }
@@ -104,5 +108,10 @@ public class VoidCradleBlock extends BaseEntityBlock {
         return (!level.isClientSide() && state.getValue(IS_CLAIMED)) ? createTickerHelper(
                 blockEntityType, ModBlockEntities.VOID_CRADLE.get(), VoidCradleBlockEntity::onTick
         ) : null;
+    }
+
+    @Override
+    protected void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState state) {
+
     }
 }

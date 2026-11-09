@@ -146,8 +146,6 @@ public class VoidCradleBlockEntity extends BlockEntity implements GeoBlockEntity
         level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
     }
 
-
-
     public void onEncrustedKey(Player plr) {
         ServerLevel serverLevel = (ServerLevel) getLevel();
 
