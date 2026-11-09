@@ -2,7 +2,11 @@ package io.github.magishanpixel.void_cradle.block;
 
 import com.mojang.serialization.MapCodec;
 import io.github.magishanpixel.void_cradle.block.entity.VoidCradleBlockEntity;
+import io.github.magishanpixel.void_cradle.client.renderer.EncrustedKeyScreen;
 import io.github.magishanpixel.void_cradle.init.ModBlockEntities;
+import io.github.magishanpixel.void_cradle.init.ModItems;
+import io.github.magishanpixel.void_cradle.misc.MGNConstants;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
@@ -44,12 +48,21 @@ public class VoidCradleBlock extends BaseEntityBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (!state.getValue(IS_CLAIMED)) {
-            if (!level.isClientSide()) {
-                level.setBlock(pos, state.setValue(IS_CLAIMED, true), 3);
+        if (stack.is(ModItems.ENCRUSTED_KEY)) {
+            if (level.isClientSide()) {
+                Minecraft.getInstance().setScreen(new EncrustedKeyScreen());
             }
+
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        } else {
+            if (!state.getValue(IS_CLAIMED)) {
+                if (!level.isClientSide()) {
+                    level.setBlock(pos, state.setValue(IS_CLAIMED, true), 3);
+                }
+                return ItemInteractionResult.sidedSuccess(level.isClientSide());
+            }
         }
+
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 

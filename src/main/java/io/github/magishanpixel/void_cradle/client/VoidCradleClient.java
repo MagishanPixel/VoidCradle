@@ -41,6 +41,8 @@ public class VoidCradleClient {
     @SubscribeEvent
     public static void registerRenderers(final EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.VOID_CRADLE.get(), VoidCradleBlockEntityRenderer::new);
+
+        event.registerEntityRenderer(ModEntities.PLASMA_BULLET.get(), NoopRenderer::new);
     }
 
     @SubscribeEvent

@@ -3,11 +3,13 @@ package io.github.magishanpixel.void_cradle.misc;
 import io.github.magishanpixel.void_cradle.attachmenttype.CollapseValue;
 import io.github.magishanpixel.void_cradle.attachmenttype.PolyluteStrikesValue;
 import io.github.magishanpixel.void_cradle.attachmenttype.TickableValue;
+import io.github.magishanpixel.void_cradle.entity.PlasmaBulletEntity;
 import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
 import io.github.magishanpixel.void_cradle.init.ModMobEffects;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -96,7 +98,11 @@ public class VoidAbilities {
             }
         }),
         PLASMA_SHRIMP((self, targEntity, damage) -> {
+            Level level = self.level();
 
+            PlasmaBulletEntity bullet = new PlasmaBulletEntity(level, self, targEntity);
+            bullet.setPos(self.getBoundingBox().getCenter());
+            level.addFreshEntity(bullet);
         }),
         VOIDSENT_FLAME((self, targEntity, damage) -> {
             if (targEntity.getHealth() >= targEntity.getMaxHealth()) {
