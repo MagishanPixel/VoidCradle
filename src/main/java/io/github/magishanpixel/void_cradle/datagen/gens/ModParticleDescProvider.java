@@ -13,5 +13,6 @@ public class ModParticleDescProvider extends ParticleDescriptionProvider {
 
     @Override
     protected void addDescriptions() {
+        spriteSet(ModParticles.PLASMA_BULLET_TRAIL.get(), MGNConstants.newId("plasma_bullet_trail"), 4, false);
     }
 }

@@ -67,6 +67,10 @@ public class MGNUtils {
         return min + random.nextDouble() * (max - min);
     }
 
+    public static float floatInRange(RandomSource random, float min, float max) {
+        return min + random.nextFloat() * (max - min);
+    }
+
     public static class EASING {
         // CREDIT: Michaelangel007/easing/blob/master/js/core/easing.js
         public static double InBack         (double p) { double              k = 1.70158        ;              return p*p*(p*(k+1) - k);                                        };

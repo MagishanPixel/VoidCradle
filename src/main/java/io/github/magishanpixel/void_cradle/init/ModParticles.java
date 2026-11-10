@@ -17,6 +17,8 @@ import java.util.function.Supplier;
 public class ModParticles {
     public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Registries.PARTICLE_TYPE, MGNConstants.MOD_ID);
 
+    public static final Supplier<SimpleParticleType> PLASMA_BULLET_TRAIL = simple("plasma_bullet_trial", true);
+
     private static Supplier<SimpleParticleType> simple(String name, boolean limit) {
         return PARTICLE_TYPES.register(name, () -> new SimpleParticleType(limit));
     }

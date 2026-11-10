@@ -100,7 +100,7 @@ public class VoidAbilities {
         PLASMA_SHRIMP((self, targEntity, damage) -> {
             Level level = self.level();
 
-            PlasmaBulletEntity bullet = new PlasmaBulletEntity(level, self, targEntity);
+            PlasmaBulletEntity bullet = new PlasmaBulletEntity(level, self, targEntity, damage * 0.4f);
             bullet.setPos(self.getBoundingBox().getCenter());
             level.addFreshEntity(bullet);
         }),

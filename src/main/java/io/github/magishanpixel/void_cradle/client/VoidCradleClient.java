@@ -1,7 +1,9 @@
 package io.github.magishanpixel.void_cradle.client;
 
+import io.github.magishanpixel.void_cradle.client.particle.GlowNonMovingParticle;
 import io.github.magishanpixel.void_cradle.client.particle.SquarePlaneParticle;
 import io.github.magishanpixel.void_cradle.client.renderer.block.VoidCradleBlockEntityRenderer;
+import io.github.magishanpixel.void_cradle.client.renderer.entity.PlasmaBulletEntityRenderer;
 import io.github.magishanpixel.void_cradle.init.*;
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
 import net.minecraft.client.renderer.entity.*;
@@ -42,7 +44,7 @@ public class VoidCradleClient {
     public static void registerRenderers(final EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.VOID_CRADLE.get(), VoidCradleBlockEntityRenderer::new);
 
-        event.registerEntityRenderer(ModEntities.PLASMA_BULLET.get(), NoopRenderer::new);
+        event.registerEntityRenderer(ModEntities.PLASMA_BULLET.get(), PlasmaBulletEntityRenderer::new);
     }
 
     @SubscribeEvent
@@ -52,7 +54,7 @@ public class VoidCradleClient {
 
     @SubscribeEvent
     public static void registerParticles(RegisterParticleProvidersEvent event) {
-
+        event.registerSpriteSet(ModParticles.PLASMA_BULLET_TRAIL.get(), v -> new GlowNonMovingParticle.Provider(v, 5, 5));
     }
 
 
