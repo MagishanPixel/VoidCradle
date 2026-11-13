@@ -2,6 +2,7 @@ package io.github.magishanpixel.void_cradle.block.entity;
 
 import io.github.magishanpixel.void_cradle.block.VoidCradleBlock;
 import io.github.magishanpixel.void_cradle.init.ModBlockEntities;
+import io.github.magishanpixel.void_cradle.init.ModParticles;
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
 import io.github.magishanpixel.void_cradle.networking.S2C.VoidCradleMenuPacket;
 import net.minecraft.core.BlockPos;
@@ -124,6 +125,7 @@ public class VoidCradleBlockEntity extends BlockEntity implements GeoBlockEntity
                 blockEntity.resStack = list.getFirst();
             }
         }
+
         blockEntity.ageTick();
 
         if (blockEntity.getAge() >= CLAIMING_AGE && !blockEntity.isPopping) {
@@ -138,6 +140,13 @@ public class VoidCradleBlockEntity extends BlockEntity implements GeoBlockEntity
 
                 level.addFreshEntity(itemEntity);
             }
+
+            ServerLevel serverLevel = (ServerLevel) level;
+
+            Vec3 v = pos.getCenter();
+
+            serverLevel.sendParticles(ModParticles.VOID_CRADLE_EXPLOSION.get(), v.x, v.y, v.z, 1, 0, 0, 0, 0);
+            serverLevel.sendParticles(ModParticles.VOID_CRADLE_DUST.get(), v.x, v.y, v.z, serverLevel.random.nextIntBetweenInclusive(8, 16), 0, 0, 0, 0);
 
             level.destroyBlock(pos, false);
 

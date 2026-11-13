@@ -1,7 +1,9 @@
 package io.github.magishanpixel.void_cradle.client;
 
+import io.github.magishanpixel.void_cradle.client.particle.CollapseParticle;
 import io.github.magishanpixel.void_cradle.client.particle.GlowNonMovingParticle;
 import io.github.magishanpixel.void_cradle.client.particle.SquarePlaneParticle;
+import io.github.magishanpixel.void_cradle.client.particle.VoidCradleDustParticle;
 import io.github.magishanpixel.void_cradle.client.renderer.block.VoidCradleBlockEntityRenderer;
 import io.github.magishanpixel.void_cradle.client.renderer.entity.PlasmaBulletEntityRenderer;
 import io.github.magishanpixel.void_cradle.init.*;
@@ -54,7 +56,12 @@ public class VoidCradleClient {
 
     @SubscribeEvent
     public static void registerParticles(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(ModParticles.PLASMA_BULLET_TRAIL.get(), v -> new GlowNonMovingParticle.Provider(v, 5, 5));
+        event.registerSpriteSet(ModParticles.PLASMA_BULLET_TRAIL.get(), v -> new GlowNonMovingParticle.Provider(v, 5, 5, 0.2f, true));
+        event.registerSpriteSet(ModParticles.VOID_CRADLE_EXPLOSION.get(), v -> new GlowNonMovingParticle.Provider(v, 10, 15, 2f, false));
+        event.registerSpriteSet(ModParticles.VOID_CRADLE_DUST.get(), VoidCradleDustParticle.Provider::new);
+        event.registerSpriteSet(ModParticles.VOID_STRIKE.get(), v -> new GlowNonMovingParticle.Provider(v, 5, 8, 0.4f, true));
+        event.registerSpriteSet(ModParticles.PLASMA_BULLET_HIT.get(), v -> new GlowNonMovingParticle.Provider(v, 5, 8, 0.7f, false));
+        event.registerSpriteSet(ModParticles.COLLAPSE.get(), CollapseParticle.Provider::new);
     }
 
 

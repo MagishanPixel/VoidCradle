@@ -58,10 +58,15 @@ public class VoidCradleBlock extends BaseEntityBlock {
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         } else {
             if (!state.getValue(IS_CLAIMED)) {
-                if (player.getHealth() >= (player.getMaxHealth()/2f)) {
+                if (player.getHealth() >= (player.getMaxHealth()/2f) || player.hasInfiniteMaterials()) {
+
                     if (!level.isClientSide()) {
                         level.setBlock(pos, state.setValue(IS_CLAIMED, true), Block.UPDATE_ALL);
-                        player.setHealth(player.getHealth() - (player.getMaxHealth()/2f));
+
+                        if (!player.hasInfiniteMaterials()) {
+                            player.setHealth(player.getHealth() - (player.getMaxHealth()/2f));
+                        }
+
                     }
                 }
 

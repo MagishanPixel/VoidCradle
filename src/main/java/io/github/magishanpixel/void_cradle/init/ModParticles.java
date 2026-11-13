@@ -1,6 +1,7 @@
 package io.github.magishanpixel.void_cradle.init;
 
 import com.mojang.serialization.MapCodec;
+import io.github.magishanpixel.void_cradle.client.particle.particletype.TargetedParticleType;
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
@@ -17,7 +18,12 @@ import java.util.function.Supplier;
 public class ModParticles {
     public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Registries.PARTICLE_TYPE, MGNConstants.MOD_ID);
 
-    public static final Supplier<SimpleParticleType> PLASMA_BULLET_TRAIL = simple("plasma_bullet_trial", true);
+    public static final Supplier<SimpleParticleType> PLASMA_BULLET_TRAIL = simple("plasma_bullet_trail", true);
+    public static final Supplier<SimpleParticleType> VOID_CRADLE_EXPLOSION = simple("void_cradle_explosion", false);
+    public static final Supplier<SimpleParticleType> VOID_CRADLE_DUST = simple("void_cradle_dust", true);
+    public static final Supplier<SimpleParticleType> VOID_STRIKE = simple("void_strike", false);
+    public static final Supplier<SimpleParticleType> PLASMA_BULLET_HIT = simple("plasma_bullet_hit", false);
+    public static final Supplier<ParticleType<TargetedParticleType>> COLLAPSE = register("collapse", false, TargetedParticleType::codec, TargetedParticleType::streamCodec);
 
     private static Supplier<SimpleParticleType> simple(String name, boolean limit) {
         return PARTICLE_TYPES.register(name, () -> new SimpleParticleType(limit));

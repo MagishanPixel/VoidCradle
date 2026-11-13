@@ -6,6 +6,7 @@ import io.github.magishanpixel.void_cradle.attachmenttype.TickableValue;
 import io.github.magishanpixel.void_cradle.entity.PlasmaBulletEntity;
 import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
 import io.github.magishanpixel.void_cradle.init.ModMobEffects;
+import io.github.magishanpixel.void_cradle.init.ModParticles;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -76,7 +77,7 @@ public class VoidAbilities {
     public enum OnHit implements Ability {
         POLYLUTE((self, targEntity, damage) -> {
             if (!targEntity.hasData(ModAttachmentTypes.POLYLUTE_STRIKES)) {
-                if (self.getRandom().nextFloat() <= 0.25f) {
+                if (self.getRandom().nextFloat() <= 0.4f) {
                     targEntity.setData(ModAttachmentTypes.POLYLUTE_STRIKES, new PolyluteStrikesValue(
                             3,
                             1,
@@ -84,13 +85,12 @@ public class VoidAbilities {
                             self.getUUID()
                     ));
                 }
-
             }
         }),
         NEEDLETICK((self, targEntity, damage) -> {
-            if (self.getRandom().nextFloat() <= 0.1f) {
+            if (self.getRandom().nextFloat() <= 0.3f) {
                 if (!targEntity.hasData(ModAttachmentTypes.COLLAPSE)) {
-                    targEntity.setData(ModAttachmentTypes.COLLAPSE, new CollapseValue(60, damage/2f, 1, self.getUUID()));
+                    targEntity.setData(ModAttachmentTypes.COLLAPSE, new CollapseValue(60, damage, 1, self.getUUID()));
                 } else {
                     CollapseValue vals = targEntity.getData(ModAttachmentTypes.COLLAPSE);
                     vals.increase();
@@ -98,11 +98,12 @@ public class VoidAbilities {
             }
         }),
         PLASMA_SHRIMP((self, targEntity, damage) -> {
-            Level level = self.level();
+            ServerLevel level = (ServerLevel) self.level();
 
             PlasmaBulletEntity bullet = new PlasmaBulletEntity(level, self, targEntity, damage * 0.4f);
             bullet.setPos(self.getBoundingBox().getCenter());
             level.addFreshEntity(bullet);
+
         }),
         VOIDSENT_FLAME((self, targEntity, damage) -> {
             if (targEntity.getHealth() >= targEntity.getMaxHealth()) {

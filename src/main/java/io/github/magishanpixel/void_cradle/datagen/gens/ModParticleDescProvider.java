@@ -14,5 +14,10 @@ public class ModParticleDescProvider extends ParticleDescriptionProvider {
     @Override
     protected void addDescriptions() {
         spriteSet(ModParticles.PLASMA_BULLET_TRAIL.get(), MGNConstants.newId("plasma_bullet_trail"), 4, false);
+        spriteSet(ModParticles.VOID_CRADLE_EXPLOSION.get(), MGNConstants.newId("void_cradle_explode"), 7, false);
+        spriteSet(ModParticles.VOID_CRADLE_DUST.get(), MGNConstants.newId("void_cradle_dust"), 5, false);
+        spriteSet(ModParticles.VOID_STRIKE.get(), MGNConstants.newId("void_strike"), 6, false);
+        spriteSet(ModParticles.PLASMA_BULLET_HIT.get(), MGNConstants.newId("plasma_bullet_hit"), 4, false);
+        spriteSet(ModParticles.COLLAPSE.get(), MGNConstants.newId("collapse"));
     }
 }

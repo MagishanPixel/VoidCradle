@@ -128,6 +128,10 @@ public class PlasmaBulletEntity extends AbstractHurtingProjectile {
                     if (!l.isEmpty()) {
                         if (l.getFirst().is(targEntity)) {
                             targEntity.hurt(damageSources().source(MGNConstants.DamageTypes.VOID_STRIKE, ownerEntity, targEntity), dmg);
+                            ServerLevel serverLevel = (ServerLevel) level();
+
+                            serverLevel.sendParticles(ModParticles.VOID_STRIKE.get(), getX(), getY(0.5), getZ(), 1, 0, 0, 0, 0);
+                            serverLevel.sendParticles(ModParticles.PLASMA_BULLET_HIT.get(), getX(), getY(0.5), getZ(), 1, 0, 0, 0, 0);
                             this.discard();
                         }
                     }
