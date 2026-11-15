@@ -79,8 +79,6 @@ public class LivingEntityMixin {
                 boolean allowParti;
 
                 if (currTick <= 10) {
-                    allowParti = true;
-                } else if (currTick <= 20) {
                     allowParti = currTick % 2 == 0;
                 } else if (currTick <= 40) {
                     allowParti = currTick % 3 == 0;
@@ -104,6 +102,9 @@ public class LivingEntityMixin {
                     self.hurt(source, val.getDmg() * amount);
 
                     self.removeData(ModAttachmentTypes.COLLAPSE);
+
+                    level.sendParticles(ModParticles.COLLAPSE_SCATTERING.get(), self.getX(), self.getY(0.5), self.getZ(), self.getRandom().nextIntBetweenInclusive(5, 10), 0, 0, 0, 0);
+
                 }
             }
 

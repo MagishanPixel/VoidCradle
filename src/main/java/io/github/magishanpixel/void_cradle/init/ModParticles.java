@@ -24,6 +24,7 @@ public class ModParticles {
     public static final Supplier<SimpleParticleType> VOID_STRIKE = simple("void_strike", false);
     public static final Supplier<SimpleParticleType> PLASMA_BULLET_HIT = simple("plasma_bullet_hit", false);
     public static final Supplier<ParticleType<TargetedParticleType>> COLLAPSE = register("collapse", false, TargetedParticleType::codec, TargetedParticleType::streamCodec);
+    public static final Supplier<SimpleParticleType> COLLAPSE_SCATTERING = simple("collapse_scattering", true);
 
     private static Supplier<SimpleParticleType> simple(String name, boolean limit) {
         return PARTICLE_TYPES.register(name, () -> new SimpleParticleType(limit));

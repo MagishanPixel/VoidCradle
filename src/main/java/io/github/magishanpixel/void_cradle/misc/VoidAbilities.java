@@ -73,13 +73,12 @@ public class VoidAbilities {
            return ability.test(self);
         }
     }
-
     public enum OnHit implements Ability {
         POLYLUTE((self, targEntity, damage) -> {
             if (!targEntity.hasData(ModAttachmentTypes.POLYLUTE_STRIKES)) {
                 if (self.getRandom().nextFloat() <= 0.4f) {
                     targEntity.setData(ModAttachmentTypes.POLYLUTE_STRIKES, new PolyluteStrikesValue(
-                            3,
+                            8,
                             1,
                             damage * 0.2f,
                             self.getUUID()

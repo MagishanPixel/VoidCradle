@@ -21,30 +21,29 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class ModEvents {
     private static void livingHurtFunc(LivingEntity targEntity, DamageSource source, float baseDmg, VoidAbilities.Conditions cond) {
         if (targEntity.level() instanceof ServerLevel level) {
+            if (targEntity.isAlive() && !targEntity.isRemoved()) {
+                if (source.isDirect() && source.is(ModTags.IS_MELEE_ATTACK)) {
+                    if (source.getEntity() instanceof LivingEntity attacker) {
+                        if (attacker.hasData(ModAttachmentTypes.VOID_VALUES)) {
+                            VoidValues values = attacker.getData(ModAttachmentTypes.VOID_VALUES);
 
-
-        }
-
-        ServerLevel level = (ServerLevel) targEntity.level();
-
-        if (targEntity.isAlive() && !targEntity.isRemoved()) {
-            if (source.isDirect() && source.is(ModTags.IS_MELEE_ATTACK)) {
-                if (source.getEntity() instanceof LivingEntity attacker) {
-                    if (attacker.hasData(ModAttachmentTypes.VOID_VALUES)) {
-                        VoidValues values = attacker.getData(ModAttachmentTypes.VOID_VALUES);
-
-                        if (values.hasCondition(cond)) {
-                            values.iterate(cond, (selfStack, ability) -> {
-                                if (ability instanceof VoidAbilities.OnHit v) {
-                                    v.trigAbility(attacker, targEntity, baseDmg);
-                                }
-                            });
+                            if (values.hasCondition(cond)) {
+                                values.iterate(cond, (selfStack, ability) -> {
+                                    if (ability instanceof VoidAbilities.OnHit v) {
+                                        v.trigAbility(attacker, targEntity, baseDmg);
+                                    }
+                                });
+                            }
                         }
                     }
-                }
 
+                }
             }
+
         }
+
+
+
     }
 
     @SubscribeEvent

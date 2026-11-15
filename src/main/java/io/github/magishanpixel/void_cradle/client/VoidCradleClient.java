@@ -1,8 +1,8 @@
 package io.github.magishanpixel.void_cradle.client;
 
 import io.github.magishanpixel.void_cradle.client.particle.CollapseParticle;
+import io.github.magishanpixel.void_cradle.client.particle.CollapseScatteringParticle;
 import io.github.magishanpixel.void_cradle.client.particle.GlowNonMovingParticle;
-import io.github.magishanpixel.void_cradle.client.particle.SquarePlaneParticle;
 import io.github.magishanpixel.void_cradle.client.particle.VoidCradleDustParticle;
 import io.github.magishanpixel.void_cradle.client.renderer.block.VoidCradleBlockEntityRenderer;
 import io.github.magishanpixel.void_cradle.client.renderer.entity.PlasmaBulletEntityRenderer;
@@ -18,7 +18,6 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import org.joml.Quaternionf;
 
 @EventBusSubscriber(modid = MGNConstants.MOD_ID)
 @Mod(value = MGNConstants.MOD_ID, dist = Dist.CLIENT)
@@ -62,6 +61,8 @@ public class VoidCradleClient {
         event.registerSpriteSet(ModParticles.VOID_STRIKE.get(), v -> new GlowNonMovingParticle.Provider(v, 5, 8, 0.4f, true));
         event.registerSpriteSet(ModParticles.PLASMA_BULLET_HIT.get(), v -> new GlowNonMovingParticle.Provider(v, 5, 8, 0.7f, false));
         event.registerSpriteSet(ModParticles.COLLAPSE.get(), CollapseParticle.Provider::new);
+        event.registerSpriteSet(ModParticles.COLLAPSE_SCATTERING.get(), CollapseScatteringParticle.Provider::new);
+
     }
 
 
