@@ -103,29 +103,6 @@ public class VoidAbilities {
             bullet.setPos(self.getBoundingBox().getCenter());
             level.addFreshEntity(bullet);
 
-        }),
-        VOIDSENT_FLAME((self, targEntity, damage) -> {
-            if (targEntity.getHealth() >= targEntity.getMaxHealth()) {
-                ServerLevel level = (ServerLevel) self.level();
-
-                double range = 3;
-
-                Vec3 pos = targEntity.position();
-
-                AABB box = new AABB(
-                        pos.add(range, range, range),
-                        pos.subtract(range, range, range)
-                );
-
-                List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class, box,
-                        v -> v.isAlive() && !v.isRemoved() && !v.is(self) && !v.is(targEntity) && v.position().distanceTo(pos) <= range
-                );
-
-                DamageSource source = self.damageSources().source(MGNConstants.DamageTypes.VOIDSENT_FLAME, self, targEntity);
-                float totaldmg = damage/2f;
-
-                list.forEach(v -> v.hurt(source, totaldmg));
-            }
         })
         ;
         private final OnHitAbility ability;

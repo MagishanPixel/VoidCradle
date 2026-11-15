@@ -24,7 +24,6 @@ public class ModLootableProvider implements LootTableSubProvider {
                                 .add(LootItem.lootTableItem(ModItems.NEEDLETICK))
                                 .add(LootItem.lootTableItem(ModItems.SAFER_SPACES))
                                 .add(LootItem.lootTableItem(ModItems.WEEPING_FUNGUS))
-                                .add(LootItem.lootTableItem(ModItems.VOIDSENT_FLAME))
                         )
         );
     }
