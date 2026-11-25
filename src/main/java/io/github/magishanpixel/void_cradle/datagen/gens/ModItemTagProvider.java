@@ -21,6 +21,7 @@ public class ModItemTagProvider extends IntrinsicHolderTagsProvider<Item> {
     protected void addTags(HolderLookup.Provider provider) {
         tag(ModTags.VOID_ITEMS)
                 .add(ModItems.POLYLUTE.asItem())
+
         ;
     }
 }

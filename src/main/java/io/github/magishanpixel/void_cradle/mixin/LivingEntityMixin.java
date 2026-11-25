@@ -5,6 +5,7 @@ import io.github.magishanpixel.void_cradle.attachmenttype.PolyluteStrikesValue;
 import io.github.magishanpixel.void_cradle.attachmenttype.TickableValue;
 import io.github.magishanpixel.void_cradle.client.particle.particletype.TargetedParticleType;
 import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
+import io.github.magishanpixel.void_cradle.init.ModMobEffects;
 import io.github.magishanpixel.void_cradle.init.ModParticles;
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
 import io.github.magishanpixel.void_cradle.misc.MGNUtils;
@@ -18,8 +19,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.UUID;
 
 @Mixin(LivingEntity.class)
 public class LivingEntityMixin {
@@ -118,4 +117,5 @@ public class LivingEntityMixin {
             }
         }
     }
+
 }
