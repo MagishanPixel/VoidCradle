@@ -19,5 +19,6 @@ public class VoidCradle {
         ModSoundEvents.init(bus);
         ModBlocks.init(bus);
         ModBlockEntities.init(bus);
+        ModCustomRecipes.init(bus);
     }
 }

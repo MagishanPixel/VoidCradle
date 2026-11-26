@@ -21,6 +21,10 @@ public class ModItemTagProvider extends IntrinsicHolderTagsProvider<Item> {
     protected void addTags(HolderLookup.Provider provider) {
         tag(ModTags.VOID_ITEMS)
                 .add(ModItems.POLYLUTE.asItem())
+                .add(ModItems.PLASMA_SHRIMP.asItem())
+                .add(ModItems.NEEDLETICK.asItem())
+                .add(ModItems.WEEPING_FUNGUS.asItem())
+                .add(ModItems.SAFER_SPACES.asItem())
 
         ;
     }

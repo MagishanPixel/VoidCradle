@@ -1,9 +1,12 @@
 package io.github.magishanpixel.void_cradle.init;
 
+import com.google.common.collect.ImmutableList;
 import io.github.magishanpixel.void_cradle.item.EncrustedKeyItem;
 import io.github.magishanpixel.void_cradle.item.VoidItem;
 import io.github.magishanpixel.void_cradle.misc.VoidAbilities;
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
+import io.github.magishanpixel.void_cradle.misc.VoidTooltip;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -18,15 +21,36 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MGNConstants.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MGNConstants.MOD_ID);
 
-    public static final DeferredItem<Item> POLYLUTE = regVoid("polylute", VoidAbilities.Conditions.ON_POST_HIT, VoidAbilities.OnHit.POLYLUTE);
-    public static final DeferredItem<Item> NEEDLETICK = regVoid("needletick", VoidAbilities.Conditions.ON_POST_HIT, VoidAbilities.OnHit.NEEDLETICK);
-    public static final DeferredItem<Item> PLASMA_SHRIMP = regVoid("plasma_shrimp", VoidAbilities.Conditions.ON_POST_HIT, VoidAbilities.OnHit.PLASMA_SHRIMP);
-    public static final DeferredItem<Item> SAFER_SPACES = regVoid("safer_spaces", VoidAbilities.Conditions.ON_HURT, VoidAbilities.OnHurt.SAFER_SPACES);
-    public static final DeferredItem<Item> WEEPING_FUNGUS = regVoid("weeping_fungus", VoidAbilities.Conditions.ON_RUNNING, VoidAbilities.OnRunning.WEEPING_FUNGUS);
+    public static final DeferredItem<Item> POLYLUTE = regVoid("polylute", VoidAbilities.Conditions.ON_POST_HIT, VoidAbilities.OnHit.POLYLUTE,
+            ImmutableList.of(
+                    VoidTooltip.basicTooltip(Component.translatable("item.void_cradle.polylute.tooltip1").withStyle(ChatFormatting.GRAY)),
+                    VoidTooltip.builder()
+                            .addTooltip(Component.translatable("item.void_cradle.polylute.tooltip2").withStyle(ChatFormatting.GRAY))
+                            .setLineAsStack()
+                            .setMin(3)
+                            .setAdds(2)
+                            .addTooltip(Component.translatable("item.void_cradle.polylute.tooltip3").withStyle(ChatFormatting.GRAY))
+                            .build()
+
+            )
+    );
+    public static final DeferredItem<Item> NEEDLETICK = regVoid("needletick", VoidAbilities.Conditions.ON_POST_HIT, VoidAbilities.OnHit.NEEDLETICK,
+            ImmutableList.of()
+    );
+    public static final DeferredItem<Item> PLASMA_SHRIMP = regVoid("plasma_shrimp", VoidAbilities.Conditions.ON_POST_HIT, VoidAbilities.OnHit.PLASMA_SHRIMP,
+            ImmutableList.of()
+    );
+    public static final DeferredItem<Item> SAFER_SPACES = regVoid("safer_spaces", VoidAbilities.Conditions.ON_HURT, VoidAbilities.OnHurt.SAFER_SPACES,
+            ImmutableList.of()
+    );;
+    public static final DeferredItem<Item> WEEPING_FUNGUS = regVoid("weeping_fungus", VoidAbilities.Conditions.ON_RUNNING, VoidAbilities.OnRunning.WEEPING_FUNGUS,
+            ImmutableList.of()
+    );
     public static final DeferredItem<Item> ENCRUSTED_KEY = ITEMS.registerItem("encrusted_key", EncrustedKeyItem::new, prop());
 
-    private static DeferredItem<Item> regVoid(String name, VoidAbilities.Conditions condition, VoidAbilities.Ability ability) {
-        return ITEMS.registerItem(name, p -> new VoidItem(p, condition, ability, name), prop());
+    private static DeferredItem<Item> regVoid(String name, VoidAbilities.Conditions condition, VoidAbilities.Ability ability, ImmutableList<VoidTooltip> tooltipList) {
+
+        return ITEMS.registerItem(name, p -> new VoidItem(p.component(ModDataComponents.STACKING, 0), condition, ability, name, tooltipList), prop());
     }
 
     public static final Supplier<CreativeModeTab> MAIN_TAB = CREATIVE_MODE_TABS.register("void_cradle", () -> CreativeModeTab.builder()

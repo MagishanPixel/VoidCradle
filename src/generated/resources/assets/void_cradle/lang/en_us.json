@@ -3,7 +3,11 @@
   "item.void_cradle.needletick": "Needletick",
   "item.void_cradle.plasma_shrimp": "Plasma Shrimp",
   "item.void_cradle.polylute": "Polylute",
+  "item.void_cradle.polylute.tooltip1": "25% chance to void strike for 20% damage",
+  "item.void_cradle.polylute.tooltip2": "up to",
+  "item.void_cradle.polylute.tooltip3": "times",
   "item.void_cradle.safer_spaces": "Safer Spaces",
+  "item.void_cradle.voiditems.perstack": "per stack",
   "item.void_cradle.weeping_fungus": "Weeping Fungus",
   "itemGroup.void_cradle": "Void Cradle"
 }

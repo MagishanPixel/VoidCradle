@@ -13,10 +13,9 @@ import java.util.function.Supplier;
 public class ModDataComponents {
     public static final DeferredRegister.DataComponents DATA_COMPONENT_TYPES = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MGNConstants.MOD_ID);
 
-    public static final Supplier<DataComponentType<Long>> LAST_TICKED = DATA_COMPONENT_TYPES.registerComponentType("last_ticked",
-            b -> b.networkSynchronized(ByteBufCodecs.VAR_LONG).persistent(Codec.LONG)
+    public static final Supplier<DataComponentType<Integer>> STACKING = DATA_COMPONENT_TYPES.registerComponentType("stacking",
+            b -> b.networkSynchronized(ByteBufCodecs.INT).persistent(Codec.INT)
            );
-
     public static void init(IEventBus bus) {
         DATA_COMPONENT_TYPES.register(bus);
     }

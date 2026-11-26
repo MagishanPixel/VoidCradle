@@ -1,13 +1,20 @@
 package io.github.magishanpixel.void_cradle.item;
 
+import com.google.common.collect.ImmutableList;
 import io.github.magishanpixel.void_cradle.attachmenttype.VoidValues;
 import io.github.magishanpixel.void_cradle.client.renderer.item.VoidItemRenderer;
 import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
+import io.github.magishanpixel.void_cradle.init.ModDataComponents;
 import io.github.magishanpixel.void_cradle.misc.VoidAbilities;
+import io.github.magishanpixel.void_cradle.misc.VoidTooltip;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.client.GeoRenderProvider;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -16,6 +23,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
+import java.util.List;
 import java.util.function.Consumer;
 
 public class VoidItem extends Item implements ICurioItem, GeoItem {
@@ -26,11 +34,21 @@ public class VoidItem extends Item implements ICurioItem, GeoItem {
 
     private final String modelName;
 
-    public VoidItem(Properties properties, VoidAbilities.Conditions condition, VoidAbilities.Ability ability, String model) {
+    private final ImmutableList<VoidTooltip> tooltipList;
+
+    public VoidItem(Properties properties, VoidAbilities.Conditions condition, VoidAbilities.Ability ability, String model, ImmutableList<VoidTooltip> tooltipList) {
         super(properties);
         this.condition = condition;
         this.ability = ability;
         this.modelName = model;
+        this.tooltipList = tooltipList;
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+
+        return Component.translatable(this.getDescriptionId(stack))
+                .append(stack.get(ModDataComponents.STACKING) > 0 ? Component.literal( " (" + (stack.get(ModDataComponents.STACKING) + 1) + ")").withStyle(ChatFormatting.DARK_GRAY) : Component.empty());
     }
 
     public String getModelName() {
@@ -98,5 +116,14 @@ public class VoidItem extends Item implements ICurioItem, GeoItem {
                 return this.renderer;
             }
         });
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> comps, TooltipFlag tooltipFlag) {
+        int currStack = stack.get(ModDataComponents.STACKING);
+
+        for (int i = 0; i <= tooltipList.size() - 1; i++) {
+            comps.add(tooltipList.get(i).createTooltip(currStack));
+        }
     }
 }

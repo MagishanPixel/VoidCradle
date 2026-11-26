@@ -20,5 +20,10 @@ public class ModTranslateProvider extends LanguageProvider {
         addItem(ModItems.ENCRUSTED_KEY, "Encrusted Key");
 
         add("itemGroup.void_cradle", "Void Cradle");
+
+        add("item.void_cradle.voiditems.perstack", "per stack");
+        add("item.void_cradle.polylute.tooltip1", "25% chance to void strike for 20% damage");
+        add("item.void_cradle.polylute.tooltip2", "up to");
+        add("item.void_cradle.polylute.tooltip3", "times");
     }
 }
