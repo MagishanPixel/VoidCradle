@@ -44,7 +44,7 @@ public class EncrustedKeyScreen extends Screen {
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
 
-        guiGraphics.blitSprite(TEX_BACKGROUND, 94, 94, 0, 0, (width/2) - (94/2) - 2, (height/2) - (94/2), 94, 94);
+        guiGraphics.blitSprite(TEX_BACKGROUND, 106, 106, 0, 0, (width/2) - (106/2) - 2, (height/2) - (106/2), 106, 106);
 
         for(Renderable renderable : this.renderables) {
             renderable.render(guiGraphics, mouseX, mouseY, partialTick);
