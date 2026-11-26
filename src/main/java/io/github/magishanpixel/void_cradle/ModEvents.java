@@ -30,7 +30,7 @@ public class ModEvents {
                             if (values.hasCondition(cond)) {
                                 values.iterate(cond, (selfStack, ability) -> {
                                     if (ability instanceof VoidAbilities.OnHit v) {
-                                        v.trigAbility(attacker, targEntity, baseDmg);
+                                        v.trigAbility(attacker, targEntity, baseDmg, selfStack.get(ModDataComponents.STACKING));
                                     }
                                 });
                             }
@@ -72,7 +72,7 @@ public class ModEvents {
 
                     vals.iterate(VoidAbilities.Conditions.ON_HURT, (selfStack, ability) -> {
                         VoidAbilities.OnHurt v = (VoidAbilities.OnHurt) ability;
-                        if (v.trigAbility(targEntity)) {
+                        if (v.trigAbility(targEntity, selfStack.get(ModDataComponents.STACKING))) {
                             allowHurt.set(false);
                         }
                     });
@@ -101,7 +101,7 @@ public class ModEvents {
                     VoidValues vals = plr.getData(ModAttachmentTypes.VOID_VALUES);
 
                     if (vals.hasCondition(VoidAbilities.Conditions.ON_RUNNING)) {
-                        vals.iterate(VoidAbilities.Conditions.ON_RUNNING, (selfStack, ability) -> ((VoidAbilities.OnRunning) ability).trigAbility(plr));
+                        vals.iterate(VoidAbilities.Conditions.ON_RUNNING, (selfStack, ability) -> ((VoidAbilities.OnRunning) ability).trigAbility(plr, selfStack.get(ModDataComponents.STACKING)));
                     }
                 }
             }

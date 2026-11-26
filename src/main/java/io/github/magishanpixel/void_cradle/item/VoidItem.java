@@ -5,6 +5,8 @@ import io.github.magishanpixel.void_cradle.attachmenttype.VoidValues;
 import io.github.magishanpixel.void_cradle.client.renderer.item.VoidItemRenderer;
 import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
 import io.github.magishanpixel.void_cradle.init.ModDataComponents;
+import io.github.magishanpixel.void_cradle.init.ModItems;
+import io.github.magishanpixel.void_cradle.misc.MGNUtils;
 import io.github.magishanpixel.void_cradle.misc.VoidAbilities;
 import io.github.magishanpixel.void_cradle.misc.VoidTooltip;
 import net.minecraft.ChatFormatting;
@@ -122,8 +124,18 @@ public class VoidItem extends Item implements ICurioItem, GeoItem {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> comps, TooltipFlag tooltipFlag) {
         int currStack = stack.get(ModDataComponents.STACKING);
 
-        for (int i = 0; i <= tooltipList.size() - 1; i++) {
-            comps.add(tooltipList.get(i).createTooltip(currStack));
+        if (!stack.is(ModItems.SAFER_SPACES.get())) {
+            for (int i = 0; i <= tooltipList.size() - 1; i++) {
+                comps.add(tooltipList.get(i).createTooltip(currStack));
+            }
+        } else {
+            comps.add(Component.translatable("item.void_cradle.safer_spaces.tooltip1").withStyle(ChatFormatting.GRAY));
+            comps.add(Component.translatable("item.void_cradle.safer_spaces.tooltip2").withStyle(ChatFormatting.GRAY)
+                    .append(Component.literal( " " + Math.floor(MGNUtils.calcSaferSpaces(currStack)) + " ").withStyle(v -> v.withColor(0x95cde5)))
+                            .append(Component.translatable("item.void_cradle.safer_spaces.seconds").withStyle(v -> v.withColor(0x95cde5)))
+                    );
         }
+
+
     }
 }

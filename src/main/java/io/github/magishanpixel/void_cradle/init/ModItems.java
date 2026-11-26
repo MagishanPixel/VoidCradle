@@ -35,16 +35,43 @@ public class ModItems {
             )
     );
     public static final DeferredItem<Item> NEEDLETICK = regVoid("needletick", VoidAbilities.Conditions.ON_POST_HIT, VoidAbilities.OnHit.NEEDLETICK,
-            ImmutableList.of()
+            ImmutableList.of(
+                    VoidTooltip.builder()
+                            .setLineAsStack()
+                            .setAdds(5)
+                            .setMin(10)
+                            .setPercentage()
+                            .addTooltip(Component.translatable("item.void_cradle.needletick.tooltip1").withStyle(ChatFormatting.GRAY))
+                            .build(),
+                    VoidTooltip.basicTooltip(Component.translatable("item.void_cradle.needletick.tooltip2").withStyle(ChatFormatting.GRAY)),
+                    VoidTooltip.basicTooltip(Component.translatable("item.void_cradle.needletick.tooltip3").withStyle(ChatFormatting.GRAY))
+            )
     );
     public static final DeferredItem<Item> PLASMA_SHRIMP = regVoid("plasma_shrimp", VoidAbilities.Conditions.ON_POST_HIT, VoidAbilities.OnHit.PLASMA_SHRIMP,
-            ImmutableList.of()
+            ImmutableList.of(
+                    VoidTooltip.basicTooltip(Component.translatable("item.void_cradle.plasma_shrimp.tooltip1").withStyle(ChatFormatting.GRAY)),
+                    VoidTooltip.builder()
+                            .addTooltip(Component.translatable("item.void_cradle.plasma_shrimp.tooltip2").withStyle(ChatFormatting.GRAY))
+                            .setLineAsStack()
+                            .setPercentage()
+                            .setMin(40)
+                            .setAdds(5)
+                            .addTooltip(Component.translatable("item.void_cradle.plasma_shrimp.tooltip3").withStyle(ChatFormatting.GRAY))
+                            .build()
+            )
     );
-    public static final DeferredItem<Item> SAFER_SPACES = regVoid("safer_spaces", VoidAbilities.Conditions.ON_HURT, VoidAbilities.OnHurt.SAFER_SPACES,
-            ImmutableList.of()
-    );;
+    public static final DeferredItem<Item> SAFER_SPACES = regVoid("safer_spaces", VoidAbilities.Conditions.ON_HURT, VoidAbilities.OnHurt.SAFER_SPACES, ImmutableList.of());;
     public static final DeferredItem<Item> WEEPING_FUNGUS = regVoid("weeping_fungus", VoidAbilities.Conditions.ON_RUNNING, VoidAbilities.OnRunning.WEEPING_FUNGUS,
-            ImmutableList.of()
+            ImmutableList.of(
+                    VoidTooltip.builder()
+                            .addTooltip(Component.translatable("item.void_cradle.weeping_fungus.tooltip1").withStyle(ChatFormatting.GRAY))
+                            .setLineAsStack()
+                            .setMin(1)
+                            .setAdds(1)
+                            .addTooltip(Component.translatable("item.void_cradle.weeping_fungus.tooltip2").withStyle(ChatFormatting.GRAY))
+                            .build(),
+                    VoidTooltip.basicTooltip(Component.translatable("item.void_cradle.weeping_fungus.tooltip3").withStyle(ChatFormatting.GRAY))
+            )
     );
     public static final DeferredItem<Item> ENCRUSTED_KEY = ITEMS.registerItem("encrusted_key", EncrustedKeyItem::new, prop());
 
