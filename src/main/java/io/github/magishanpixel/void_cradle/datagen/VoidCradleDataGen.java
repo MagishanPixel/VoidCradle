@@ -2,6 +2,7 @@ package io.github.magishanpixel.void_cradle.datagen;
 
 import io.github.magishanpixel.void_cradle.datagen.gens.*;
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
+import io.github.magishanpixel.void_cradle.worldgen.ModWorldgenBootstraps;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
@@ -16,6 +17,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.List;
 import java.util.Set;
@@ -71,7 +73,11 @@ public class VoidCradleDataGen {
                             0.1f,
                             DamageEffects.HURT
                     ));
-                }), Set.of(MGNConstants.MOD_ID))
+                })
+                        .add(Registries.CONFIGURED_FEATURE, ModWorldgenBootstraps::bootstrapConfig)
+                        .add(Registries.PLACED_FEATURE, ModWorldgenBootstraps::bootstrapPlaced)
+                        .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModWorldgenBootstraps::bootstrapBiome)
+                        , Set.of(MGNConstants.MOD_ID))
         );
     }
 }

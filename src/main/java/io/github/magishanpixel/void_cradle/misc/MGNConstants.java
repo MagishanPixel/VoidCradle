@@ -4,7 +4,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.neoforged.neoforge.common.world.BiomeModifier;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import software.bernie.geckolib.constant.dataticket.DataTicket;
@@ -39,4 +43,13 @@ public class MGNConstants {
         public static final DataTicket<Double> LAST_TICKED = new DataTicket<>("last_ticked", Double.class);
         public static final DataTicket<Integer> STAGE_ANIM = new DataTicket<>("stage_anim", Integer.class);
     }
+
+    public static class VoidCradleFeature {
+        public static final ResourceKey<ConfiguredFeature<?,?>> CONFIGURED_FEATURE = ResourceKey.create(Registries.CONFIGURED_FEATURE, newId("void_cradle"));
+        public static final ResourceKey<PlacedFeature> PLACED_FEATURE = ResourceKey.create(Registries.PLACED_FEATURE, newId("void_cradle"));
+        public static final ResourceKey<BiomeModifier> BIOME_MODIFIER_OVERWORLD = ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, newId("void_cradle_overworld"));
+        public static final ResourceKey<BiomeModifier> BIOME_MODIFIER_END = ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, newId("void_cradle_end"));
+    }
+
+
 }

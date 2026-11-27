@@ -74,7 +74,6 @@ public class VoidStalkBalloonBlock extends Block {
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockState downState = level.getBlockState(pos.below());
-
         return downState.is(this) || downState.is(ModBlocks.VOID_STALK_STEM.get()) || Block.canSupportCenter(level, pos.below(), Direction.UP);
     }
 

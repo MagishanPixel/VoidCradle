@@ -3,6 +3,7 @@ package io.github.magishanpixel.void_cradle;
 import io.github.magishanpixel.void_cradle.init.*;
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
 
+import io.github.magishanpixel.void_cradle.worldgen.ModFeatures;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
@@ -20,5 +21,6 @@ public class VoidCradle {
         ModBlocks.init(bus);
         ModBlockEntities.init(bus);
         ModCustomRecipes.init(bus);
+        ModFeatures.init(bus);
     }
 }
