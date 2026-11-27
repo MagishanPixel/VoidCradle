@@ -9,6 +9,7 @@ import io.github.magishanpixel.void_cradle.misc.VoidTooltip;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -75,6 +76,10 @@ public class ModItems {
     );
     public static final DeferredItem<Item> ENCRUSTED_KEY = ITEMS.registerItem("encrusted_key", EncrustedKeyItem::new, prop());
 
+    public static final DeferredItem<Item> VOID_CRADLE = ITEMS.registerItem("void_cradle", p -> new BlockItem(ModBlocks.VOID_CRADLE.get(), p));
+    public static final DeferredItem<Item> VOID_STALK_BALLOON = ITEMS.registerItem("void_stalk_balloon", p -> new BlockItem(ModBlocks.VOID_STALK_BALLOON.get(), p));
+    public static final DeferredItem<Item> VOID_STALK_STEM = ITEMS.registerItem("void_stalk_stem", p -> new BlockItem(ModBlocks.VOID_STALK_STEM.get(), p));
+
     private static DeferredItem<Item> regVoid(String name, VoidAbilities.Conditions condition, VoidAbilities.Ability ability, ImmutableList<VoidTooltip> tooltipList) {
 
         return ITEMS.registerItem(name, p -> new VoidItem(p.component(ModDataComponents.STACKING, 0), condition, ability, name, tooltipList), prop());
@@ -84,6 +89,9 @@ public class ModItems {
             .icon(POLYLUTE::toStack)
             .title(Component.translatable("itemGroup.void_cradle"))
             .displayItems((itemDisplayParameters, output) -> {
+                output.accept(VOID_CRADLE);
+                output.accept(VOID_STALK_BALLOON);
+                output.accept(VOID_STALK_STEM);
                 output.accept(POLYLUTE);
                 output.accept(NEEDLETICK);
                 output.accept(PLASMA_SHRIMP);

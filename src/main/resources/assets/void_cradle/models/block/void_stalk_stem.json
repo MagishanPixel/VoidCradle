@@ -1,0 +1,26 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "void_cradle:block/void_stalk",
+		"particle": "void_cradle:block/void_stalk"
+	},
+	"elements": [
+		{
+			"name": "middle",
+			"from": [7, 0, 7],
+			"to": [9, 16, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [8, 4, 9, 12], "texture": "#0"},
+				"east": {"uv": [8, 4, 9, 12], "texture": "#0"},
+				"south": {"uv": [8, 4, 9, 12], "texture": "#0"},
+				"west": {"uv": [8, 4, 9, 12], "texture": "#0"},
+				"up": {"uv": [3, 12, 4, 13], "texture": "#0"},
+				"down": {"uv": [12, 4, 13, 5], "texture": "#0"}
+			}
+		}
+	]
+}

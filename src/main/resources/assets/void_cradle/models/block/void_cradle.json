@@ -1,4 +1,7 @@
 {
   "parent": "builtin/entity",
-  "render_type": "minecraft:cutout"
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "void_cradle:block/void_cradle"
+  }
 }

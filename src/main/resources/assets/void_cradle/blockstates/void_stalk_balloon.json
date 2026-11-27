@@ -1,0 +1,20 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "void_cradle:block/void_stalk_top"
+      },
+      "when": {
+        "is_popped": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "void_cradle:block/void_stalk_top_empty"
+      },
+      "when": {
+        "is_popped": "true"
+      }
+    }
+  ]
+}

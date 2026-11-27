@@ -114,9 +114,4 @@ public class VoidCradleBlock extends BaseEntityBlock {
                 blockEntityType, ModBlockEntities.VOID_CRADLE.get(), VoidCradleBlockEntity::onTick
         ) : null;
     }
-
-    @Override
-    protected void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState state) {
-
-    }
 }
