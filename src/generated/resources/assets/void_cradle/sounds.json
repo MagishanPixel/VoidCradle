@@ -6,5 +6,13 @@
       "void_cradle:bubble_shield3"
     ],
     "subtitle": "sound.void_cradle.bubble_shield"
+  },
+  "stalk_ballon_pop": {
+    "sounds": [
+      "void_cradle:stalk_ballon_pop1",
+      "void_cradle:stalk_ballon_pop2",
+      "void_cradle:stalk_ballon_pop3"
+    ],
+    "subtitle": "sound.void_cradle.stalk_ballon_pop"
   }
 }

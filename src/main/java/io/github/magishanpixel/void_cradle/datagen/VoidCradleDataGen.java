@@ -40,10 +40,14 @@ public class VoidCradleDataGen {
         generator.addProvider(event.includeServer(), new LootTableProvider(
                 output,
                 Set.of(),
-                List.of(new LootTableProvider.SubProviderEntry(v -> new ModLootableProvider(), LootContextParamSets.EMPTY)),
+                List.of(
+                        new LootTableProvider.SubProviderEntry(v -> new ModLootableProvider(), LootContextParamSets.EMPTY),
+                        new LootTableProvider.SubProviderEntry(ModBlockLootable::new, LootContextParamSets.BLOCK)
+                ),
                 lookupProvider
                 )
         );
+
 
         if (event.includeServer()) {
             damageType(event);

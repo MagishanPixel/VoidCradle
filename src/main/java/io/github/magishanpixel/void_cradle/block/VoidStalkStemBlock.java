@@ -46,7 +46,7 @@ public class VoidStalkStemBlock extends Block {
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!canSurvive(state, level, pos)) {
-            level.destroyBlock(pos, false);
+            level.destroyBlock(pos, true);
         }
     }
 

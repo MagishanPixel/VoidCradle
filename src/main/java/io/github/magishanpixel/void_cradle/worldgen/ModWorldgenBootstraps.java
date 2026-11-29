@@ -24,7 +24,7 @@ public class ModWorldgenBootstraps {
     public static void bootstrapPlaced(BootstrapContext<PlacedFeature> context) {
         context.register(MGNConstants.VoidCradleFeature.PLACED_FEATURE, new PlacedFeature(
                 context.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(MGNConstants.VoidCradleFeature.CONFIGURED_FEATURE),
-                    List.of(RarityFilter.onAverageOnceEvery(580), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome(), InSquarePlacement.spread())
+                    List.of(RarityFilter.onAverageOnceEvery(650), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome(), InSquarePlacement.spread())
                 )
         );
     }

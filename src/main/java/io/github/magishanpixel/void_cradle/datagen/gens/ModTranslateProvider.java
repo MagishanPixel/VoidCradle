@@ -42,5 +42,8 @@ public class ModTranslateProvider extends LanguageProvider {
         add("item.void_cradle.weeping_fungus.tooltip2", "heart every second");
         add("item.void_cradle.weeping_fungus.tooltip3", "while sprinting.");
 
+        add("sound.void_cradle.stalk_ballon_pop", "Void Ballon Popped");
+        add("sound.void_cradle.bubble_shield", "Bubble Shield Breaks");
+
     }
 }

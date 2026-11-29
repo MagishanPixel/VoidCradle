@@ -62,6 +62,7 @@ public class VoidCradleClient {
         event.registerSpriteSet(ModParticles.PLASMA_BULLET_HIT.get(), v -> new GlowNonMovingParticle.Provider(v, 5, 8, 0.7f, false));
         event.registerSpriteSet(ModParticles.COLLAPSE.get(), CollapseParticle.Provider::new);
         event.registerSpriteSet(ModParticles.COLLAPSE_SCATTERING.get(), CollapseScatteringParticle.Provider::new);
+        event.registerSpriteSet(ModParticles.STALK_BALLON_POPPED.get(), v -> new GlowNonMovingParticle.Provider(v, 7, 13, 0.7f, false));
 
     }
 

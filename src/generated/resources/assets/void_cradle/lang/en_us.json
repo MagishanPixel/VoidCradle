@@ -21,5 +21,7 @@
   "item.void_cradle.weeping_fungus.tooltip1": "Heals",
   "item.void_cradle.weeping_fungus.tooltip2": "heart every second",
   "item.void_cradle.weeping_fungus.tooltip3": "while sprinting.",
-  "itemGroup.void_cradle": "Void Cradle"
+  "itemGroup.void_cradle": "Void Cradle",
+  "sound.void_cradle.bubble_shield": "Bubble Shield Breaks",
+  "sound.void_cradle.stalk_ballon_pop": "Void Ballon Popped"
 }

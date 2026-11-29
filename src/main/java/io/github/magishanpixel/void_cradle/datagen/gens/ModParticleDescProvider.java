@@ -20,5 +20,6 @@ public class ModParticleDescProvider extends ParticleDescriptionProvider {
         spriteSet(ModParticles.PLASMA_BULLET_HIT.get(), MGNConstants.newId("plasma_bullet_hit"), 4, false);
         spriteSet(ModParticles.COLLAPSE.get(), MGNConstants.newId("collapse"));
         spriteSet(ModParticles.COLLAPSE_SCATTERING.get(), MGNConstants.newId("collapse_scattering"), 3, false);
+        spriteSet(ModParticles.STALK_BALLON_POPPED.get(), MGNConstants.newId("stalk_ballon_popped"), 5, false);
     }
 }

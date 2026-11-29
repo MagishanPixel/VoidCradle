@@ -23,6 +23,17 @@ public class ModSoundsProvider extends SoundDefinitionsProvider {
                 .subtitle(createSub("bubble_shield"))
 
         );
+
+        add(MGNConstants.newId("stalk_ballon_pop"), SoundDefinition.definition()
+                .with(
+                        sound(MGNConstants.newId("stalk_ballon_pop1")),
+                        sound(MGNConstants.newId("stalk_ballon_pop2")),
+                        sound(MGNConstants.newId("stalk_ballon_pop3"))
+                )
+                .subtitle(createSub("stalk_ballon_pop"))
+
+        );
+
     }
 
     private static String createSub(String str) {
