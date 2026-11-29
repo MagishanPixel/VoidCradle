@@ -26,6 +26,7 @@ import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
+import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
 public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBlockEntity> {
     private final VoidOrbModel model;
@@ -39,6 +40,8 @@ public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBl
         super(new VoidCradleModel());
         this.model = new VoidOrbModel(context.bakeLayer(ModModelLayers.VOID_ORB));
         this.entityRenderDispatcher = context.getEntityRenderer();
+
+        this.addRenderLayer(new AutoGlowingGeoLayer<>(this));
     }
 
     // "thing"
@@ -174,7 +177,6 @@ public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBl
 
         AnimatableManager<VoidCradleBlockEntity> manager = animatable.getAnimatableInstanceCache().getManagerForId(0);
         double t = manager.getLastUpdateTime();
-
 
         poseStack.pushPose();
         poseStack.translate(0.5, 1.9 + (MGNUtils.qSin(t, 0.1f, 0.025f)), 0.5);

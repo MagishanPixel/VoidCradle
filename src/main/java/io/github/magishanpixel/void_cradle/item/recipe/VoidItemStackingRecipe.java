@@ -20,7 +20,6 @@ public class VoidItemStackingRecipe extends CustomRecipe {
 
     @Override
     public boolean matches(CraftingInput input, Level level) {
-        MGNConstants.LOGGER.info("WEE");
         ItemStack frstStack = ItemStack.EMPTY;
         ItemStack scndStack = ItemStack.EMPTY;
 
@@ -54,7 +53,6 @@ public class VoidItemStackingRecipe extends CustomRecipe {
 
     @Override
     public ItemStack assemble(CraftingInput input, HolderLookup.Provider provider) {
-        MGNConstants.LOGGER.info("WE");
         ItemStack frstStack = ItemStack.EMPTY;
         ItemStack scndStack = ItemStack.EMPTY;
 
