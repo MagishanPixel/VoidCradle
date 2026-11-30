@@ -5,7 +5,7 @@
 	"texture_size": [32, 32],
 	"textures": {
 		"0": "void_cradle:block/void_stalk",
-		"particle": "void_cradle:block/void_stalk"
+		"particle": "void_cradle:block/void_stalk_particle"
 	},
 	"elements": [
 		{

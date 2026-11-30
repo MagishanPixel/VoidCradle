@@ -20,7 +20,7 @@ public class ModAttachmentTypes {
             () -> AttachmentType.builder(() -> new PolyluteStrikesValue(3, 1, 1f, null)).serialize(PolyluteStrikesValue.CODEC).build()
             );
     public static final Supplier<AttachmentType<CollapseValue>> COLLAPSE = ATTACHMENT_TYPES.register("collapse",
-            () -> AttachmentType.builder(() -> new CollapseValue(60, 1, 1, null)).serialize(CollapseValue.CODEC).build()
+            () -> AttachmentType.builder(() -> new CollapseValue(60, 1, null)).serialize(CollapseValue.CODEC).build()
     );
     public static final Supplier<AttachmentType<TickableValue>> BUBBLE_SHIELD = ATTACHMENT_TYPES.register("bubble_shield",
             () -> AttachmentType.builder(() -> new TickableValue(100)).serialize(TickableValue.CODEC).build()

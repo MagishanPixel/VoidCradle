@@ -52,7 +52,7 @@ public class ModEvents {
         DamageSource source = event.getSource();
         float baseDmg = event.getOriginalDamage();
 
-        livingHurtFunc(targEntity, source, baseDmg, VoidAbilities.Conditions.ON_POST_HIT);
+        livingHurtFunc(targEntity, source, baseDmg, VoidAbilities.Conditions.ON_HIT);
 
     }
 
@@ -84,8 +84,6 @@ public class ModEvents {
                     }
                 }
             }
-
-            livingHurtFunc(targEntity, source, baseDmg, VoidAbilities.Conditions.ON_PRE_HIT);
         }
 
 

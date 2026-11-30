@@ -9,15 +9,11 @@ import io.github.magishanpixel.void_cradle.init.ModMobEffects;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 
-import java.util.function.Consumer;
-import java.util.function.Predicate;
-
 
 public class VoidAbilities {
 
     public enum Conditions {
-        ON_POST_HIT,
-        ON_PRE_HIT,
+        ON_HIT,
         ON_RUNNING,
         ON_HURT
     }
@@ -94,10 +90,10 @@ public class VoidAbilities {
         NEEDLETICK((self, targEntity, damage, amountStack) -> {
             if (self.getRandom().nextFloat() <= 0.1f + (0.05f * amountStack)) {
                 if (!targEntity.hasData(ModAttachmentTypes.COLLAPSE)) {
-                    targEntity.setData(ModAttachmentTypes.COLLAPSE, new CollapseValue(60, damage/2f, 1, self.getUUID()));
+                    targEntity.setData(ModAttachmentTypes.COLLAPSE, new CollapseValue(60, damage/2f, self.getUUID()));
                 } else {
                     CollapseValue vals = targEntity.getData(ModAttachmentTypes.COLLAPSE);
-                    vals.increase();
+                    vals.increase(damage/2f);
                 }
             }
         }),

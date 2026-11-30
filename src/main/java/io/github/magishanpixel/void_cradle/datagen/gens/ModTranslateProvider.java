@@ -1,5 +1,6 @@
 package io.github.magishanpixel.void_cradle.datagen.gens;
 
+import io.github.magishanpixel.void_cradle.init.ModBlocks;
 import io.github.magishanpixel.void_cradle.init.ModItems;
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
 import net.minecraft.data.PackOutput;
@@ -19,7 +20,12 @@ public class ModTranslateProvider extends LanguageProvider {
         addItem(ModItems.WEEPING_FUNGUS, "Weeping Fungus");
         addItem(ModItems.ENCRUSTED_KEY, "Encrusted Key");
 
+        addBlock(ModBlocks.VOID_CRADLE, "Void Cradle");
+        addBlock(ModBlocks.VOID_STALK_BALLOON, "Void Stalk Balloon");
+        addBlock(ModBlocks.VOID_STALK_STEM, "Void Stalk Stem");
+
         add("itemGroup.void_cradle", "Void Cradle");
+        add("config.jade.plugin_void_cradle.void_cradle_id", "Void Cradle");
 
         add("item.void_cradle.voiditems.perstack", "per stack");
         add("item.void_cradle.polylute.tooltip1", "25% chance to void strike for 20% damage");

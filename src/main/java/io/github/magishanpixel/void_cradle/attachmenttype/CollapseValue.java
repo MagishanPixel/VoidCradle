@@ -8,8 +8,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.UUID;
 
 public class CollapseValue extends TickableValue {
-    private final float dmg;
-    private int amount;
+    private float dmg;
     @Nullable
     private final UUID owner;
 
@@ -17,28 +16,22 @@ public class CollapseValue extends TickableValue {
             inst.group(
                     Codec.INT.fieldOf("tick").forGetter(CollapseValue::getTick),
                     Codec.FLOAT.fieldOf("damage").forGetter(CollapseValue::getDmg),
-                    Codec.INT.fieldOf("amount").forGetter(CollapseValue::getAmount),
                     UUIDUtil.CODEC.fieldOf("owner").forGetter(CollapseValue::getOwner)
             ).apply(inst, CollapseValue::new)
     );
 
-    public CollapseValue(int tick, float damage, int amount, @Nullable UUID owner) {
+    public CollapseValue(int tick, float damage, @Nullable UUID owner) {
         super(tick);
         this.owner = owner;
         this.dmg = damage;
-        this.amount = amount;
     }
 
-    public void increase() {
-        this.amount++;
+    public void increase(float dmg) {
+        this.dmg += dmg;
     }
 
     public float getDmg() {
         return dmg;
-    }
-
-    public int getAmount() {
-        return amount;
     }
 
     public @Nullable UUID getOwner() {

@@ -84,13 +84,14 @@ repositories {
             includeGroup("software.bernie.geckolib")
         }
     }
-
+    maven { url = "https://api.modrinth.com/maven" }
 }
 
 dependencies {
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
     runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
     implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    implementation "maven.modrinth:jade:${jade_version}"
 }
 
 

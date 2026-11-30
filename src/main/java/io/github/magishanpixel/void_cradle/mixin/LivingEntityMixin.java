@@ -94,11 +94,9 @@ public class LivingEntityMixin {
                 if (val.getTick() <= 0) {
                     Entity owner = val.getOwner() != null ? level.getEntity(val.getOwner()) : null;
 
-                    int amount = val.getAmount();
-
                     DamageSource source = self.damageSources().source(MGNConstants.DamageTypes.COLLAPSE, owner, self);
 
-                    self.hurt(source, val.getDmg() * amount);
+                    self.hurt(source, val.getDmg());
 
                     self.removeData(ModAttachmentTypes.COLLAPSE);
 
