@@ -3,9 +3,11 @@ package io.github.magishanpixel.void_cradle.item.recipe;
 import io.github.magishanpixel.void_cradle.init.ModCustomRecipes;
 import io.github.magishanpixel.void_cradle.init.ModDataComponents;
 import io.github.magishanpixel.void_cradle.init.ModItems;
+import io.github.magishanpixel.void_cradle.item.VoidItem;
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
 import io.github.magishanpixel.void_cradle.misc.ModTags;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -48,7 +50,16 @@ public class VoidItemStackingRecipe extends CustomRecipe {
 
         }
 
-        return !frstStack.isEmpty() && !scndStack.isEmpty();
+        Item targItem = frstStack.getItem();
+
+        if (!frstStack.isEmpty() && !scndStack.isEmpty()) {
+            if (targItem instanceof VoidItem voidItem) {
+                int maxStack = voidItem.getMaxStack();
+                return frstStack.get(ModDataComponents.STACKING) + scndStack.get(ModDataComponents.STACKING) + 2 <= maxStack;
+            }
+        }
+
+        return false;
     }
 
     @Override
@@ -81,10 +92,22 @@ public class VoidItemStackingRecipe extends CustomRecipe {
 
         }
 
-        ItemStack resStack = frstStack.copy();
-        resStack.set(ModDataComponents.STACKING, frstStack.get(ModDataComponents.STACKING) + scndStack.get(ModDataComponents.STACKING) + 1);
+        Item targItem = frstStack.getItem();
 
-        return resStack;
+        if (!frstStack.isEmpty() && !scndStack.isEmpty()) {
+            if (targItem instanceof VoidItem voidItem) {
+                int maxStack = voidItem.getMaxStack();
+
+                if (frstStack.get(ModDataComponents.STACKING) + scndStack.get(ModDataComponents.STACKING) + 2 <= maxStack) {
+                    ItemStack resStack = frstStack.copy();
+                    resStack.set(ModDataComponents.STACKING, frstStack.get(ModDataComponents.STACKING) + scndStack.get(ModDataComponents.STACKING) + 1);
+
+                    return resStack;
+                }
+            }
+        }
+
+        return ItemStack.EMPTY;
     }
 
     @Override

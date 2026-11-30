@@ -31,6 +31,7 @@ import java.util.function.Consumer;
 public class VoidItem extends Item implements ICurioItem, GeoItem {
     private final VoidAbilities.Conditions condition;
     private final VoidAbilities.Ability ability;
+    private final int maxStack;
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
@@ -38,19 +39,21 @@ public class VoidItem extends Item implements ICurioItem, GeoItem {
 
     private final ImmutableList<VoidTooltip> tooltipList;
 
-    public VoidItem(Properties properties, VoidAbilities.Conditions condition, VoidAbilities.Ability ability, String model, ImmutableList<VoidTooltip> tooltipList) {
+    public VoidItem(Properties properties, VoidAbilities.Conditions condition, VoidAbilities.Ability ability, String model, int maxStack, ImmutableList<VoidTooltip> tooltipList) {
         super(properties);
         this.condition = condition;
         this.ability = ability;
         this.modelName = model;
         this.tooltipList = tooltipList;
+        this.maxStack = maxStack;
     }
 
     @Override
     public Component getName(ItemStack stack) {
-
+        int currStack = stack.get(ModDataComponents.STACKING);
+        int absoluteStack = currStack + 1;
         return Component.translatable(this.getDescriptionId(stack))
-                .append(stack.get(ModDataComponents.STACKING) > 0 ? Component.literal( " (" + (stack.get(ModDataComponents.STACKING) + 1) + ")").withStyle(ChatFormatting.DARK_GRAY) : Component.empty());
+                .append(currStack > 0 ? Component.literal( " (" + absoluteStack + ")").withStyle(absoluteStack >= maxStack ? ChatFormatting.YELLOW : ChatFormatting.DARK_GRAY) : Component.empty());
     }
 
     public String getModelName() {
@@ -63,6 +66,10 @@ public class VoidItem extends Item implements ICurioItem, GeoItem {
 
     public VoidAbilities.Ability getAbility() {
         return this.ability;
+    }
+
+    public int getMaxStack() {
+        return this.maxStack;
     }
 
     @Override
