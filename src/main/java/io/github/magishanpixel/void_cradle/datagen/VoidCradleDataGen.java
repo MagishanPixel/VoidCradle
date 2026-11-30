@@ -72,11 +72,11 @@ public class VoidCradleDataGen {
                             DamageEffects.HURT
                     ));
 
-                    context.register(MGNConstants.DamageTypes.VOIDSENT_FLAME, new DamageType(
-                            MGNConstants.DamageTypes.VOIDSENT_FLAME.location().getNamespace(),
-                            0.1f,
-                            DamageEffects.HURT
-                    ));
+                            context.register(MGNConstants.DamageTypes.PLASMA_BULLET, new DamageType(
+                                    MGNConstants.DamageTypes.PLASMA_BULLET.location().getNamespace(),
+                                    0.1f,
+                                    DamageEffects.HURT
+                            ));
                 })
                         .add(Registries.CONFIGURED_FEATURE, ModWorldgenBootstraps::bootstrapConfig)
                         .add(Registries.PLACED_FEATURE, ModWorldgenBootstraps::bootstrapPlaced)

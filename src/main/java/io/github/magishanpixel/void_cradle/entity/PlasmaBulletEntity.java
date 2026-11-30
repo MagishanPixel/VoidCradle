@@ -11,6 +11,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -127,7 +128,8 @@ public class PlasmaBulletEntity extends AbstractHurtingProjectile {
 
                     if (!l.isEmpty()) {
                         if (l.getFirst().is(targEntity)) {
-                            targEntity.hurt(damageSources().source(MGNConstants.DamageTypes.VOID_STRIKE, ownerEntity, targEntity), dmg);
+                            targEntity.hurt(damageSources().source(MGNConstants.DamageTypes.PLASMA_BULLET, ownerEntity, targEntity), dmg);
+
                             ServerLevel serverLevel = (ServerLevel) level();
 
                             serverLevel.sendParticles(ModParticles.VOID_STRIKE.get(), getX(), getY(0.5), getZ(), 1, 0, 0, 0, 0);

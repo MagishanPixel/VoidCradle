@@ -26,6 +26,8 @@ public class LivingEntityMixin {
     private void onTick(CallbackInfo ci) {
         LivingEntity self = (LivingEntity) (Object) this;
 
+        if (self.isAlive() || self.isRemoved()) return;
+
         if (self.level() instanceof ServerLevel level) {
             if (self.hasData(ModAttachmentTypes.POLYLUTE_STRIKES)) {
                 PolyluteStrikesValue strikesValue = self.getData(ModAttachmentTypes.POLYLUTE_STRIKES);

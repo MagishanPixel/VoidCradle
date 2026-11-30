@@ -7,6 +7,7 @@ import io.github.magishanpixel.void_cradle.entity.PlasmaBulletEntity;
 import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
 import io.github.magishanpixel.void_cradle.init.ModMobEffects;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.LivingEntity;
 
 
@@ -88,7 +89,7 @@ public class VoidAbilities {
             }
         }),
         NEEDLETICK((self, targEntity, damage, amountStack) -> {
-            if (self.getRandom().nextFloat() <= 0.1f + (0.05f * amountStack)) {
+            if (self.getRandom().nextFloat() <= Math.min(0.1f + (0.05f * amountStack), 90)) {
                 if (!targEntity.hasData(ModAttachmentTypes.COLLAPSE)) {
                     targEntity.setData(ModAttachmentTypes.COLLAPSE, new CollapseValue(60, damage/2f, self.getUUID()));
                 } else {

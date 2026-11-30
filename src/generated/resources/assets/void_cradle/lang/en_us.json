@@ -2,6 +2,7 @@
   "block.void_cradle.void_cradle": "Void Cradle",
   "block.void_cradle.void_stalk_balloon": "Void Stalk Balloon",
   "block.void_cradle.void_stalk_stem": "Void Stalk Stem",
+  "config.jade.plugin_void_cradle.void_cradle_id": "Void Cradle",
   "item.void_cradle.encrusted_key": "Encrusted Key",
   "item.void_cradle.needletick": "Needletick",
   "item.void_cradle.needletick.tooltip1": "chance to collapse an mob",
@@ -26,6 +27,5 @@
   "item.void_cradle.weeping_fungus.tooltip3": "while sprinting.",
   "itemGroup.void_cradle": "Void Cradle",
   "sound.void_cradle.bubble_shield": "Bubble Shield Breaks",
-  "sound.void_cradle.stalk_ballon_pop": "Void Ballon Popped",
-  "void_cradle.collapse_damage": "Collapse: %d damage"
+  "sound.void_cradle.stalk_ballon_pop": "Void Ballon Popped"
 }

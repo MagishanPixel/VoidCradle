@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "void_cradle:collapse",
+      "required": false
+    },
+    {
+      "id": "void_cradle:plasma_bullet",
+      "required": false
+    }
+  ]
+}

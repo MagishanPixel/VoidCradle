@@ -23,13 +23,18 @@ public class ModDamageTypeTagProvider extends DamageTypeTagsProvider {
         tag(DamageTypeTags.NO_KNOCKBACK)
                 .addOptional(MGNConstants.DamageTypes.VOID_STRIKE.location())
                 .addOptional(MGNConstants.DamageTypes.COLLAPSE.location())
-                .addOptional(MGNConstants.DamageTypes.VOIDSENT_FLAME.location())
+                .addOptional(MGNConstants.DamageTypes.PLASMA_BULLET.location())
+        ;
+
+        tag(DamageTypeTags.IS_PROJECTILE)
+                .addOptional(MGNConstants.DamageTypes.COLLAPSE.location())
+                .addOptional(MGNConstants.DamageTypes.PLASMA_BULLET.location())
         ;
 
         tag(DamageTypeTags.BYPASSES_COOLDOWN)
                 .addOptional(MGNConstants.DamageTypes.VOID_STRIKE.location())
                 .addOptional(MGNConstants.DamageTypes.COLLAPSE.location())
-                .addOptional(MGNConstants.DamageTypes.VOIDSENT_FLAME.location())
+                .addOptional(MGNConstants.DamageTypes.PLASMA_BULLET.location())
         ;
 
         tag(ModTags.IS_MELEE_ATTACK)
