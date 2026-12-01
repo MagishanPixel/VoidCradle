@@ -6,6 +6,7 @@ import io.github.magishanpixel.void_cradle.client.renderer.item.VoidItemRenderer
 import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
 import io.github.magishanpixel.void_cradle.init.ModDataComponents;
 import io.github.magishanpixel.void_cradle.init.ModItems;
+import io.github.magishanpixel.void_cradle.misc.MGNConstants;
 import io.github.magishanpixel.void_cradle.misc.MGNUtils;
 import io.github.magishanpixel.void_cradle.misc.VoidAbilities;
 import io.github.magishanpixel.void_cradle.misc.VoidTooltip;
@@ -13,10 +14,14 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.client.GeoRenderProvider;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -137,10 +142,7 @@ public class VoidItem extends Item implements ICurioItem, GeoItem {
             }
         } else {
             comps.add(Component.translatable("item.void_cradle.safer_spaces.tooltip1").withStyle(ChatFormatting.GRAY));
-            comps.add(Component.translatable("item.void_cradle.safer_spaces.tooltip2").withStyle(ChatFormatting.GRAY)
-                    .append(Component.literal( " " + Math.floor(MGNUtils.calcSaferSpaces(currStack)) + " ").withStyle(v -> v.withColor(0x95cde5)))
-                            .append(Component.translatable("item.void_cradle.safer_spaces.seconds").withStyle(v -> v.withColor(0x95cde5)))
-                    );
+            comps.add(Component.translatable("item.void_cradle.safer_spaces.tooltip2", Component.literal( "" + ((int) Math.floor(MGNUtils.calcSaferSpaces(currStack))) ).withStyle(v -> v.withColor(0x95cde5))).withStyle(ChatFormatting.GRAY));
         }
 
 

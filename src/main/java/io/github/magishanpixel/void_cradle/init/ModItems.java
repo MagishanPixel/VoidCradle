@@ -12,10 +12,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 public class ModItems {
@@ -24,13 +27,12 @@ public class ModItems {
 
     public static final DeferredItem<Item> POLYLUTE = regVoid("polylute", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.POLYLUTE, 5,
             ImmutableList.of(
-                    VoidTooltip.basicTooltip(Component.translatable("item.void_cradle.polylute.tooltip1").withStyle(ChatFormatting.GRAY)),
+                    VoidTooltip.basicTooltip("item.void_cradle.polylute.tooltip1"),
                     VoidTooltip.builder()
-                            .addTooltip(Component.translatable("item.void_cradle.polylute.tooltip2").withStyle(ChatFormatting.GRAY))
+                            .setTranslate("item.void_cradle.polylute.tooltip2")
                             .setLineAsStack()
                             .setMin(3)
                             .setAdds(2)
-                            .addTooltip(Component.translatable("item.void_cradle.polylute.tooltip3").withStyle(ChatFormatting.GRAY))
                             .build()
 
             )
@@ -38,26 +40,24 @@ public class ModItems {
     public static final DeferredItem<Item> NEEDLETICK = regVoid("needletick", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.NEEDLETICK, 8,
             ImmutableList.of(
                     VoidTooltip.builder()
+                            .setTranslate("item.void_cradle.needletick.tooltip1")
                             .setLineAsStack()
                             .setAdds(5)
                             .setMin(10)
                             .setPercentage()
-                            .addTooltip(Component.translatable("item.void_cradle.needletick.tooltip1").withStyle(ChatFormatting.GRAY))
                             .build(),
-                    VoidTooltip.basicTooltip(Component.translatable("item.void_cradle.needletick.tooltip2").withStyle(ChatFormatting.GRAY)),
-                    VoidTooltip.basicTooltip(Component.translatable("item.void_cradle.needletick.tooltip3").withStyle(ChatFormatting.GRAY))
+                    VoidTooltip.basicTooltip("item.void_cradle.needletick.tooltip2")
             )
     );
     public static final DeferredItem<Item> PLASMA_SHRIMP = regVoid("plasma_shrimp", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.PLASMA_SHRIMP, 8,
             ImmutableList.of(
-                    VoidTooltip.basicTooltip(Component.translatable("item.void_cradle.plasma_shrimp.tooltip1").withStyle(ChatFormatting.GRAY)),
+                    VoidTooltip.basicTooltip("item.void_cradle.plasma_shrimp.tooltip1"),
                     VoidTooltip.builder()
-                            .addTooltip(Component.translatable("item.void_cradle.plasma_shrimp.tooltip2").withStyle(ChatFormatting.GRAY))
+                            .setTranslate("item.void_cradle.plasma_shrimp.tooltip2")
                             .setLineAsStack()
                             .setPercentage()
                             .setMin(40)
                             .setAdds(5)
-                            .addTooltip(Component.translatable("item.void_cradle.plasma_shrimp.tooltip3").withStyle(ChatFormatting.GRAY))
                             .build()
             )
     );
@@ -65,13 +65,11 @@ public class ModItems {
     public static final DeferredItem<Item> WEEPING_FUNGUS = regVoid("weeping_fungus", VoidAbilities.Conditions.ON_RUNNING, VoidAbilities.OnRunning.WEEPING_FUNGUS, 2,
             ImmutableList.of(
                     VoidTooltip.builder()
-                            .addTooltip(Component.translatable("item.void_cradle.weeping_fungus.tooltip1").withStyle(ChatFormatting.GRAY))
+                            .setTranslate("item.void_cradle.weeping_fungus.tooltip1")
                             .setLineAsStack()
                             .setMin(1)
                             .setAdds(1)
-                            .addTooltip(Component.translatable("item.void_cradle.weeping_fungus.tooltip2").withStyle(ChatFormatting.GRAY))
-                            .build(),
-                    VoidTooltip.basicTooltip(Component.translatable("item.void_cradle.weeping_fungus.tooltip3").withStyle(ChatFormatting.GRAY))
+                            .build()
             )
     );
     public static final DeferredItem<Item> ENCRUSTED_KEY = ITEMS.registerItem("encrusted_key", EncrustedKeyItem::new, prop());
@@ -100,6 +98,22 @@ public class ModItems {
                 output.accept(SAFER_SPACES);
                 output.accept(WEEPING_FUNGUS);
                 output.accept(ENCRUSTED_KEY);
+
+                for (ItemLike item : List.of(
+                        POLYLUTE,
+                        NEEDLETICK,
+                        PLASMA_SHRIMP,
+                        SAFER_SPACES,
+                        WEEPING_FUNGUS
+                )) {
+                    VoidItem voidItem = (VoidItem) item.asItem();
+
+                    ItemStack stack = voidItem.getDefaultInstance();
+                    stack.set(ModDataComponents.STACKING, voidItem.getMaxStack() - 1);
+
+                    output.accept(stack);
+
+                }
             })
             .build());
 

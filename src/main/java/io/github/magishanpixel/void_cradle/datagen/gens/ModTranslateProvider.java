@@ -29,24 +29,18 @@ public class ModTranslateProvider extends LanguageProvider {
 
         add("item.void_cradle.voiditems.perstack", "per stack");
         add("item.void_cradle.polylute.tooltip1", "25% chance to void strike for 20% damage");
-        add("item.void_cradle.polylute.tooltip2", "up to");
-        add("item.void_cradle.polylute.tooltip3", "times.");
+        add("item.void_cradle.polylute.tooltip2", "up to %d times.");
 
-        add("item.void_cradle.needletick.tooltip1", "chance to collapse an mob");
-        add("item.void_cradle.needletick.tooltip2", "for 50% damage.");
-        add("item.void_cradle.needletick.tooltip3", "Collapse effect can stack");
+        add("item.void_cradle.needletick.tooltip1", "%d chance to collapse an mob for 50% damage.");
+        add("item.void_cradle.needletick.tooltip2", "Collapse effect can stack.");
 
         add("item.void_cradle.safer_spaces.tooltip1", "Blocks incoming damage once.");
-        add("item.void_cradle.safer_spaces.tooltip2", "Recharges after");
-        add("item.void_cradle.safer_spaces.seconds", "seconds.");
+        add("item.void_cradle.safer_spaces.tooltip2", "Recharges after %d seconds.");
 
         add("item.void_cradle.plasma_shrimp.tooltip1", "While full health, Hitting an mob");
-        add("item.void_cradle.plasma_shrimp.tooltip2", "fire void missle that deals");
-        add("item.void_cradle.plasma_shrimp.tooltip3", "damage.");
+        add("item.void_cradle.plasma_shrimp.tooltip2", "fire void missle that deals %d damage.");
 
-        add("item.void_cradle.weeping_fungus.tooltip1", "Heals");
-        add("item.void_cradle.weeping_fungus.tooltip2", "heart every second");
-        add("item.void_cradle.weeping_fungus.tooltip3", "while sprinting.");
+        add("item.void_cradle.weeping_fungus.tooltip1", "Heals %d heart every second while sprinting.");
 
         add("sound.void_cradle.stalk_ballon_pop", "Void Ballon Popped");
         add("sound.void_cradle.bubble_shield", "Bubble Shield Breaks");
