@@ -3,6 +3,7 @@ package io.github.magishanpixel.void_cradle.item;
 import com.google.common.collect.ImmutableList;
 import io.github.magishanpixel.void_cradle.attachmenttype.VoidValues;
 import io.github.magishanpixel.void_cradle.client.renderer.item.VoidItemRenderer;
+import io.github.magishanpixel.void_cradle.config.VoidItemValues;
 import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
 import io.github.magishanpixel.void_cradle.init.ModDataComponents;
 import io.github.magishanpixel.void_cradle.init.ModItems;
@@ -58,7 +59,7 @@ public class VoidItem extends Item implements ICurioItem, GeoItem {
         int currStack = stack.get(ModDataComponents.STACKING);
         int absoluteStack = currStack + 1;
         return Component.translatable(this.getDescriptionId(stack))
-                .append(currStack > 0 ? Component.literal( " (" + absoluteStack + ")").withStyle(absoluteStack >= maxStack ? ChatFormatting.YELLOW : ChatFormatting.DARK_GRAY) : Component.empty());
+                .append(currStack > 0 ? Component.literal( " (" + absoluteStack + ")").withStyle((absoluteStack >= maxStack && !VoidItemValues.isAllowStackInfinitely()) ? ChatFormatting.YELLOW : ChatFormatting.DARK_GRAY) : Component.empty());
     }
 
     public String getModelName() {

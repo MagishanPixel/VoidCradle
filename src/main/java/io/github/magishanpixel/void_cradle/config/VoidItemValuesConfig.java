@@ -11,7 +11,7 @@ public class VoidItemValuesConfig {
 
     public static final ModConfigSpec.BooleanValue ALLOW_STACK_INFINITELY = BUILDER
             .comment("Allow void items to be stacked without limit (not recommended for Polylute btw)")
-            .define("allowNoLimit", true);
+            .define("allowNoLimit", false);
 
     public static final ModConfigSpec.IntValue PLASMA_SHRIMP_ADDS = BUILDER
             .comment("Plasma Shrimp damage percentage adds per stack")
@@ -19,7 +19,7 @@ public class VoidItemValuesConfig {
 
     public static final ModConfigSpec.IntValue POLYLUTE_ADDS = BUILDER
             .comment("Polylute void strike adds per stack")
-            .defineInRange("polyluteStrikes", 3, 1, 10);
+            .defineInRange("polyluteStrikes", 2, 1, 10);
 
     public static final ModConfigSpec.IntValue NEEDLETICK_ADDS = BUILDER
             .comment("Needletick chance percentage adds per stack")
@@ -39,7 +39,7 @@ public class VoidItemValuesConfig {
 
     public static final ModConfigSpec.IntValue POLYLUTE_BASE_STRIKE = BUILDER
             .comment("Polylute base void strikes")
-            .defineInRange("polyluteBaseDmg", 3, 1, Integer.MAX_VALUE);
+            .defineInRange("polyluteBaseStrikes", 3, 1, Integer.MAX_VALUE);
 
     public static final ModConfigSpec.IntValue NEEDLETICK_BASE_CHANCE = BUILDER
             .comment("Needletick base chance")
@@ -63,7 +63,11 @@ public class VoidItemValuesConfig {
 
     public static final ModConfigSpec.IntValue WEEPING_FUNGUS_MAX_STACK = BUILDER
             .comment("Weeping Fungus max stack")
-            .defineInRange("plasmaShrimpMaxStack", 4, 1, Integer.MAX_VALUE);
+            .defineInRange("weepingFungusMaxStack", 4, 1, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue NEEDLETICK_MAX_STACK = BUILDER
+            .comment("Needletick max stack")
+            .defineInRange("needletickMaxStack", 8, 1, Integer.MAX_VALUE);
 
     public static void init() {
 

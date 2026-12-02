@@ -3,6 +3,7 @@ package io.github.magishanpixel.void_cradle.misc;
 import io.github.magishanpixel.void_cradle.attachmenttype.CollapseValue;
 import io.github.magishanpixel.void_cradle.attachmenttype.PolyluteStrikesValue;
 import io.github.magishanpixel.void_cradle.attachmenttype.TickableValue;
+import io.github.magishanpixel.void_cradle.config.VoidItemValues;
 import io.github.magishanpixel.void_cradle.entity.PlasmaBulletEntity;
 import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
 import io.github.magishanpixel.void_cradle.init.ModMobEffects;
@@ -37,7 +38,7 @@ public class VoidAbilities {
     public enum OnRunning implements Ability {
         WEEPING_FUNGUS((self, amountStack) -> {
             if (!self.hasEffect(ModMobEffects.WEEPING_FUNGUS)) {
-                self.addEffect(MGNUtils.emptyEffect(ModMobEffects.WEEPING_FUNGUS, 100, amountStack + 1));
+                self.addEffect(MGNUtils.emptyEffect(ModMobEffects.WEEPING_FUNGUS, 100, (Math.min(amountStack, VoidItemValues.getWeepingFungusMaxStack() - 1)) + 1));
             }
         })
         ;
@@ -54,7 +55,7 @@ public class VoidAbilities {
     public enum OnHurt implements Ability {
         SAFER_SPACES((self, amountStack) -> {
             if (!self.hasData(ModAttachmentTypes.BUBBLE_SHIELD)) {
-                double calcSec = MGNUtils.calcSaferSpaces(amountStack);
+                double calcSec = MGNUtils.calcSaferSpaces(Math.min(amountStack, VoidItemValues.getSaferSpacesMaxStack() - 1));
                 int totalTick = (int) Math.floor(20d * calcSec);
 
                 self.setData(ModAttachmentTypes.BUBBLE_SHIELD, new TickableValue(totalTick));
@@ -78,18 +79,20 @@ public class VoidAbilities {
     public enum OnHit implements Ability {
         POLYLUTE((self, targEntity, damage, amountStack) -> {
             if (!targEntity.hasData(ModAttachmentTypes.POLYLUTE_STRIKES)) {
-                if (self.getRandom().nextFloat() <= 0.4f) {
+                if (self.getRandom().nextFloat() <= 0.25f) {
                     targEntity.setData(ModAttachmentTypes.POLYLUTE_STRIKES, new PolyluteStrikesValue(
-                            3 + (2 * amountStack),
+                            VoidItemValues.getPolyluteBaseStrike() + (VoidItemValues.getPolyluteAdds() * (Math.min(amountStack, VoidItemValues.getPolyluteMaxStack()))),
                             1,
-                            damage * 0.2f,
+                            damage * (((float) VoidItemValues.getPolyluteBaseDamage()) * 0.01f),
                             self.getUUID()
                     ));
                 }
             }
         }),
         NEEDLETICK((self, targEntity, damage, amountStack) -> {
-            if (self.getRandom().nextFloat() <= Math.min(0.1f + (0.05f * amountStack), 90)) {
+            if (self.getRandom().nextFloat() <= Math.min(
+                    (VoidItemValues.getNeedletickBaseChance() * 0.01f) + ((VoidItemValues.getNeedletickAdds() * 0.01f) * (Math.min(amountStack, VoidItemValues.getNeedletickMaxStack()))), 90)
+            ) {
                 if (!targEntity.hasData(ModAttachmentTypes.COLLAPSE)) {
                     targEntity.setData(ModAttachmentTypes.COLLAPSE, new CollapseValue(60, damage/2f, self.getUUID()));
                 } else {
@@ -102,7 +105,9 @@ public class VoidAbilities {
             if (self.getHealth() < self.getMaxHealth()) return;
             ServerLevel level = (ServerLevel) self.level();
 
-            PlasmaBulletEntity bullet = new PlasmaBulletEntity(level, self, targEntity, damage * (0.4f + (0.05f * amountStack)) );
+            PlasmaBulletEntity bullet = new PlasmaBulletEntity(level, self, targEntity,
+                    damage * ((VoidItemValues.getPlasmaShrimpBaseDamage() * 0.01f) + ((VoidItemValues.getPlasmaShrimpAdds() * 0.01f) * (Math.min(amountStack, VoidItemValues.getPlasmaShrimpMaxStack()))))
+            );
             bullet.setPos(self.getBoundingBox().getCenter());
             level.addFreshEntity(bullet);
 

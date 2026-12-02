@@ -68,7 +68,8 @@ public class ModItems {
                             .setTranslate("item.void_cradle.weeping_fungus.tooltip1")
                             .setLineAsStack()
                             .setMin(1)
-                            .setAdds(1)
+                            .setAdds(0.25)
+                            .asDouble()
                             .build()
             )
     );

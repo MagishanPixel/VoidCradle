@@ -1,5 +1,6 @@
 package io.github.magishanpixel.void_cradle.item.recipe;
 
+import io.github.magishanpixel.void_cradle.config.VoidItemValues;
 import io.github.magishanpixel.void_cradle.init.ModCustomRecipes;
 import io.github.magishanpixel.void_cradle.init.ModDataComponents;
 import io.github.magishanpixel.void_cradle.init.ModItems;
@@ -24,6 +25,10 @@ public class VoidItemStackingRecipe extends CustomRecipe {
     public boolean matches(CraftingInput input, Level level) {
         ItemStack frstStack = ItemStack.EMPTY;
         ItemStack scndStack = ItemStack.EMPTY;
+
+        if (!VoidItemValues.isAllowStack()) {
+            return false;
+        }
 
         for (int i = 0; i < input.size(); ++i) {
             ItemStack targStack = input.getItem(i);
@@ -55,7 +60,7 @@ public class VoidItemStackingRecipe extends CustomRecipe {
         if (!frstStack.isEmpty() && !scndStack.isEmpty()) {
             if (targItem instanceof VoidItem voidItem) {
                 int maxStack = voidItem.getMaxStack();
-                return frstStack.get(ModDataComponents.STACKING) + scndStack.get(ModDataComponents.STACKING) + 2 <= maxStack;
+                return (frstStack.get(ModDataComponents.STACKING) + scndStack.get(ModDataComponents.STACKING) + 2 <= maxStack) || VoidItemValues.isAllowStackInfinitely();
             }
         }
 
@@ -98,7 +103,7 @@ public class VoidItemStackingRecipe extends CustomRecipe {
             if (targItem instanceof VoidItem voidItem) {
                 int maxStack = voidItem.getMaxStack();
 
-                if (frstStack.get(ModDataComponents.STACKING) + scndStack.get(ModDataComponents.STACKING) + 2 <= maxStack) {
+                if ((frstStack.get(ModDataComponents.STACKING) + scndStack.get(ModDataComponents.STACKING) + 2 <= maxStack) || VoidItemValues.isAllowStackInfinitely()) {
                     ItemStack resStack = frstStack.copy();
                     resStack.set(ModDataComponents.STACKING, frstStack.get(ModDataComponents.STACKING) + scndStack.get(ModDataComponents.STACKING) + 1);
 

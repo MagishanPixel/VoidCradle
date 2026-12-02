@@ -1,6 +1,7 @@
 package io.github.magishanpixel.void_cradle;
 
 import io.github.magishanpixel.void_cradle.attachmenttype.VoidValues;
+import io.github.magishanpixel.void_cradle.config.VoidItemValues;
 import io.github.magishanpixel.void_cradle.init.*;
 import io.github.magishanpixel.void_cradle.misc.VoidAbilities;
 import io.github.magishanpixel.void_cradle.misc.ModTags;
@@ -30,7 +31,7 @@ public class ModEvents {
                             if (values.hasCondition(cond)) {
                                 values.iterate(cond, (selfStack, ability) -> {
                                     if (ability instanceof VoidAbilities.OnHit v) {
-                                        v.trigAbility(attacker, targEntity, baseDmg, selfStack.get(ModDataComponents.STACKING));
+                                        v.trigAbility(attacker, targEntity, baseDmg, VoidItemValues.isAllowStack() ? selfStack.get(ModDataComponents.STACKING) : 0);
                                     }
                                 });
                             }
@@ -72,7 +73,7 @@ public class ModEvents {
 
                     vals.iterate(VoidAbilities.Conditions.ON_HURT, (selfStack, ability) -> {
                         VoidAbilities.OnHurt v = (VoidAbilities.OnHurt) ability;
-                        if (v.trigAbility(targEntity, selfStack.get(ModDataComponents.STACKING))) {
+                        if (v.trigAbility(targEntity, VoidItemValues.isAllowStack() ? selfStack.get(ModDataComponents.STACKING) : 0)) {
                             allowHurt.set(false);
                         }
                     });
@@ -99,7 +100,7 @@ public class ModEvents {
                     VoidValues vals = plr.getData(ModAttachmentTypes.VOID_VALUES);
 
                     if (vals.hasCondition(VoidAbilities.Conditions.ON_RUNNING)) {
-                        vals.iterate(VoidAbilities.Conditions.ON_RUNNING, (selfStack, ability) -> ((VoidAbilities.OnRunning) ability).trigAbility(plr, selfStack.get(ModDataComponents.STACKING)));
+                        vals.iterate(VoidAbilities.Conditions.ON_RUNNING, (selfStack, ability) -> ((VoidAbilities.OnRunning) ability).trigAbility(plr, VoidItemValues.isAllowStack() ? selfStack.get(ModDataComponents.STACKING) : 0));
                     }
                 }
             }
