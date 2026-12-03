@@ -56,7 +56,6 @@ public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBl
     public void preRender(PoseStack poseStack, VoidCradleBlockEntity animatable, BakedGeoModel model, @Nullable MultiBufferSource bufferSource, @Nullable VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, int colour) {
         super.preRender(poseStack, animatable, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour);
 
-
         GeoBone bottomBody = model.getBone("body").orElse(null);
         GeoBone middleBody = model.getBone("middlebody").orElse(null);
         GeoBone topbody = model.getBone("lastbody").orElse(null);
@@ -64,7 +63,7 @@ public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBl
         if (bottomBody != null && middleBody != null && topbody != null) {
             if (!animatable.isClaimed()) {
                 // USING Math.sin() AGAIN YIPPEE-
-                double currTick = animatable.getTick(null);
+                double currTick = animatable.getAnimatableInstanceCache().getManagerForId(0).getLastUpdateTime();
 
                 MGNUtils.scaleBone(bottomBody, 1f + (float) MGNUtils.qSin(currTick + 40, 0.2,  0.03));
                 MGNUtils.scaleBone(middleBody, 1f + (float) MGNUtils.qSin(currTick + 20, 0.2,  0.03));
@@ -104,7 +103,6 @@ public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBl
 
         AnimatableManager<VoidCradleBlockEntity> manager = animatable.getAnimatableInstanceCache().getManagerForId(0);
 
-        // ORB
         poseStack.pushPose();
         double t = manager.getLastUpdateTime();
 

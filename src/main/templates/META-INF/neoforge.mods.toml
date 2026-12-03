@@ -15,6 +15,8 @@ displayName="${mod_name}" #mandatory
 
 authors="MagishanPixel"
 
+logoFile="icon.png"
+
 description='''
 Weeeee
 '''

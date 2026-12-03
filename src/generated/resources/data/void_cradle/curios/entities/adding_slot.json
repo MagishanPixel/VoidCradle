@@ -3,6 +3,10 @@
     "minecraft:player"
   ],
   "slots": [
-    "curio"
+    "body",
+    "belt",
+    "head",
+    "necklace",
+    "charm"
   ]
 }

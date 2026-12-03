@@ -9,6 +9,7 @@ import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
+import top.theillusivec4.curios.api.CuriosTags;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -25,7 +26,26 @@ public class ModItemTagProvider extends IntrinsicHolderTagsProvider<Item> {
                 .add(ModItems.NEEDLETICK.asItem())
                 .add(ModItems.WEEPING_FUNGUS.asItem())
                 .add(ModItems.SAFER_SPACES.asItem())
-
         ;
+
+        tag(CuriosTags.BODY)
+                .add(ModItems.POLYLUTE.asItem())
+                .add(ModItems.SAFER_SPACES.asItem());
+        tag(CuriosTags.BACK)
+                .add(ModItems.POLYLUTE.asItem())
+                .add(ModItems.PLASMA_SHRIMP.asItem());
+        tag(CuriosTags.BELT)
+                .add(ModItems.SAFER_SPACES.asItem())
+                .add(ModItems.WEEPING_FUNGUS.asItem());
+        tag(CuriosTags.HEAD)
+                .add(ModItems.NEEDLETICK.asItem())
+                .add(ModItems.PLASMA_SHRIMP.asItem());
+        tag(CuriosTags.NECKLACE)
+                .add(ModItems.PLASMA_SHRIMP.asItem());
+        tag(CuriosTags.CHARM)
+                .add(ModItems.WEEPING_FUNGUS.asItem())
+                .add(ModItems.PLASMA_SHRIMP.asItem())
+        ;
+
     }
 }

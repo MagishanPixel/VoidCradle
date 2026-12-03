@@ -16,9 +16,13 @@ public class ModCurioProvider extends CuriosDataProvider {
 
     @Override
     public void generate(HolderLookup.Provider registries, ExistingFileHelper fileHelper) {
-        createSlot("curio").addCosmetic(true).size(5);
+        createSlot("body").addCosmetic(true).size(1);
+        createSlot("belt").addCosmetic(true).size(1);
+        createSlot("head").addCosmetic(true).size(1);
+        createSlot("necklace").addCosmetic(true).size(1);
+        createSlot("charm").addCosmetic(true).size(1);
         createEntities("adding_slot")
                 .addEntities(EntityType.PLAYER)
-                .addSlots("curio");
+        .addSlots("body","belt","head","necklace","charm");
     }
 }
