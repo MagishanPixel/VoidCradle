@@ -48,7 +48,7 @@ public class VoidItemValues {
         POLYLUTE_MAX_STACK = VoidItemValuesConfig.POLYLUTE_MAX_STACK.get();
         SAFER_SPACES_MAX_STACK = VoidItemValuesConfig.SAFER_SPACES_MAX_STACK.get();
         WEEPING_FUNGUS_MAX_STACK = VoidItemValuesConfig.WEEPING_FUNGUS_MAX_STACK.get();
-        NEEDLETICK_ADDS = VoidItemValuesConfig.NEEDLETICK_MAX_STACK.get();
+        NEEDLETICK_MAX_STACK = VoidItemValuesConfig.NEEDLETICK_MAX_STACK.get();
 
         MGNConstants.LOGGER.info("Initialized Void Cradle item values yippeee-");
     }

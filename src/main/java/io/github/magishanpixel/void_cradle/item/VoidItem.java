@@ -7,22 +7,18 @@ import io.github.magishanpixel.void_cradle.config.VoidItemValues;
 import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
 import io.github.magishanpixel.void_cradle.init.ModDataComponents;
 import io.github.magishanpixel.void_cradle.init.ModItems;
-import io.github.magishanpixel.void_cradle.misc.MGNConstants;
 import io.github.magishanpixel.void_cradle.misc.MGNUtils;
 import io.github.magishanpixel.void_cradle.misc.VoidAbilities;
 import io.github.magishanpixel.void_cradle.misc.VoidTooltip;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.client.GeoRenderProvider;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -38,6 +34,8 @@ public class VoidItem extends Item implements ICurioItem, GeoItem {
     private final VoidAbilities.Conditions condition;
     private final VoidAbilities.Ability ability;
     private final int maxStack;
+
+    private static final int TOOLTIP_COL = 0xe5cb3b;
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
@@ -137,15 +135,80 @@ public class VoidItem extends Item implements ICurioItem, GeoItem {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> comps, TooltipFlag tooltipFlag) {
         int currStack = stack.get(ModDataComponents.STACKING);
 
-        if (!stack.is(ModItems.SAFER_SPACES.get())) {
-            for (int i = 0; i <= tooltipList.size() - 1; i++) {
-                comps.add(tooltipList.get(i).createTooltip(currStack));
-            }
-        } else {
+        if (stack.is(ModItems.WEEPING_FUNGUS.get())) {
+            comps.add(Component.translatable("item.void_cradle.weeping_fungus.tooltip1", createStackInfo(
+                    VoidItemValues.getWeepingFungusBaseHearts(),
+                    VoidItemValues.getWeepingFungusAdds(),
+                    currStack,
+                    false,
+                    true
+            )).withStyle(ChatFormatting.GRAY));
+        } else if (stack.is(ModItems.NEEDLETICK.get())) {
+            comps.add(Component.translatable("item.void_cradle.needletick.tooltip1", createStackInfo(
+                    VoidItemValues.getNeedletickBaseChance(),
+                    VoidItemValues.getNeedletickAdds(),
+                    currStack,
+                    true,
+                    false
+            ), Component.literal("50%").withStyle(v -> v.withColor(TOOLTIP_COL))).withStyle(ChatFormatting.GRAY));
+            comps.add(Component.translatable("item.void_cradle.needletick.tooltip2").withStyle(ChatFormatting.GRAY));
+        } else if (stack.is(ModItems.PLASMA_SHRIMP.get())) {
+            comps.add(Component.translatable("item.void_cradle.plasma_shrimp.tooltip1").withStyle(ChatFormatting.GRAY));
+            comps.add(Component.translatable("item.void_cradle.plasma_shrimp.tooltip2", createStackInfo(
+                    VoidItemValues.getPlasmaShrimpBaseDamage(),
+                    VoidItemValues.getPlasmaShrimpAdds(),
+                    currStack,
+                    true,
+                    false
+            )).withStyle(ChatFormatting.GRAY));
+        } else if (stack.is(ModItems.POLYLUTE.get())) {
+            comps.add(Component.translatable("item.void_cradle.polylute.tooltip1",
+                    Component.literal("25%").withStyle(v -> v.withColor(TOOLTIP_COL)),
+                    Component.literal(VoidItemValues.getPolyluteBaseDamage() + "%").withStyle(v -> v.withColor(TOOLTIP_COL))
+                    ).withStyle(ChatFormatting.GRAY));
+            comps.add(Component.translatable("item.void_cradle.polylute.tooltip2", createStackInfo(
+                    VoidItemValues.getPolyluteBaseStrike(),
+                    VoidItemValues.getPolyluteAdds(),
+                    currStack,
+                    false,
+                    false
+            )).withStyle(ChatFormatting.GRAY));
+        } else if (stack.is(ModItems.SAFER_SPACES.get())) {
             comps.add(Component.translatable("item.void_cradle.safer_spaces.tooltip1").withStyle(ChatFormatting.GRAY));
             comps.add(Component.translatable("item.void_cradle.safer_spaces.tooltip2", Component.literal( "" + ((int) Math.floor(MGNUtils.calcSaferSpaces(currStack))) ).withStyle(v -> v.withColor(0x95cde5))).withStyle(ChatFormatting.GRAY));
         }
 
 
+    }
+
+    public static Component createStackInfo(double minStack, double addStack, int currStack, boolean isPercentage, boolean asDouble) {
+        String strPercent = isPercentage ? "%" : "";
+
+        MutableComponent stackComp;
+
+        String strNum;
+        String strAdds;
+        String strTotals;
+
+        if (asDouble) {
+            strNum = String.valueOf(minStack);
+            strAdds = String.valueOf(addStack);
+            strTotals = String.valueOf(minStack + (addStack * currStack));
+        } else {
+            strNum = String.valueOf((int) minStack);
+            strAdds = String.valueOf((int) addStack);
+            strTotals = String.valueOf((int) (minStack + (addStack * currStack)));
+        }
+
+        if (!Screen.hasShiftDown()) {
+            stackComp = Component.literal(strNum + strPercent).withStyle(v -> v.withColor(TOOLTIP_COL));
+            stackComp.append(Component.literal(" (+" + strAdds + strPercent + " ").withStyle(ChatFormatting.DARK_GRAY));
+            stackComp.append(Component.translatable("item.void_cradle.voiditems.perstack").withStyle(ChatFormatting.DARK_GRAY));
+            stackComp.append(Component.literal(")").withStyle(ChatFormatting.DARK_GRAY));
+        } else {
+            stackComp = Component.literal(strTotals + strPercent).withStyle(v -> v.withColor(TOOLTIP_COL));
+        }
+
+        return stackComp;
     }
 }

@@ -15,7 +15,7 @@ public class VoidItemValuesConfig {
 
     public static final ModConfigSpec.IntValue PLASMA_SHRIMP_ADDS = BUILDER
             .comment("Plasma Shrimp damage percentage adds per stack")
-            .defineInRange("plasmaShrimpDmg", 5, 1, Integer.MAX_VALUE);
+            .defineInRange("plasmaShrimpAdds", 5, 1, Integer.MAX_VALUE);
 
     public static final ModConfigSpec.IntValue POLYLUTE_ADDS = BUILDER
             .comment("Polylute void strike adds per stack")
@@ -23,11 +23,11 @@ public class VoidItemValuesConfig {
 
     public static final ModConfigSpec.IntValue NEEDLETICK_ADDS = BUILDER
             .comment("Needletick chance percentage adds per stack")
-            .defineInRange("needletickDmg", 5, 1, 100);
+            .defineInRange("needletickAdds", 5, 1, 100);
 
     public static final ModConfigSpec.DoubleValue WEEPING_FUNGUS_ADDS = BUILDER
             .comment("How many hearts adds per stack from Weeping Fungus")
-            .defineInRange("weepingFungusHearts", 0.5d, 0.5d, 10d);
+            .defineInRange("weepingFungusAdds", 0.25d, 0.25d, 10d);
 
     public static final ModConfigSpec.IntValue PLASMA_SHRIMP_BASE_DAMAGE = BUILDER
             .comment("Plasma Shrimp base damage")

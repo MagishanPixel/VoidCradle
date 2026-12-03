@@ -28,11 +28,11 @@ public class ModTranslateProvider extends LanguageProvider {
         add("config.jade.plugin_void_cradle.void_cradle_id", "Void Cradle");
 
         add("item.void_cradle.voiditems.perstack", "per stack");
-        add("item.void_cradle.polylute.tooltip1", "25% chance to void strike for 20% damage");
-        add("item.void_cradle.polylute.tooltip2", "up to %d times.");
+        add("item.void_cradle.polylute.tooltip1", "%1$s chance to void strike for %2$s damage");
+        add("item.void_cradle.polylute.tooltip2", "up to %1$s times.");
 
-        add("item.void_cradle.needletick.tooltip1", "%d chance to collapse an mob for 50% damage.");
-        add("item.void_cradle.needletick.tooltip2", "Collapse effect can stack.");
+        add("item.void_cradle.needletick.tooltip1", "%1$s chance to collapse an mob for %2$s damage.");
+        add("item.void_cradle.needletick.tooltip2", "Collapse damage can stack.");
 
         add("item.void_cradle.safer_spaces.tooltip1", "Blocks incoming damage once.");
         add("item.void_cradle.safer_spaces.tooltip2", "Recharges after %d seconds.");
