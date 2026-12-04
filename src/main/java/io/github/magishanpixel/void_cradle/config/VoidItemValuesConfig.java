@@ -27,15 +27,19 @@ public class VoidItemValuesConfig {
 
     public static final ModConfigSpec.DoubleValue WEEPING_FUNGUS_ADDS = BUILDER
             .comment("How many hearts adds per stack from Weeping Fungus")
-            .defineInRange("weepingFungusAdds", 0.25d, 0.25d, 10d);
+            .defineInRange("weepingFungusAdds", 0.2d, 0.1d, Integer.MAX_VALUE);
 
     public static final ModConfigSpec.IntValue PLASMA_SHRIMP_BASE_DAMAGE = BUILDER
             .comment("Plasma Shrimp base damage")
             .defineInRange("plasmaShrimpBaseDmg", 40, 1, Integer.MAX_VALUE);
 
     public static final ModConfigSpec.IntValue POLYLUTE_BASE_DAMAGE = BUILDER
-            .comment("Polylute base damage")
-            .defineInRange("polyluteBaseDmg", 20, 1, Integer.MAX_VALUE);
+            .comment("Polylute damage percentage")
+            .defineInRange("polyluteDmg", 20, 1, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue POLYLUTE_BASE_CHANCE = BUILDER
+            .comment("Polylute chance to strike")
+            .defineInRange("polyluteChance", 25, 1, Integer.MAX_VALUE);
 
     public static final ModConfigSpec.IntValue POLYLUTE_BASE_STRIKE = BUILDER
             .comment("Polylute base void strikes")
@@ -47,7 +51,7 @@ public class VoidItemValuesConfig {
 
     public static final ModConfigSpec.DoubleValue WEEPING_FUNGUS_BASE_HEARTS = BUILDER
             .comment("Weeping Fungus base healing")
-            .defineInRange("weepingFungusBaseHearts", 0.5d, 0.5d, 10d);
+            .defineInRange("weepingFungusBaseHearts", 0.2d, 0.2d, 10d);
 
     public static final ModConfigSpec.IntValue PLASMA_SHRIMP_MAX_STACK = BUILDER
             .comment("Plasma Shrimp max stack")
@@ -63,7 +67,7 @@ public class VoidItemValuesConfig {
 
     public static final ModConfigSpec.IntValue WEEPING_FUNGUS_MAX_STACK = BUILDER
             .comment("Weeping Fungus max stack")
-            .defineInRange("weepingFungusMaxStack", 4, 1, Integer.MAX_VALUE);
+            .defineInRange("weepingFungusMaxStack", 5, 1, Integer.MAX_VALUE);
 
     public static final ModConfigSpec.IntValue NEEDLETICK_MAX_STACK = BUILDER
             .comment("Needletick max stack")

@@ -7,9 +7,12 @@ import io.github.magishanpixel.void_cradle.config.VoidItemValues;
 import io.github.magishanpixel.void_cradle.entity.PlasmaBulletEntity;
 import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
 import io.github.magishanpixel.void_cradle.init.ModMobEffects;
+import io.github.magishanpixel.void_cradle.networking.S2C.BubbleShieldBreakPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 
 public class VoidAbilities {
@@ -38,7 +41,7 @@ public class VoidAbilities {
     public enum OnRunning implements Ability {
         WEEPING_FUNGUS((self, amountStack) -> {
             if (!self.hasEffect(ModMobEffects.WEEPING_FUNGUS)) {
-                self.addEffect(MGNUtils.emptyEffect(ModMobEffects.WEEPING_FUNGUS, 100, (Math.min(amountStack, VoidItemValues.getWeepingFungusMaxStack() - 1)) + 1));
+                self.addEffect(MGNUtils.emptyEffect(ModMobEffects.WEEPING_FUNGUS, 100, (Math.min(amountStack, VoidItemValues.getWeepingFungusMaxStack() - 1))));
             }
         })
         ;
@@ -60,6 +63,10 @@ public class VoidAbilities {
 
                 self.setData(ModAttachmentTypes.BUBBLE_SHIELD, new TickableValue(totalTick));
 
+                if (self instanceof ServerPlayer plr) {
+                    PacketDistributor.sendToPlayer(plr, new BubbleShieldBreakPacket());
+                }
+
                 return true;
             }
 
@@ -79,7 +86,7 @@ public class VoidAbilities {
     public enum OnHit implements Ability {
         POLYLUTE((self, targEntity, damage, amountStack) -> {
             if (!targEntity.hasData(ModAttachmentTypes.POLYLUTE_STRIKES)) {
-                if (self.getRandom().nextFloat() <= 0.25f) {
+                if (self.getRandom().nextFloat() <= (((float) VoidItemValues.getPolyluteBaseChance()) * 0.01f)) {
                     targEntity.setData(ModAttachmentTypes.POLYLUTE_STRIKES, new PolyluteStrikesValue(
                             VoidItemValues.getPolyluteBaseStrike() + (VoidItemValues.getPolyluteAdds() * (Math.min(amountStack, VoidItemValues.getPolyluteMaxStack()))),
                             1,

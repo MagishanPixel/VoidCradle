@@ -2,6 +2,7 @@ package io.github.magishanpixel.void_cradle.datagen.gens;
 
 import io.github.magishanpixel.void_cradle.init.ModBlocks;
 import io.github.magishanpixel.void_cradle.init.ModItems;
+import io.github.magishanpixel.void_cradle.init.ModMobEffects;
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
@@ -24,8 +25,10 @@ public class ModTranslateProvider extends LanguageProvider {
         addBlock(ModBlocks.VOID_STALK_BALLOON, "Void Stalk Balloon");
         addBlock(ModBlocks.VOID_STALK_STEM, "Void Stalk Stem");
 
+        add("effect.void_cradle.weeping_fungus", "Weeping Fungus");
         add("itemGroup.void_cradle", "Void Cradle");
         add("config.jade.plugin_void_cradle.void_cradle_id", "Void Cradle");
+        add("item.void_cradle.safer_spaces.bubble_recharged","Bubble shield recharged!");
 
         add("item.void_cradle.voiditems.perstack", "per stack");
         add("item.void_cradle.polylute.tooltip1", "%1$s chance to void strike for %2$s damage");

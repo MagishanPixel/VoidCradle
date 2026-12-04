@@ -29,26 +29,23 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 public class VoidItem extends Item implements ICurioItem, GeoItem {
     private final VoidAbilities.Conditions condition;
     private final VoidAbilities.Ability ability;
-    private final int maxStack;
+    private final Supplier<Integer> maxStack;
 
     private static final int TOOLTIP_COL = 0xe5cb3b;
-
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-
     private final String modelName;
 
-    private final ImmutableList<VoidTooltip> tooltipList;
-
-    public VoidItem(Properties properties, VoidAbilities.Conditions condition, VoidAbilities.Ability ability, String model, int maxStack, ImmutableList<VoidTooltip> tooltipList) {
+    public VoidItem(Properties properties, VoidAbilities.Conditions condition, VoidAbilities.Ability ability, String model, Supplier<Integer> maxStack) {
         super(properties);
         this.condition = condition;
         this.ability = ability;
         this.modelName = model;
-        this.tooltipList = tooltipList;
         this.maxStack = maxStack;
     }
 
@@ -57,7 +54,7 @@ public class VoidItem extends Item implements ICurioItem, GeoItem {
         int currStack = stack.get(ModDataComponents.STACKING);
         int absoluteStack = currStack + 1;
         return Component.translatable(this.getDescriptionId(stack))
-                .append(currStack > 0 ? Component.literal( " (" + absoluteStack + ")").withStyle((absoluteStack >= maxStack && !VoidItemValues.isAllowStackInfinitely()) ? ChatFormatting.YELLOW : ChatFormatting.DARK_GRAY) : Component.empty());
+                .append(currStack > 0 ? Component.literal( " (" + absoluteStack + ")").withStyle((absoluteStack >= getMaxStack() && !VoidItemValues.isAllowStackInfinitely()) ? ChatFormatting.YELLOW : ChatFormatting.DARK_GRAY) : Component.empty());
     }
 
     public String getModelName() {
@@ -73,7 +70,7 @@ public class VoidItem extends Item implements ICurioItem, GeoItem {
     }
 
     public int getMaxStack() {
-        return this.maxStack;
+        return this.maxStack.get();
     }
 
     @Override

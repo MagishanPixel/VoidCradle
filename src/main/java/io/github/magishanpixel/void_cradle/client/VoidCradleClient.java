@@ -4,6 +4,7 @@ import io.github.magishanpixel.void_cradle.client.particle.CollapseParticle;
 import io.github.magishanpixel.void_cradle.client.particle.CollapseScatteringParticle;
 import io.github.magishanpixel.void_cradle.client.particle.GlowNonMovingParticle;
 import io.github.magishanpixel.void_cradle.client.particle.VoidCradleDustParticle;
+import io.github.magishanpixel.void_cradle.client.renderer.BubbleShieldOverlay;
 import io.github.magishanpixel.void_cradle.client.renderer.block.VoidCradleBlockEntityRenderer;
 import io.github.magishanpixel.void_cradle.client.renderer.entity.PlasmaBulletEntityRenderer;
 import io.github.magishanpixel.void_cradle.init.*;
@@ -15,9 +16,12 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ClientPauseChangeEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 @EventBusSubscriber(modid = MGNConstants.MOD_ID)
 @Mod(value = MGNConstants.MOD_ID, dist = Dist.CLIENT)
@@ -36,8 +40,6 @@ public class VoidCradleClient {
     }
 
     private static void regItemRender() {
-
-
 
     }
 
@@ -66,5 +68,8 @@ public class VoidCradleClient {
 
     }
 
-
+    @SubscribeEvent
+    public static void renderHud(RegisterGuiLayersEvent event) {
+        event.registerAbove(VanillaGuiLayers.CROSSHAIR, MGNConstants.newId("bubble_shield_breaks"), BubbleShieldOverlay::onTick);
+    }
 }

@@ -2,6 +2,7 @@ package io.github.magishanpixel.void_cradle.init;
 
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
 import io.github.magishanpixel.void_cradle.networking.C2S.VoidCradleOpenPacket;
+import io.github.magishanpixel.void_cradle.networking.S2C.BubbleShieldBreakPacket;
 import io.github.magishanpixel.void_cradle.networking.S2C.VoidCradleMenuPacket;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -17,5 +18,6 @@ public class ModNetworking {
 
         registrar.playToClient(VoidCradleMenuPacket.TYPE, VoidCradleMenuPacket.STREAM_CODEC, VoidCradleMenuPacket::handle);
         registrar.playToServer(VoidCradleOpenPacket.TYPE, VoidCradleOpenPacket.STREAM_CODEC, VoidCradleOpenPacket::handle);
+        registrar.playToClient(BubbleShieldBreakPacket.TYPE, BubbleShieldBreakPacket.STREAM_CODEC, BubbleShieldBreakPacket::handle);
     }
 }

@@ -18,6 +18,7 @@ public class VoidItemValues {
 
     private static int PLASMA_SHRIMP_BASE_DAMAGE = VoidItemValuesConfig.PLASMA_SHRIMP_BASE_DAMAGE.getDefault();
     private static int POLYLUTE_BASE_DAMAGE = VoidItemValuesConfig.POLYLUTE_BASE_DAMAGE.getDefault();
+    private static int POLYLUTE_BASE_CHANCE = VoidItemValuesConfig.POLYLUTE_BASE_CHANCE.getDefault();
     private static int POLYLUTE_BASE_STRIKE = VoidItemValuesConfig.POLYLUTE_BASE_STRIKE.getDefault();
     private static int NEEDLETICK_BASE_CHANCE = VoidItemValuesConfig.NEEDLETICK_BASE_CHANCE.getDefault();
     private static double WEEPING_FUNGUS_BASE_HEARTS = VoidItemValuesConfig.WEEPING_FUNGUS_BASE_HEARTS.getDefault();
@@ -40,6 +41,7 @@ public class VoidItemValues {
 
         PLASMA_SHRIMP_BASE_DAMAGE = VoidItemValuesConfig.PLASMA_SHRIMP_BASE_DAMAGE.get();
         POLYLUTE_BASE_DAMAGE = VoidItemValuesConfig.POLYLUTE_BASE_DAMAGE.get();
+        POLYLUTE_BASE_CHANCE = VoidItemValuesConfig.POLYLUTE_BASE_CHANCE.get();
         POLYLUTE_BASE_STRIKE = VoidItemValuesConfig.POLYLUTE_BASE_STRIKE.get();
         NEEDLETICK_BASE_CHANCE = VoidItemValuesConfig.NEEDLETICK_BASE_CHANCE.get();
         WEEPING_FUNGUS_BASE_HEARTS = VoidItemValuesConfig.WEEPING_FUNGUS_BASE_HEARTS.get();
@@ -116,5 +118,9 @@ public class VoidItemValues {
 
     public static int getNeedletickMaxStack() {
         return NEEDLETICK_MAX_STACK;
+    }
+
+    public static int getPolyluteBaseChance() {
+        return POLYLUTE_BASE_CHANCE;
     }
 }

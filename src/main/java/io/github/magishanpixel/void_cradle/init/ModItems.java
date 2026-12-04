@@ -1,6 +1,8 @@
 package io.github.magishanpixel.void_cradle.init;
 
 import com.google.common.collect.ImmutableList;
+import io.github.magishanpixel.void_cradle.config.VoidItemValues;
+import io.github.magishanpixel.void_cradle.config.VoidItemValuesConfig;
 import io.github.magishanpixel.void_cradle.item.EncrustedKeyItem;
 import io.github.magishanpixel.void_cradle.item.VoidItem;
 import io.github.magishanpixel.void_cradle.misc.VoidAbilities;
@@ -25,54 +27,11 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MGNConstants.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MGNConstants.MOD_ID);
 
-    public static final DeferredItem<Item> POLYLUTE = regVoid("polylute", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.POLYLUTE, 5,
-            ImmutableList.of(
-                    VoidTooltip.basicTooltip("item.void_cradle.polylute.tooltip1"),
-                    VoidTooltip.builder()
-                            .setTranslate("item.void_cradle.polylute.tooltip2")
-                            .setLineAsStack()
-                            .setMin(3)
-                            .setAdds(2)
-                            .build()
-
-            )
-    );
-    public static final DeferredItem<Item> NEEDLETICK = regVoid("needletick", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.NEEDLETICK, 8,
-            ImmutableList.of(
-                    VoidTooltip.builder()
-                            .setTranslate("item.void_cradle.needletick.tooltip1")
-                            .setLineAsStack()
-                            .setAdds(5)
-                            .setMin(10)
-                            .setPercentage()
-                            .build(),
-                    VoidTooltip.basicTooltip("item.void_cradle.needletick.tooltip2")
-            )
-    );
-    public static final DeferredItem<Item> PLASMA_SHRIMP = regVoid("plasma_shrimp", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.PLASMA_SHRIMP, 8,
-            ImmutableList.of(
-                    VoidTooltip.basicTooltip("item.void_cradle.plasma_shrimp.tooltip1"),
-                    VoidTooltip.builder()
-                            .setTranslate("item.void_cradle.plasma_shrimp.tooltip2")
-                            .setLineAsStack()
-                            .setPercentage()
-                            .setMin(40)
-                            .setAdds(5)
-                            .build()
-            )
-    );
-    public static final DeferredItem<Item> SAFER_SPACES = regVoid("safer_spaces", VoidAbilities.Conditions.ON_HURT, VoidAbilities.OnHurt.SAFER_SPACES, 20, ImmutableList.of());;
-    public static final DeferredItem<Item> WEEPING_FUNGUS = regVoid("weeping_fungus", VoidAbilities.Conditions.ON_RUNNING, VoidAbilities.OnRunning.WEEPING_FUNGUS, 2,
-            ImmutableList.of(
-                    VoidTooltip.builder()
-                            .setTranslate("item.void_cradle.weeping_fungus.tooltip1")
-                            .setLineAsStack()
-                            .setMin(1)
-                            .setAdds(0.25)
-                            .asDouble()
-                            .build()
-            )
-    );
+    public static final DeferredItem<Item> POLYLUTE = regVoid("polylute", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.POLYLUTE, VoidItemValues::getPolyluteMaxStack);
+    public static final DeferredItem<Item> NEEDLETICK = regVoid("needletick", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.NEEDLETICK, VoidItemValues::getNeedletickMaxStack);
+    public static final DeferredItem<Item> PLASMA_SHRIMP = regVoid("plasma_shrimp", VoidAbilities.Conditions.ON_HIT, VoidAbilities.OnHit.PLASMA_SHRIMP, VoidItemValues::getPlasmaShrimpMaxStack);
+    public static final DeferredItem<Item> SAFER_SPACES = regVoid("safer_spaces", VoidAbilities.Conditions.ON_HURT, VoidAbilities.OnHurt.SAFER_SPACES, VoidItemValues::getSaferSpacesMaxStack);;
+    public static final DeferredItem<Item> WEEPING_FUNGUS = regVoid("weeping_fungus", VoidAbilities.Conditions.ON_RUNNING, VoidAbilities.OnRunning.WEEPING_FUNGUS, VoidItemValues::getWeepingFungusMaxStack);
     public static final DeferredItem<Item> ENCRUSTED_KEY = ITEMS.registerItem("encrusted_key", EncrustedKeyItem::new, prop());
 
     public static final DeferredItem<Item> VOID_CRADLE = ITEMS.registerItem("void_cradle", p -> new BlockItem(ModBlocks.VOID_CRADLE.get(), p));
@@ -81,9 +40,9 @@ public class ModItems {
 
     public static final DeferredItem<Item> COLLAPSE_ICON = ITEMS.registerSimpleItem("collapse_icon");
 
-    private static DeferredItem<Item> regVoid(String name, VoidAbilities.Conditions condition, VoidAbilities.Ability ability, int maxStack, ImmutableList<VoidTooltip> tooltipList) {
+    private static DeferredItem<Item> regVoid(String name, VoidAbilities.Conditions condition, VoidAbilities.Ability ability, Supplier<Integer> maxStack) {
 
-        return ITEMS.registerItem(name, p -> new VoidItem(p.component(ModDataComponents.STACKING, 0), condition, ability, name, maxStack, tooltipList), prop());
+        return ITEMS.registerItem(name, p -> new VoidItem(p.component(ModDataComponents.STACKING, 0), condition, ability, name, maxStack), prop());
     }
 
     public static final Supplier<CreativeModeTab> MAIN_TAB = CREATIVE_MODE_TABS.register("void_cradle", () -> CreativeModeTab.builder()

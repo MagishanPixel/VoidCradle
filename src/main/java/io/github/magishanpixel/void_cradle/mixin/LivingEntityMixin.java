@@ -9,7 +9,10 @@ import io.github.magishanpixel.void_cradle.init.ModMobEffects;
 import io.github.magishanpixel.void_cradle.init.ModParticles;
 import io.github.magishanpixel.void_cradle.misc.MGNConstants;
 import io.github.magishanpixel.void_cradle.misc.MGNUtils;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -111,6 +114,10 @@ public class LivingEntityMixin {
 
                 if (val.getTick() <= 0) {
                     self.removeData(ModAttachmentTypes.BUBBLE_SHIELD);
+
+                    if (self instanceof ServerPlayer plr) {
+                        plr.displayClientMessage(Component.translatable("item.void_cradle.safer_spaces.bubble_recharged").withStyle(v -> v.withColor(0xc94fbd)), true);
+                    }
                 }
             }
         }
