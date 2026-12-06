@@ -45,6 +45,10 @@ public class VoidItemValuesConfig {
             .comment("Polylute base void strikes")
             .defineInRange("polyluteBaseStrikes", 3, 1, Integer.MAX_VALUE);
 
+    public static final ModConfigSpec.IntValue SAFER_SPACES_BASE_COOLDOWN = BUILDER
+            .comment("Polylute base void strikes")
+            .defineInRange("saferSpacesBaseCooldown", 20, 0, Integer.MAX_VALUE);
+
     public static final ModConfigSpec.IntValue NEEDLETICK_BASE_CHANCE = BUILDER
             .comment("Needletick base chance")
             .defineInRange("needletickBaseChance", 10, 1,100);

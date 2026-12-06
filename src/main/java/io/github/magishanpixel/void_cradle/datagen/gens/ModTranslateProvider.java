@@ -41,10 +41,9 @@ public class ModTranslateProvider extends LanguageProvider {
         add("item.void_cradle.safer_spaces.tooltip2", "Recharges after %d seconds.");
 
         add("item.void_cradle.plasma_shrimp.tooltip1", "While full health, Hitting an mob");
-        add("item.void_cradle.plasma_shrimp.tooltip2", "fire void missle that deals %d damage.");
+        add("item.void_cradle.plasma_shrimp.tooltip2", "fire void missile that deals %d damage.");
 
         add("item.void_cradle.weeping_fungus.tooltip1", "Heals %d heart every second while sprinting.");
-
         add("sound.void_cradle.stalk_ballon_pop", "Void Ballon Popped");
         add("sound.void_cradle.bubble_shield", "Bubble Shield Breaks");
 

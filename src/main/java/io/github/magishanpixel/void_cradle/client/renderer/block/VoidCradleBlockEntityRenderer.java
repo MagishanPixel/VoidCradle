@@ -76,24 +76,7 @@ public class VoidCradleBlockEntityRenderer extends GeoBlockRenderer<VoidCradleBl
                         thing.setPosY((float) MGNUtils.qSin(currTick + offsThing[i], 0.2, 0.3));
                     }
                 }
-            } else {
-                if (!animatable.isPopping()) {
-                    float currAge = ((float) animatable.getAge()) + partialTick;
-
-                    MGNUtils.scaleBone(bottomBody,
-                       MGNUtils.qfCalcAlpha(0.9f, 1f, (float) MGNUtils.EASING.OutBack(MGNUtils.fAlpha(currAge, 10f)))
-                    );
-                    MGNUtils.scaleBone(middleBody,
-                            MGNUtils.qfCalcAlpha(0.9f, 1f, (float) MGNUtils.EASING.OutBack(MGNUtils.fAlpha(currAge, 15f)))
-                    );
-                    MGNUtils.scaleBone(topbody,
-                            MGNUtils.qfCalcAlpha(0.9f, 1f, (float) MGNUtils.EASING.OutBack(MGNUtils.fAlpha(currAge, 20f)))
-                    );
-                }
             }
-
-
-
         }
     }
 

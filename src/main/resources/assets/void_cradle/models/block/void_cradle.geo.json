@@ -1,0 +1,88 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.unknown",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "basebody",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [-4.5, 0, -4.5], "size": [1, 1, 9], "uv": [40, 27]},
+						{"origin": [3.5, 0, -4.5], "size": [1, 1, 9], "uv": [40, 37]},
+						{"origin": [-3.5, 0, -4.5], "size": [7, 1, 1], "uv": [44, 6]},
+						{"origin": [-3.5, 0, 3.5], "size": [7, 1, 1], "uv": [44, 8]}
+					]
+				},
+				{
+					"name": "body",
+					"parent": "basebody",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [-5, 1, -5], "size": [10, 2, 10], "uv": [0, 30]}
+					]
+				},
+				{
+					"name": "middlebody",
+					"parent": "body",
+					"pivot": [0, 6, 0],
+					"cubes": [
+						{"origin": [-5.5, 3, -5.5], "size": [11, 6, 11], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "lastbody",
+					"parent": "middlebody",
+					"pivot": [0, 9.5, 0],
+					"cubes": [
+						{"origin": [-5, 8, -5], "size": [10, 3, 10], "uv": [0, 17]},
+						{"origin": [-4.5, 9.6, -3.5], "size": [1, 2, 7], "uv": [0, 42]},
+						{"origin": [-4.5, 9.6, -4.5], "size": [9, 2, 1], "uv": [44, 0]},
+						{"origin": [-4.5, 9.6, 3.5], "size": [9, 2, 1], "uv": [44, 3]},
+						{"origin": [3.5, 9.6, -3.5], "size": [1, 2, 7], "uv": [16, 42]},
+						{"origin": [-4, 9.1, -4], "size": [8, 2, 8], "uv": [40, 17]}
+					]
+				},
+				{
+					"name": "thing3",
+					"parent": "middlebody",
+					"pivot": [0, 3.75, -5.65],
+					"cubes": [
+						{"origin": [-2, 1.25, -5.65], "size": [4, 5, 0], "uv": [32, 42]}
+					]
+				},
+				{
+					"name": "thing4",
+					"parent": "middlebody",
+					"pivot": [5.65, 3.75, 0],
+					"cubes": [
+						{"origin": [3.65, 1.25, 0], "size": [4, 5, 0], "pivot": [5.65, 3.75, 0], "rotation": [0, -90, 0], "uv": [44, 10]}
+					]
+				},
+				{
+					"name": "thing1",
+					"parent": "middlebody",
+					"pivot": [0, 3.75, 5.65],
+					"cubes": [
+						{"origin": [-2, 1.25, 5.65], "size": [4, 5, 0], "pivot": [0, 3.75, 5.65], "rotation": [-180, 0, 180], "uv": [32, 47]}
+					]
+				},
+				{
+					"name": "thing2",
+					"parent": "middlebody",
+					"pivot": [-5.65, 3.75, 0],
+					"cubes": [
+						{"origin": [-7.65, 1.25, 0], "size": [4, 5, 0], "pivot": [-5.65, 3.75, 0], "rotation": [0, 90, 0], "uv": [40, 47]}
+					]
+				}
+			]
+		}
+	]
+}

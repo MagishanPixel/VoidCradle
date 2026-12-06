@@ -62,7 +62,6 @@ public class VoidCradleBlockEntity extends BlockEntity implements GeoBlockEntity
         controllers.add(new AnimationController<>(this, v -> {
             VoidCradleBlockEntity blockEntity = v.getAnimatable();
             if (blockEntity.isClaimed) {
-
                 return v.setAndContinue(POP_ANIM);
             }
 

@@ -158,6 +158,8 @@ public class VoidItem extends Item implements ICurioItem, GeoItem {
                     true,
                     false
             )).withStyle(ChatFormatting.GRAY));
+
+            comps.add(Component.translatable("item.void_cradle.plasma_shrimp.tooltip3"));
         } else if (stack.is(ModItems.POLYLUTE.get())) {
             comps.add(Component.translatable("item.void_cradle.polylute.tooltip1",
                     Component.literal("25%").withStyle(v -> v.withColor(TOOLTIP_COL)),

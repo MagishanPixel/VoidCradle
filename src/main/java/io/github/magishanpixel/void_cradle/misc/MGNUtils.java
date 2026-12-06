@@ -1,5 +1,6 @@
 package io.github.magishanpixel.void_cradle.misc;
 
+import io.github.magishanpixel.void_cradle.config.VoidItemValues;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Holder;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -72,7 +73,7 @@ public class MGNUtils {
     }
 
     public static double calcSaferSpaces(int stack) {
-        return 20 * Math.pow(0.95, stack);
+        return VoidItemValues.getSaferSpacesBaseCooldown() * Math.pow(0.95, stack);
     };
 
     public static class EASING {

@@ -22,6 +22,7 @@ public class VoidItemValues {
     private static int POLYLUTE_BASE_STRIKE = VoidItemValuesConfig.POLYLUTE_BASE_STRIKE.getDefault();
     private static int NEEDLETICK_BASE_CHANCE = VoidItemValuesConfig.NEEDLETICK_BASE_CHANCE.getDefault();
     private static double WEEPING_FUNGUS_BASE_HEARTS = VoidItemValuesConfig.WEEPING_FUNGUS_BASE_HEARTS.getDefault();
+    private static int SAFER_SPACES_BASE_COOLDOWN = VoidItemValuesConfig.SAFER_SPACES_BASE_COOLDOWN.getDefault();
 
     private static int PLASMA_SHRIMP_MAX_STACK = VoidItemValuesConfig.PLASMA_SHRIMP_MAX_STACK.getDefault();
     private static int POLYLUTE_MAX_STACK = VoidItemValuesConfig.POLYLUTE_MAX_STACK.getDefault();
@@ -45,6 +46,7 @@ public class VoidItemValues {
         POLYLUTE_BASE_STRIKE = VoidItemValuesConfig.POLYLUTE_BASE_STRIKE.get();
         NEEDLETICK_BASE_CHANCE = VoidItemValuesConfig.NEEDLETICK_BASE_CHANCE.get();
         WEEPING_FUNGUS_BASE_HEARTS = VoidItemValuesConfig.WEEPING_FUNGUS_BASE_HEARTS.get();
+        SAFER_SPACES_BASE_COOLDOWN = VoidItemValuesConfig.SAFER_SPACES_BASE_COOLDOWN.get();
 
         PLASMA_SHRIMP_MAX_STACK = VoidItemValuesConfig.PLASMA_SHRIMP_MAX_STACK.get();
         POLYLUTE_MAX_STACK = VoidItemValuesConfig.POLYLUTE_MAX_STACK.get();
@@ -122,5 +124,9 @@ public class VoidItemValues {
 
     public static int getPolyluteBaseChance() {
         return POLYLUTE_BASE_CHANCE;
+    }
+
+    public static int getSaferSpacesBaseCooldown() {
+        return SAFER_SPACES_BASE_COOLDOWN;
     }
 }
