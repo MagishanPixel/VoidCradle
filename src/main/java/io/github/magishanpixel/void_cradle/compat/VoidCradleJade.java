@@ -14,9 +14,13 @@ import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.ui.IElement;
 import snownee.jade.api.ui.IElementHelper;
 
+import java.text.DecimalFormat;
+
 @WailaPlugin
 public class VoidCradleJade implements IWailaPlugin {
     private static final ResourceLocation VOID_CRADLE_ID = MGNConstants.newId("void_cradle_id");
+    // I just found out this thing by reading the code on https://github.com/MehVahdJukaar/DuMmmMmmy bruh...
+    private static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("#.##");
 
     @Override
     public void register(IWailaCommonRegistration reg) {
@@ -38,7 +42,7 @@ public class VoidCradleJade implements IWailaPlugin {
                 IElementHelper elements = IElementHelper.get();
                 IElement collapseIco = elements.item(ModItems.COLLAPSE_ICON.toStack(), 0.5f).size(new Vec2(10f, 10f)).translate(new Vec2(0f, -1f));
                 tooltip.add(collapseIco);
-                tooltip.append(Component.literal("" + ((int) (Math.round(comp.getDouble("collapse_damage"))))));
+                tooltip.append(Component.literal(DECIMAL_FORMAT.format(comp.getDouble("collapse_damage"))));
             }
         }
 

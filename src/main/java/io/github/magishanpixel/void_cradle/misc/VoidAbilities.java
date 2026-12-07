@@ -7,7 +7,6 @@ import io.github.magishanpixel.void_cradle.config.VoidItemValues;
 import io.github.magishanpixel.void_cradle.entity.PlasmaBulletEntity;
 import io.github.magishanpixel.void_cradle.init.ModAttachmentTypes;
 import io.github.magishanpixel.void_cradle.init.ModMobEffects;
-import io.github.magishanpixel.void_cradle.networking.S2C.BubbleShieldBreakPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
@@ -62,10 +61,6 @@ public class VoidAbilities {
                 int totalTick = (int) Math.floor(20d * calcSec);
 
                 self.setData(ModAttachmentTypes.BUBBLE_SHIELD, new TickableValue(totalTick));
-
-                if (self instanceof ServerPlayer plr) {
-                    PacketDistributor.sendToPlayer(plr, new BubbleShieldBreakPacket());
-                }
 
                 return true;
             }

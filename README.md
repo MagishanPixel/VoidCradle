@@ -1,1 +1,1 @@
-Weeeee
+This mod basically just a reference from Risk Of Rain 2's DLC (Survivor Of The Void).

@@ -4,7 +4,6 @@ import io.github.magishanpixel.void_cradle.client.particle.CollapseParticle;
 import io.github.magishanpixel.void_cradle.client.particle.CollapseScatteringParticle;
 import io.github.magishanpixel.void_cradle.client.particle.GlowNonMovingParticle;
 import io.github.magishanpixel.void_cradle.client.particle.VoidCradleDustParticle;
-import io.github.magishanpixel.void_cradle.client.renderer.BubbleShieldOverlay;
 import io.github.magishanpixel.void_cradle.client.renderer.VoidItemCurioRenderer;
 import io.github.magishanpixel.void_cradle.client.renderer.block.VoidCradleBlockEntityRenderer;
 import io.github.magishanpixel.void_cradle.client.renderer.entity.PlasmaBulletEntityRenderer;
@@ -31,7 +30,6 @@ public class VoidCradleClient {
 
     @SubscribeEvent
     public static void clientInit(FMLClientSetupEvent event) {
-        event.enqueueWork(VoidCradleClient::regItemRender);
         CuriosRendererRegistry.register(ModItems.PLASMA_SHRIMP.asItem(), () -> new VoidItemCurioRenderer(VoidItemCurioRenderer.RendItemType.PLASMA_SHRIMP));
         CuriosRendererRegistry.register(ModItems.POLYLUTE.asItem(), () -> new VoidItemCurioRenderer(VoidItemCurioRenderer.RendItemType.POLYLUTE));
         CuriosRendererRegistry.register(ModItems.WEEPING_FUNGUS.asItem(), () -> new VoidItemCurioRenderer(VoidItemCurioRenderer.RendItemType.WEEPING_FUNGUS));
@@ -40,26 +38,11 @@ public class VoidCradleClient {
     }
 
     @SubscribeEvent
-    public static void onAddLayers(EntityRenderersEvent.AddLayers event) {
-        EntityRendererProvider.Context context = event.getContext();
-
-    }
-
-    private static void regItemRender() {
-
-    }
-
-    @SubscribeEvent
     public static void registerRenderers(final EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.VOID_CRADLE.get(), VoidCradleBlockEntityRenderer::new);
-
         event.registerEntityRenderer(ModEntities.PLASMA_BULLET.get(), PlasmaBulletEntityRenderer::new);
     }
 
-    @SubscribeEvent
-    public static void registerItemRenderer(RegisterClientExtensionsEvent event) {
-
-    }
 
     @SubscribeEvent
     public static void registerParticles(RegisterParticleProvidersEvent event) {
@@ -71,11 +54,5 @@ public class VoidCradleClient {
         event.registerSpriteSet(ModParticles.COLLAPSE.get(), CollapseParticle.Provider::new);
         event.registerSpriteSet(ModParticles.COLLAPSE_SCATTERING.get(), CollapseScatteringParticle.Provider::new);
         event.registerSpriteSet(ModParticles.STALK_BALLON_POPPED.get(), v -> new GlowNonMovingParticle.Provider(v, 7, 13, 0.7f, false));
-
-    }
-
-    @SubscribeEvent
-    public static void renderHud(RegisterGuiLayersEvent event) {
-        event.registerAbove(VanillaGuiLayers.CROSSHAIR, MGNConstants.newId("bubble_shield_breaks"), BubbleShieldOverlay::onTick);
     }
 }

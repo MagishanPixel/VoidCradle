@@ -39,7 +39,6 @@ public class VoidItemCurioRenderer implements ICurioRenderer {
             humanoidModel.body.translateAndRotate(poseStack);
             poseStack.mulPose(Axis.XP.rotationDegrees(180f));
             poseStack.mulPose(Axis.YP.rotationDegrees(180f));
-
             poseStack.mulPose(Axis.ZP.rotationDegrees(25f));
             poseStack.translate(-3f/16f, -2f/16f, 2f/16f);
             poseStack.scale(0.7f, 0.7f, 0.7f);
@@ -66,7 +65,6 @@ public class VoidItemCurioRenderer implements ICurioRenderer {
             poseStack.translate(7f/16f, -10.5f/16f, 6f/16f);
             poseStack.mulPose(Axis.YP.rotationDegrees(60f));
             poseStack.mulPose(Axis.XN.rotationDegrees(110f));
-
             poseStack.scale(0.5f, 0.5f, 0.5f);
         })
         ;
