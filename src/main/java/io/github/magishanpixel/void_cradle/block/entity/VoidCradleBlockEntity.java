@@ -172,8 +172,6 @@ public class VoidCradleBlockEntity extends BlockEntity implements GeoBlockEntity
             }
 
             this.prelistStacks = list;
-
-            MGNConstants.LOGGER.info("yippe!!! It pre generated!1!");
         }
 
         ItemStack stack1 = prelistStacks.get(0);

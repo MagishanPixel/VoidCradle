@@ -1,6 +1,9 @@
 {
   "type": "neoforge:add_features",
   "biomes": "#minecraft:is_end",
-  "features": "void_cradle:void_cradle",
+  "features": [
+    "void_cradle:void_cradle",
+    "void_cradle:single_void_cradle"
+  ],
   "step": "vegetal_decoration"
 }

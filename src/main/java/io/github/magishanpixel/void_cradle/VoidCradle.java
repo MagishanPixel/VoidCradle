@@ -30,7 +30,5 @@ public class VoidCradle {
         VoidItemValuesConfig.init();
 
         modContainer.registerConfig(ModConfig.Type.SERVER, VoidItemValuesConfig.SPEC, "void_cradle-item_values.toml");
-
-
     }
 }

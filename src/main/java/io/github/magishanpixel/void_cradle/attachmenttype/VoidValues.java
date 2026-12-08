@@ -54,7 +54,6 @@ public class VoidValues {
 
             while (iterator.hasNext()) {
                 ItemStack stack = iterator.next();
-                MGNConstants.LOGGER.info(stack.toString());
 
                 if (stack.getItem() instanceof VoidItem item) {
                     VoidAbilities.Ability ability = item.getAbility();

@@ -21,8 +21,6 @@ public class VoidCradleFeature extends Feature<NoneFeatureConfiguration> {
     // I'm copying the homework from RandomPatchFeature.class btw
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        MGNConstants.LOGGER.info(context.origin().toString());
-
         RandomSource rand = context.random();
         WorldGenLevel level = context.level();
         BlockPos origin = context.origin();

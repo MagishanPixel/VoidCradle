@@ -47,6 +47,8 @@ public class MGNConstants {
     public static class VoidCradleFeature {
         public static final ResourceKey<ConfiguredFeature<?,?>> CONFIGURED_FEATURE = ResourceKey.create(Registries.CONFIGURED_FEATURE, newId("void_cradle"));
         public static final ResourceKey<PlacedFeature> PLACED_FEATURE = ResourceKey.create(Registries.PLACED_FEATURE, newId("void_cradle"));
+        public static final ResourceKey<ConfiguredFeature<?,?>> SINGLE_CONFIGURED_FEATURE = ResourceKey.create(Registries.CONFIGURED_FEATURE, newId("single_void_cradle"));
+        public static final ResourceKey<PlacedFeature> SINGLE_PLACED_FEATURE = ResourceKey.create(Registries.PLACED_FEATURE, newId("single_void_cradle"));
         public static final ResourceKey<BiomeModifier> BIOME_MODIFIER_END = ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, newId("void_cradle_end"));
         public static final ResourceKey<BiomeModifier> BIOME_MODIFIER_OVERWORLD = ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, newId("void_cradle_overworld"));
     }

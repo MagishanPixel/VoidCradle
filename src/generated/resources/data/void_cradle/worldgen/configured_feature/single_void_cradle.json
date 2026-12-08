@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "void_cradle:void_cradle",
+        "Properties": {
+          "is_claimed": "false",
+          "is_popping": "false"
+        }
+      }
+    }
+  }
+}

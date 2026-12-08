@@ -104,7 +104,7 @@ public class VoidAbilities {
             }
         }),
         PLASMA_SHRIMP((self, targEntity, damage, amountStack) -> {
-            if (self.getHealth() < self.getMaxHealth()) return;
+            if (self.getHealth() < self.getMaxHealth() && !self.hasInfiniteMaterials()) return;
             ServerLevel level = (ServerLevel) self.level();
 
             PlasmaBulletEntity bullet = new PlasmaBulletEntity(level, self, targEntity,

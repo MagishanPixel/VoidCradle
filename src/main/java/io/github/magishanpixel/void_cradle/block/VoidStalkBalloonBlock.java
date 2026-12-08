@@ -50,7 +50,6 @@ public class VoidStalkBalloonBlock extends Block {
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         BlockState resState = updateStem(state, level, pos);
-
         return super.updateShape(resState == null ? state : resState, direction, neighborState, level, pos, neighborPos);
     }
 
