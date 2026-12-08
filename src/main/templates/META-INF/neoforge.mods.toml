@@ -18,7 +18,7 @@ authors="MagishanPixel"
 logoFile="icon.png"
 
 description='''
-Weeeee
+Adds 5 accessories that comes from ROR2's void items
 '''
 
 [[mixins]]
